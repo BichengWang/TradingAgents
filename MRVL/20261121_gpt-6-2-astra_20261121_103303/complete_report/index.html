@@ -1,0 +1,855 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-agent LLM trading analysis runs">
+      
+      
+      
+        <link rel="canonical" href="https://bichengwang.github.io/TradingAgents/MRVL/20261121_gpt-6-2-astra_20261121_103303/complete_report/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Trading Analysis Report: MRVL - TradingAgents Reports</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#trading-analysis-report-mrvl" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="TradingAgents Reports" class="md-header__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TradingAgents Reports
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Trading Analysis Report: MRVL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs"> <div class="md-grid"> <ul class="md-tabs__list"> <li class="md-tabs__item"> <a href="../../.." class="md-tabs__link"> TradingAgents Reports </a> </li> <li class="md-tabs__item"> <a href="../../../AAPL/" class="md-tabs__link"> AAPL </a> </li> <li class="md-tabs__item"> <a href="../../../ADBE/" class="md-tabs__link"> ADBE </a> </li> <li class="md-tabs__item"> <a href="../../../AMAT/" class="md-tabs__link"> AMAT </a> </li> <li class="md-tabs__item"> <a href="../../../AMD/" class="md-tabs__link"> AMD </a> </li> <li class="md-tabs__item"> <a href="../../../AMZN/" class="md-tabs__link"> AMZN </a> </li> <li class="md-tabs__item"> <a href="../../../ANET/" class="md-tabs__link"> ANET </a> </li> <li class="md-tabs__item"> <a href="../../../ARM/" class="md-tabs__link"> ARM </a> </li> <li class="md-tabs__item"> <a href="../../../AVGO/" class="md-tabs__link"> AVGO </a> </li> <li class="md-tabs__item"> <a href="../../../BABA/" class="md-tabs__link"> BABA </a> </li> <li class="md-tabs__item"> <a href="../../../BE/" class="md-tabs__link"> BE </a> </li> <li class="md-tabs__item"> <a href="../../../CARR/" class="md-tabs__link"> CARR </a> </li> <li class="md-tabs__item"> <a href="../../../COHR/" class="md-tabs__link"> COHR </a> </li> <li class="md-tabs__item"> <a href="../../../CRDO/" class="md-tabs__link"> CRDO </a> </li> <li class="md-tabs__item"> <a href="../../../CRM/" class="md-tabs__link"> CRM </a> </li> <li class="md-tabs__item"> <a href="../../../GEV/" class="md-tabs__link"> GEV </a> </li> <li class="md-tabs__item"> <a href="../../../GOOGL/" class="md-tabs__link"> GOOGL </a> </li> <li class="md-tabs__item"> <a href="../../../INTC/" class="md-tabs__link"> INTC </a> </li> <li class="md-tabs__item"> <a href="../../../INTU/" class="md-tabs__link"> INTU </a> </li> <li class="md-tabs__item"> <a href="../../../JD/" class="md-tabs__link"> JD </a> </li> <li class="md-tabs__item"> <a href="../../../KGC/" class="md-tabs__link"> KGC </a> </li> <li class="md-tabs__item"> <a href="../../../LITE/" class="md-tabs__link"> LITE </a> </li> <li class="md-tabs__item"> <a href="../../../LLY/" class="md-tabs__link"> LLY </a> </li> <li class="md-tabs__item"> <a href="../../../MCD/" class="md-tabs__link"> MCD </a> </li> <li class="md-tabs__item"> <a href="../../../META/" class="md-tabs__link"> META </a> </li> <li class="md-tabs__item"> <a href="../../../MKSI/" class="md-tabs__link"> MKSI </a> </li> <li class="md-tabs__item"> <a href="../../" class="md-tabs__link"> MRVL </a> </li> <li class="md-tabs__item"> <a href="../../../MSFT/" class="md-tabs__link"> MSFT </a> </li> <li class="md-tabs__item"> <a href="../../../MU/" class="md-tabs__link"> MU </a> </li> <li class="md-tabs__item"> <a href="../../../NBIS/" class="md-tabs__link"> NBIS </a> </li> <li class="md-tabs__item"> <a href="../../../NFLX/" class="md-tabs__link"> NFLX </a> </li> <li class="md-tabs__item"> <a href="../../../NKE/" class="md-tabs__link"> NKE </a> </li> <li class="md-tabs__item"> <a href="../../../NOW/" class="md-tabs__link"> NOW </a> </li> <li class="md-tabs__item"> <a href="../../../NVDA/" class="md-tabs__link"> NVDA </a> </li> <li class="md-tabs__item"> <a href="../../../NVO/" class="md-tabs__link"> NVO </a> </li> <li class="md-tabs__item"> <a href="../../../ORCL/" class="md-tabs__link"> ORCL </a> </li> <li class="md-tabs__item"> <a href="../../../PDD/" class="md-tabs__link"> PDD </a> </li> <li class="md-tabs__item"> <a href="../../../QCOM/" class="md-tabs__link"> QCOM </a> </li> <li class="md-tabs__item"> <a href="../../../SMCI/" class="md-tabs__link"> SMCI </a> </li> <li class="md-tabs__item"> <a href="../../../SNDK/" class="md-tabs__link"> SNDK </a> </li> <li class="md-tabs__item"> <a href="../../../STRL/" class="md-tabs__link"> STRL </a> </li> <li class="md-tabs__item"> <a href="../../../TCEHY/" class="md-tabs__link"> TCEHY </a> </li> <li class="md-tabs__item"> <a href="../../../TEAM/" class="md-tabs__link"> TEAM </a> </li> <li class="md-tabs__item"> <a href="../../../TLT/" class="md-tabs__link"> TLT </a> </li> <li class="md-tabs__item"> <a href="../../../TSLA/" class="md-tabs__link"> TSLA </a> </li> <li class="md-tabs__item"> <a href="../../../UBER/" class="md-tabs__link"> UBER </a> </li> <li class="md-tabs__item"> <a href="../../../UNH/" class="md-tabs__link"> UNH </a> </li> </ul> </div> </nav> </header> <div class="md-container" data-md-component="container"> <main class="md-main" data-md-component="main"> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" > <div class="md-sidebar__scrollwrap"> <div class="md-sidebar__inner"> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0"> <label class="md-nav__title" for="__drawer"> <a href="../../.." title="TradingAgents Reports" class="md-nav__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg> </a> TradingAgents Reports </label> <ul class="md-nav__list" data-md-scrollfix> <li class="md-nav__item"> <a href="../../.." class="md-nav__link"> <span class="md-ellipsis"> TradingAgents Reports </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" > <div class="md-nav__link md-nav__container"> <a href="../../../AAPL/" class="md-nav__link "> <span class="md-ellipsis"> AAPL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_2"> <span class="md-nav__icon md-icon"></span> AAPL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" > <div class="md-nav__link md-nav__container"> <a href="../../../ADBE/" class="md-nav__link "> <span class="md-ellipsis"> ADBE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_3"> <span class="md-nav__icon md-icon"></span> ADBE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" > <div class="md-nav__link md-nav__container"> <a href="../../../AMAT/" class="md-nav__link "> <span class="md-ellipsis"> AMAT </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_4"> <span class="md-nav__icon md-icon"></span> AMAT </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" > <div class="md-nav__link md-nav__container"> <a href="../../../AMD/" class="md-nav__link "> <span class="md-ellipsis"> AMD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_5"> <span class="md-nav__icon md-icon"></span> AMD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" > <div class="md-nav__link md-nav__container"> <a href="../../../AMZN/" class="md-nav__link "> <span class="md-ellipsis"> AMZN </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_6"> <span class="md-nav__icon md-icon"></span> AMZN </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" > <div class="md-nav__link md-nav__container"> <a href="../../../ANET/" class="md-nav__link "> <span class="md-ellipsis"> ANET </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_7"> <span class="md-nav__icon md-icon"></span> ANET </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" > <div class="md-nav__link md-nav__container"> <a href="../../../ARM/" class="md-nav__link "> <span class="md-ellipsis"> ARM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_8"> <span class="md-nav__icon md-icon"></span> ARM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" > <div class="md-nav__link md-nav__container"> <a href="../../../AVGO/" class="md-nav__link "> <span class="md-ellipsis"> AVGO </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_9"> <span class="md-nav__icon md-icon"></span> AVGO </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" > <div class="md-nav__link md-nav__container"> <a href="../../../BABA/" class="md-nav__link "> <span class="md-ellipsis"> BABA </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_10"> <span class="md-nav__icon md-icon"></span> BABA </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" > <div class="md-nav__link md-nav__container"> <a href="../../../BE/" class="md-nav__link "> <span class="md-ellipsis"> BE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_11"> <span class="md-nav__icon md-icon"></span> BE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" > <div class="md-nav__link md-nav__container"> <a href="../../../CARR/" class="md-nav__link "> <span class="md-ellipsis"> CARR </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_12"> <span class="md-nav__icon md-icon"></span> CARR </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" > <div class="md-nav__link md-nav__container"> <a href="../../../COHR/" class="md-nav__link "> <span class="md-ellipsis"> COHR </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_13"> <span class="md-nav__icon md-icon"></span> COHR </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" > <div class="md-nav__link md-nav__container"> <a href="../../../CRDO/" class="md-nav__link "> <span class="md-ellipsis"> CRDO </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_14"> <span class="md-nav__icon md-icon"></span> CRDO </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" > <div class="md-nav__link md-nav__container"> <a href="../../../CRM/" class="md-nav__link "> <span class="md-ellipsis"> CRM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_15"> <span class="md-nav__icon md-icon"></span> CRM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" > <div class="md-nav__link md-nav__container"> <a href="../../../GEV/" class="md-nav__link "> <span class="md-ellipsis"> GEV </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_16"> <span class="md-nav__icon md-icon"></span> GEV </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" > <div class="md-nav__link md-nav__container"> <a href="../../../GOOGL/" class="md-nav__link "> <span class="md-ellipsis"> GOOGL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_17"> <span class="md-nav__icon md-icon"></span> GOOGL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" > <div class="md-nav__link md-nav__container"> <a href="../../../INTC/" class="md-nav__link "> <span class="md-ellipsis"> INTC </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_18"> <span class="md-nav__icon md-icon"></span> INTC </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" > <div class="md-nav__link md-nav__container"> <a href="../../../INTU/" class="md-nav__link "> <span class="md-ellipsis"> INTU </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_19"> <span class="md-nav__icon md-icon"></span> INTU </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" > <div class="md-nav__link md-nav__container"> <a href="../../../JD/" class="md-nav__link "> <span class="md-ellipsis"> JD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_20"> <span class="md-nav__icon md-icon"></span> JD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" > <div class="md-nav__link md-nav__container"> <a href="../../../KGC/" class="md-nav__link "> <span class="md-ellipsis"> KGC </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_21"> <span class="md-nav__icon md-icon"></span> KGC </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" > <div class="md-nav__link md-nav__container"> <a href="../../../LITE/" class="md-nav__link "> <span class="md-ellipsis"> LITE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_22"> <span class="md-nav__icon md-icon"></span> LITE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" > <div class="md-nav__link md-nav__container"> <a href="../../../LLY/" class="md-nav__link "> <span class="md-ellipsis"> LLY </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_23"> <span class="md-nav__icon md-icon"></span> LLY </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_24" > <div class="md-nav__link md-nav__container"> <a href="../../../MCD/" class="md-nav__link "> <span class="md-ellipsis"> MCD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_24"> <span class="md-nav__icon md-icon"></span> MCD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" > <div class="md-nav__link md-nav__container"> <a href="../../../META/" class="md-nav__link "> <span class="md-ellipsis"> META </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_25"> <span class="md-nav__icon md-icon"></span> META </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_26" > <div class="md-nav__link md-nav__container"> <a href="../../../MKSI/" class="md-nav__link "> <span class="md-ellipsis"> MKSI </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_26"> <span class="md-nav__icon md-icon"></span> MKSI </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" > <div class="md-nav__link md-nav__container"> <a href="../../" class="md-nav__link "> <span class="md-ellipsis"> MRVL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_27"> <span class="md-nav__icon md-icon"></span> MRVL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_28" > <div class="md-nav__link md-nav__container"> <a href="../../../MSFT/" class="md-nav__link "> <span class="md-ellipsis"> MSFT </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_28_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_28"> <span class="md-nav__icon md-icon"></span> MSFT </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" > <div class="md-nav__link md-nav__container"> <a href="../../../MU/" class="md-nav__link "> <span class="md-ellipsis"> MU </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_29"> <span class="md-nav__icon md-icon"></span> MU </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" > <div class="md-nav__link md-nav__container"> <a href="../../../NBIS/" class="md-nav__link "> <span class="md-ellipsis"> NBIS </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_30"> <span class="md-nav__icon md-icon"></span> NBIS </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_31" > <div class="md-nav__link md-nav__container"> <a href="../../../NFLX/" class="md-nav__link "> <span class="md-ellipsis"> NFLX </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_31_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_31"> <span class="md-nav__icon md-icon"></span> NFLX </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" > <div class="md-nav__link md-nav__container"> <a href="../../../NKE/" class="md-nav__link "> <span class="md-ellipsis"> NKE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_32"> <span class="md-nav__icon md-icon"></span> NKE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_33" > <div class="md-nav__link md-nav__container"> <a href="../../../NOW/" class="md-nav__link "> <span class="md-ellipsis"> NOW </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_33_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_33"> <span class="md-nav__icon md-icon"></span> NOW </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_34" > <div class="md-nav__link md-nav__container"> <a href="../../../NVDA/" class="md-nav__link "> <span class="md-ellipsis"> NVDA </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_34_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_34"> <span class="md-nav__icon md-icon"></span> NVDA </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_35" > <div class="md-nav__link md-nav__container"> <a href="../../../NVO/" class="md-nav__link "> <span class="md-ellipsis"> NVO </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_35_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_35"> <span class="md-nav__icon md-icon"></span> NVO </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_36" > <div class="md-nav__link md-nav__container"> <a href="../../../ORCL/" class="md-nav__link "> <span class="md-ellipsis"> ORCL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_36_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_36"> <span class="md-nav__icon md-icon"></span> ORCL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_37" > <div class="md-nav__link md-nav__container"> <a href="../../../PDD/" class="md-nav__link "> <span class="md-ellipsis"> PDD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_37_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_37"> <span class="md-nav__icon md-icon"></span> PDD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_38" > <div class="md-nav__link md-nav__container"> <a href="../../../QCOM/" class="md-nav__link "> <span class="md-ellipsis"> QCOM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_38_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_38"> <span class="md-nav__icon md-icon"></span> QCOM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_39" > <div class="md-nav__link md-nav__container"> <a href="../../../SMCI/" class="md-nav__link "> <span class="md-ellipsis"> SMCI </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_39_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_39"> <span class="md-nav__icon md-icon"></span> SMCI </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_40" > <div class="md-nav__link md-nav__container"> <a href="../../../SNDK/" class="md-nav__link "> <span class="md-ellipsis"> SNDK </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_40_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_40"> <span class="md-nav__icon md-icon"></span> SNDK </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_41" > <div class="md-nav__link md-nav__container"> <a href="../../../STRL/" class="md-nav__link "> <span class="md-ellipsis"> STRL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_41_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_41"> <span class="md-nav__icon md-icon"></span> STRL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_42" > <div class="md-nav__link md-nav__container"> <a href="../../../TCEHY/" class="md-nav__link "> <span class="md-ellipsis"> TCEHY </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_42_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_42"> <span class="md-nav__icon md-icon"></span> TCEHY </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_43" > <div class="md-nav__link md-nav__container"> <a href="../../../TEAM/" class="md-nav__link "> <span class="md-ellipsis"> TEAM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_43_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_43"> <span class="md-nav__icon md-icon"></span> TEAM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_44" > <div class="md-nav__link md-nav__container"> <a href="../../../TLT/" class="md-nav__link "> <span class="md-ellipsis"> TLT </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_44_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_44"> <span class="md-nav__icon md-icon"></span> TLT </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_45" > <div class="md-nav__link md-nav__container"> <a href="../../../TSLA/" class="md-nav__link "> <span class="md-ellipsis"> TSLA </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_45_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_45"> <span class="md-nav__icon md-icon"></span> TSLA </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_46" > <div class="md-nav__link md-nav__container"> <a href="../../../UBER/" class="md-nav__link "> <span class="md-ellipsis"> UBER </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_46_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_46"> <span class="md-nav__icon md-icon"></span> UBER </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_47" > <div class="md-nav__link md-nav__container"> <a href="../../../UNH/" class="md-nav__link "> <span class="md-ellipsis"> UNH </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_47_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_47"> <span class="md-nav__icon md-icon"></span> UNH </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" > <div class="md-sidebar__scrollwrap"> <div class="md-sidebar__inner"> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class="md-nav__title" for="__toc"> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix> <li class="md-nav__item"> <a href="#i-analyst-team-reports" class="md-nav__link"> <span class="md-ellipsis"> I. Analyst Team Reports </span> </a> <nav class="md-nav" aria-label="I. Analyst Team Reports"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#market-analyst" class="md-nav__link"> <span class="md-ellipsis"> Market Analyst </span> </a> <nav class="md-nav" aria-label="Market Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#price-action-and-trend" class="md-nav__link"> <span class="md-ellipsis"> Price action and trend </span> </a> </li> <li class="md-nav__item"> <a href="#momentum-volume-and-exhaustion" class="md-nav__link"> <span class="md-ellipsis"> Momentum, volume, and exhaustion </span> </a> </li> <li class="md-nav__item"> <a href="#what-would-change-the-mrvl-assessment" class="md-nav__link"> <span class="md-ellipsis"> What would change the MRVL assessment? </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#sentiment-analyst" class="md-nav__link"> <span class="md-ellipsis"> Sentiment Analyst </span> </a> <nav class="md-nav" aria-label="Sentiment Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#mrvl-sentiment-2026-11-14-to-2026-11-21" class="md-nav__link"> <span class="md-ellipsis"> MRVL sentiment | 2026-11-14 to 2026-11-21 </span> </a> </li> <li class="md-nav__item"> <a href="#1-source-by-source-breakdown" class="md-nav__link"> <span class="md-ellipsis"> 1. Source-by-source breakdown </span> </a> </li> <li class="md-nav__item"> <a href="#2-divergences-and-alignments" class="md-nav__link"> <span class="md-ellipsis"> 2. Divergences and alignments </span> </a> </li> <li class="md-nav__item"> <a href="#3-dominant-narrative" class="md-nav__link"> <span class="md-ellipsis"> 3. Dominant narrative </span> </a> </li> <li class="md-nav__item"> <a href="#4-catalysts-and-risks" class="md-nav__link"> <span class="md-ellipsis"> 4. Catalysts and risks </span> </a> </li> <li class="md-nav__item"> <a href="#5-key-signals" class="md-nav__link"> <span class="md-ellipsis"> 5. Key signals </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#news-analyst" class="md-nav__link"> <span class="md-ellipsis"> News Analyst </span> </a> <nav class="md-nav" aria-label="News Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#mrvl-weekly-news-and-macro-brief-november-21-2026" class="md-nav__link"> <span class="md-ellipsis"> MRVL weekly news and macro brief — November 21, 2026 </span> </a> </li> <li class="md-nav__item"> <a href="#what-changed-this-week" class="md-nav__link"> <span class="md-ellipsis"> What changed this week </span> </a> </li> <li class="md-nav__item"> <a href="#forward-pricing-and-mrvl-watchpoints" class="md-nav__link"> <span class="md-ellipsis"> Forward pricing and MRVL watchpoints </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#fundamentals-analyst" class="md-nav__link"> <span class="md-ellipsis"> Fundamentals Analyst </span> </a> <nav class="md-nav" aria-label="Fundamentals Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#mrvl-fundamental-research-report-november-21-2026" class="md-nav__link"> <span class="md-ellipsis"> MRVL fundamental research report — November 21, 2026 </span> </a> </li> <li class="md-nav__item"> <a href="#past-week-update-and-insider-activity" class="md-nav__link"> <span class="md-ellipsis"> Past-week update and insider activity </span> </a> </li> <li class="md-nav__item"> <a href="#company-profile-and-operating-drivers" class="md-nav__link"> <span class="md-ellipsis"> Company profile and operating drivers </span> </a> </li> <li class="md-nav__item"> <a href="#latest-quarterly-financials" class="md-nav__link"> <span class="md-ellipsis"> Latest quarterly financials </span> </a> </li> <li class="md-nav__item"> <a href="#annual-history-and-earnings-quality" class="md-nav__link"> <span class="md-ellipsis"> Annual history and earnings quality </span> </a> </li> <li class="md-nav__item"> <a href="#balance-sheet-and-liquidity" class="md-nav__link"> <span class="md-ellipsis"> Balance sheet and liquidity </span> </a> </li> <li class="md-nav__item"> <a href="#valuation-and-what-to-verify-next" class="md-nav__link"> <span class="md-ellipsis"> Valuation and what to verify next </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#ii-research-team-decision" class="md-nav__link"> <span class="md-ellipsis"> II. Research Team Decision </span> </a> <nav class="md-nav" aria-label="II. Research Team Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#bull-researcher" class="md-nav__link"> <span class="md-ellipsis"> Bull Researcher </span> </a> </li> <li class="md-nav__item"> <a href="#bear-researcher" class="md-nav__link"> <span class="md-ellipsis"> Bear Researcher </span> </a> </li> <li class="md-nav__item"> <a href="#research-manager" class="md-nav__link"> <span class="md-ellipsis"> Research Manager </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#iii-trading-team-plan" class="md-nav__link"> <span class="md-ellipsis"> III. Trading Team Plan </span> </a> <nav class="md-nav" aria-label="III. Trading Team Plan"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#trader" class="md-nav__link"> <span class="md-ellipsis"> Trader </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#iv-risk-management-team-decision" class="md-nav__link"> <span class="md-ellipsis"> IV. Risk Management Team Decision </span> </a> <nav class="md-nav" aria-label="IV. Risk Management Team Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#aggressive-analyst" class="md-nav__link"> <span class="md-ellipsis"> Aggressive Analyst </span> </a> </li> <li class="md-nav__item"> <a href="#conservative-analyst" class="md-nav__link"> <span class="md-ellipsis"> Conservative Analyst </span> </a> </li> <li class="md-nav__item"> <a href="#neutral-analyst" class="md-nav__link"> <span class="md-ellipsis"> Neutral Analyst </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#v-portfolio-manager-decision" class="md-nav__link"> <span class="md-ellipsis"> V. Portfolio Manager Decision </span> </a> <nav class="md-nav" aria-label="V. Portfolio Manager Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#portfolio-manager" class="md-nav__link"> <span class="md-ellipsis"> Portfolio Manager </span> </a> </li> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class="md-content" data-md-component="content"> <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="trading-analysis-report-mrvl">Trading Analysis Report: MRVL<a class="headerlink" href="#trading-analysis-report-mrvl" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Analysis date: 2026-11-21</li>
+<li>Rating: Underweight</li>
+<li>Generated: 2026-11-21 10:33:03</li>
+<li>TradingAgents 0.7.1: openai, deep gpt-6.2-astra, quick gpt-6.2-sol</li>
+<li>Analysts: market, sentiment, news, fundamentals; research debate rounds 5, risk debate rounds 5</li>
+<li>Data vendors: core_stock_apis yfinance, technical_indicators yfinance, fundamental_data sec_edgar,yfinance, news_data yfinance, macro_data fred, prediction_markets polymarket</li>
+</ul>
+<h2 id="i-analyst-team-reports">I. Analyst Team Reports<a class="headerlink" href="#i-analyst-team-reports" title="Permanent link">&para;</a></h2>
+<h3 id="market-analyst">Market Analyst<a class="headerlink" href="#market-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Current Price</strong>: $122.28
+<strong>Price As Of</strong>: 2026-11-20</p>
+<p><strong>MRVL — Marvell Technology, Inc.</strong> The Nov. 20 close was the latest verified bar available on Nov. 21. <strong>The trend is bearish across all three timeframes, and the weekly chart is stretched enough to raise rebound risk.</strong> Those signals can coexist: the weekly stretch makes it riskier to chase the decline, but neither price nor volume has confirmed a reversal.</p>
+<h4 id="price-action-and-trend">Price action and trend<a class="headerlink" href="#price-action-and-trend" title="Permanent link">&para;</a></h4>
+<p>MRVL closed at $251.65 on Oct. 28 and $133.55 on Nov. 5, recovered to $168.80 on Nov. 11, and then fell to $122.28—the lowest close in the 30 verified sessions shown. On Nov. 20, MRVL opened at $132.89 and never regained the Nov. 19 close of $138.47: the session high was $134.18, and the close finished just $1.72 above the $120.56 low on 40.30 million shares. The mid-November rebound did not hold, and the latest bar showed little recovery from its low.</p>
+<p>SuperTrend is <strong>down on the primary weekly tier</strong> at $250.41, <strong>down on the monthly tier</strong> at $312.23, and <strong>down on the daily tier</strong> at $175.54. The close is 51.17%, 60.84%, and 30.34% below those respective lines. The daily line is the first of the three to watch for a trend change, but even a daily flip would not override the weekly downtrend. The <strong>200-day SMA is still rising</strong> in the indicator history, yet MRVL is well below its current $188.53 reading. That distinction matters: the average still reflects earlier strength, while current price action is weaker.</p>
+<h4 id="momentum-volume-and-exhaustion">Momentum, volume, and exhaustion<a class="headerlink" href="#momentum-volume-and-exhaustion" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Momentum eased after the first selloff, then weakened again.</strong> The MACD histogram improved from −11.11 on Nov. 5 to −0.87 on Nov. 19, then slipped to a verified −1.57 on Nov. 20. The latest close is lower than Nov. 5’s even though the histogram is less negative. That is a possible bullish divergence, not a confirmed one: Nov. 20 has not been established as a swing low, and the histogram moved away from zero on the latest bar.</li>
+<li><strong>Volume does not confirm a turn.</strong> OBV recovered into Nov. 11 but subsequently rolled over and made a new low for its Oct. 7–Nov. 20 lookback. Price and OBV making new lows together carry more weight than the tentative momentum divergence. A rebound accompanied by rising OBV would be more informative than a price bounce alone.</li>
+<li><strong>Weekly stretch is real; a completed exhaustion signal is not.</strong> The 20-period z-score is <strong>−2.26 weekly</strong>, <strong>−0.11 monthly</strong>, and <strong>−1.29 daily</strong>. Only the primary weekly tier breaches the −2 stretch threshold. TD-9 is <strong>+6 weekly</strong>, <strong>+2 monthly</strong>, and <strong>+5 daily</strong>; all three are buy setups in progress, but none has reached 9. The z-score measures how far price has moved from its mean; TD-9 measures how far the setup has progressed. Neither identifies a floor, and the monthly readings are provisional until month-end.</li>
+</ul>
+<h4 id="what-would-change-the-mrvl-assessment">What would change the MRVL assessment?<a class="headerlink" href="#what-would-change-the-mrvl-assessment" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Continuation:</strong> A close below <strong>$120.56</strong>, the Nov. 20 low, with OBV making another low or the histogram becoming more negative would reinforce the continuation case. A brief undercut that recovers by the close would be weaker evidence. This is a breakdown reference, not established support.</li>
+<li><strong>Stabilization:</strong> A close back above <strong>$134.18</strong>, followed by a reclaim of <strong>$138.47</strong> and a higher low, would be the first evidence of stabilization. Look for OBV to turn up and the histogram to move toward zero. Even then, the move would be a countertrend rebound until MRVL can challenge the Nov. 11 rebound close of <strong>$168.80</strong> and the then-current daily SuperTrend.</li>
+<li><strong>Risk:</strong> Daily ATR is <strong>$16.06</strong>, about <strong>13.1%</strong> of the verified close. A stop only a few dollars away may sit inside ordinary daily price movement, while the higher-timeframe SuperTrend lines are too distant to serve as tight tactical stops. For any MRVL setup, base size on the distance to the level that invalidates the trade, and allow for gaps and slippage rather than assuming a stop will fill at its stated price.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Selected indicator</th>
+<th>Latest MRVL reading</th>
+<th>Why it matters now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>supertrend</code></td>
+<td>Weekly <strong>down, $250.41</strong>; monthly <strong>down, $312.23</strong>; daily <strong>down, $175.54</strong></td>
+<td>Separates the primary weekly trend from a possible daily rebound.</td>
+</tr>
+<tr>
+<td><code>close_200_sma</code></td>
+<td><strong>$188.53</strong>, rising; price below it</td>
+<td>Shows how far current price has diverged from a slower long-term benchmark.</td>
+</tr>
+<tr>
+<td><code>macdh</code></td>
+<td><strong>−1.57</strong>, down from <strong>−0.87</strong> on Nov. 19</td>
+<td>Tests whether selling momentum is easing; the latest bar moved in the opposite direction.</td>
+</tr>
+<tr>
+<td><code>atr</code></td>
+<td><strong>$16.06</strong>, about <strong>13.1%</strong> of close</td>
+<td>Puts stop distance and position risk in the context of current volatility.</td>
+</tr>
+<tr>
+<td><code>obv</code></td>
+<td>New low in the Oct. 7–Nov. 20 lookback</td>
+<td>Confirms that volume participation has not yet improved alongside price.</td>
+</tr>
+<tr>
+<td><code>td_9</code></td>
+<td>Weekly <strong>+6</strong>; monthly <strong>+2</strong>; daily <strong>+5</strong></td>
+<td>Tracks downside exhaustion; no timeframe has completed a 9.</td>
+</tr>
+<tr>
+<td><code>z_score</code></td>
+<td>Weekly <strong>−2.26</strong>; monthly <strong>−0.11</strong>; daily <strong>−1.29</strong></td>
+<td>Flags weekly rebound risk without implying a reversal or a price floor.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentiment-analyst">Sentiment Analyst<a class="headerlink" href="#sentiment-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Overall Sentiment:</strong> <strong>Mildly Bearish</strong> (Score: 4.4/10)
+<strong>Confidence:</strong> Low</p>
+<h4 id="mrvl-sentiment-2026-11-14-to-2026-11-21">MRVL sentiment | 2026-11-14 to 2026-11-21<a class="headerlink" href="#mrvl-sentiment-2026-11-14-to-2026-11-21" title="Permanent link">&para;</a></h4>
+<p>The StockTwits tags lean bullish, but the more substantive discussion leans cautious about how reliably hyperscaler AI spending will translate into MRVL orders. That supports a mild bearish tilt, not a broad consensus: only one source returned data, and a single account drove much of the cautious discussion.</p>
+<h4 id="1-source-by-source-breakdown">1. Source-by-source breakdown<a class="headerlink" href="#1-source-by-source-breakdown" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Yahoo Finance news — unavailable.</strong> The request failed with a YFDataException and returned no headlines. This provides no institutional signal and does not establish that there was no news. Corporate and market claims from StockTwits remain unverified.</li>
+<li><strong>StockTwits — positive tags, more cautious discussion.</strong> Of 30 messages, 5 were bullish (16.7%), 3 bearish (10.0%), and 22 unlabeled (73.3%). Among the <strong>8 tagged messages</strong>, the split was <strong>62.5% bullish / 37.5% bearish</strong> (5:3). Unlabeled does not mean neutral. The sample spans only November 20–21 UTC, with 29 of 30 messages dated November 21, so it cannot establish a weeklong trend. @Khufu1 said they were adding based on confidence in management, @Nobody_really_knows called circular-financing fears overblown, and @U53 framed MRVL as undervalued and separately called the pullback a buying opportunity. Two of the three bearish tags came from @AllinOrBusta, including a “sub 100 Monday” call; the third was a promotional multi-ticker post with little MRVL-specific evidence. On the cautious side, @openclassaction2 wrote 10 of the 30 messages, all unlabeled, repeatedly questioning funding and customer concentration. Other accounts voiced broader AI selloff or valuation anxiety, but repeated claims from one poster are not independent corroboration.</li>
+<li><strong>Reddit — not collected.</strong> The feed was disabled. No posts from r/wallstreetbets, r/stocks, or r/investing are available, so neither stance nor engagement can be assessed.</li>
+</ul>
+<h4 id="2-divergences-and-alignments">2. Divergences and alignments<a class="headerlink" href="#2-divergences-and-alignments" title="Permanent link">&para;</a></h4>
+<p>There is no independent cross-source comparison. Within StockTwits, the tags tilt positive while the recurring business discussion is more defensive. Both sides address whether AI demand is durable: skeptics question who ultimately pays for the infrastructure, while dip buyers argue that the business thesis has not changed or that financing concerns are overstated. The small tagged sample and concentration of cautious posts keep either camp from looking like a consensus.</p>
+<h4 id="3-dominant-narrative">3. Dominant narrative<a class="headerlink" href="#3-dominant-narrative" title="Permanent link">&para;</a></h4>
+<p><strong>The key debate is whether MRVL’s custom silicon and data-center connectivity demand can hold up if hyperscaler spending slows.</strong> Skeptical posts link debt-funded spending and perceived circular financing to customer or program concentration: if a major buyer scales back, several parts of the same supply chain could feel it. The bullish counterpoint is that a lower share price may not signal weaker underlying demand. Posts describing a large drawdown or stretched sector valuations show anxiety, but they are not verified market data.</p>
+<h4 id="4-catalysts-and-risks">4. Catalysts and risks<a class="headerlink" href="#4-catalysts-and-risks" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Q3 earnings and outlook:</strong> @delledr cited earnings as a possible confidence reset after recent volatility. The useful check for sentiment is whether management gives clearer visibility into custom silicon orders and customer spending. No earnings date or guidance was supplied.</li>
+<li><strong>Hyperscaler funding and order concentration:</strong> A tightening in financing or a major program slowdown is the downside scenario raised by posters, not an observed development established by this feed.</li>
+<li><strong>Lumentum acquisition chatter:</strong> Several posts discussed an alleged MRVL acquisition of Lumentum, including one social claim of roughly $115 billion in enterprise value. Neither the deal nor its terms are independently confirmed in the supplied data; treat this as rumor risk, not as an announced catalyst.</li>
+</ul>
+<h4 id="5-key-signals">5. Key signals<a class="headerlink" href="#5-key-signals" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User-tagged stance</td>
+<td>Mildly bullish</td>
+<td>StockTwits</td>
+<td>5 bullish vs. 3 bearish; only 8 of 30 messages carried tags.</td>
+</tr>
+<tr>
+<td>AI funding and customer concentration</td>
+<td>Bearish</td>
+<td>StockTwits</td>
+<td>The most repeated risk thesis, driven largely by one account with 10 of 30 posts.</td>
+</tr>
+<tr>
+<td>Management confidence and dip buying</td>
+<td>Bullish</td>
+<td>StockTwits</td>
+<td>@Khufu1 reported adding; @U53 argued the thesis was unchanged; @Nobody_really_knows pushed back on financing fears.</td>
+</tr>
+<tr>
+<td>Valuation and selloff anxiety</td>
+<td>Bearish</td>
+<td>StockTwits</td>
+<td>Multiple users expressed concern about AI/tech weakness; claimed drawdown figures are unverified.</td>
+</tr>
+<tr>
+<td>Q3 earnings and outlook</td>
+<td>Two-sided</td>
+<td>StockTwits</td>
+<td>@delledr looked to earnings for a confidence reset; timing and guidance are missing.</td>
+</tr>
+<tr>
+<td>Lumentum chatter</td>
+<td>Uncertain</td>
+<td>StockTwits</td>
+<td>Users discussed an alleged transaction; no independent confirmation or verified terms.</td>
+</tr>
+<tr>
+<td>Independent corroboration</td>
+<td>Unavailable</td>
+<td>Yahoo Finance / Reddit</td>
+<td>News request failed and Reddit collection was disabled.</td>
+</tr>
+</tbody>
+</table>
+<p>Use this as a narrow retail-sentiment snapshot alongside MRVL fundamentals and technicals, not as a price forecast.</p>
+<h3 id="news-analyst">News Analyst<a class="headerlink" href="#news-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="mrvl-weekly-news-and-macro-brief-november-21-2026">MRVL weekly news and macro brief — November 21, 2026<a class="headerlink" href="#mrvl-weekly-news-and-macro-brief-november-21-2026" title="Permanent link">&para;</a></h4>
+<p><strong>Bottom line:</strong> Equity volatility rose sharply even as Treasury yields eased from the prior Friday, and Polymarket heavily favored a 25 bp Fed hike on December 9. That leaves MRVL exposed to swings in semiconductor sentiment and valuations. The MRVL-specific news feed failed on both attempts, so this brief cannot verify a company catalyst or attribute any move in MRVL to earnings, guidance, or a customer announcement.</p>
+<h4 id="what-changed-this-week">What changed this week<a class="headerlink" href="#what-changed-this-week" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Equity risk rose despite some rate relief.</strong> The <a href="https://fred.stlouisfed.org/series/VIXCLS">VIX</a> climbed from <strong>19.30 on Nov. 13 to 28.44 on Nov. 19</strong>, up 9.14 points. Over the same dates, the <a href="https://fred.stlouisfed.org/series/DGS10">10-year Treasury yield</a> fell <strong>11 bp to 5.04%</strong>, though it remained 8 bp above Oct. 22. The <a href="https://fred.stlouisfed.org/series/T10Y2Y">10-year minus 2-year spread</a> edged from <strong>+27 bp to +29 bp</strong> by Nov. 20. The rise in volatility alongside falling yields argues against treating lower yields alone as an all-clear for MRVL.</li>
+<li><strong>Inflation was mixed and unemployment edged lower.</strong> October <a href="https://fred.stlouisfed.org/series/CPIAUCSL">headline CPI</a> rose <strong>0.35% month over month</strong>, down from <strong>0.65%</strong> in September. The latest <a href="https://fred.stlouisfed.org/series/PCEPILFE">core PCE</a> reading was for September and rose <strong>0.32% month over month</strong>, up from <strong>0.26%</strong> in August. October <a href="https://fred.stlouisfed.org/series/UNRATE">unemployment</a> fell to <strong>4.1% from 4.2%</strong>. The <a href="https://fred.stlouisfed.org/series/FEDFUNDS">effective federal funds rate</a> averaged <strong>3.88% in October</strong>, versus <strong>3.75% in September</strong>; that is a monthly average, not a live policy-target quote.</li>
+<li><strong>The news gives more evidence of tech weakness than of weaker AI spending.</strong> <a href="https://finance.yahoo.com/markets/article/what-just-happened-to-tech-stocks-162354774.html">Yahoo Finance</a> covered the tech selloff, while <a href="https://finance.yahoo.com/m/9ef9da98-bccf-3565-9a30-9bc3e57ad4b9/dow-jones-futures%3A-after.html">Investor’s Business Daily</a> highlighted Nvidia and Anthropic in its market recap. The broader feed was dominated by gaming headlines and did not substantiate a change in hyperscaler budgets, export policy, or MRVL orders. A selloff in AI-linked equities is not evidence of a cut in AI infrastructure spending.</li>
+</ul>
+<h4 id="forward-pricing-and-mrvl-watchpoints">Forward pricing and MRVL watchpoints<a class="headerlink" href="#forward-pricing-and-mrvl-watchpoints" title="Permanent link">&para;</a></h4>
+<p><strong>December 9 Fed decision:</strong> Polymarket quoted <strong>88% for a 25 bp hike</strong> (up 1.0 percentage point on the week; <strong>$11.0 million</strong> in reported traded volume), <strong>7% for no change</strong>, <strong>2% for a hike of 50 bp or more</strong>, and <strong>0.65% for a 25 bp cut</strong>. These are quoted contract odds, not Fed-funds futures prices. Check futures before treating a hike as broadly priced in. The November CPI contracts resolving Dec. 11 were thin: the <strong>−0.1% month-over-month</strong> contract quoted <strong>44%</strong> on only <strong>$978</strong> in reported volume. The <strong>3%</strong> year-end U.S. recession contract covers the remainder of 2026, not recession risk in 2027.</p>
+<p>For <strong>MRVL</strong>, compare its next move with a semiconductor benchmark before assigning a company-specific explanation. Use <strong>5.15% on the 10-year</strong> and <strong>28.44 on the VIX</strong> as recent stress reference points, not as trade levels. If yields fall again while volatility stays elevated and semiconductor shares lag, lower yields alone are a weak signal. Before attributing MRVL outperformance to stronger fundamentals, check <a href="https://investor.marvell.com/">MRVL investor relations</a> and customer disclosures for changes in custom-silicon production ramps, optical and networking demand, and the effect of revenue mix on gross margin.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Latest evidence</th>
+<th>What to verify for MRVL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company catalysts</td>
+<td>MRVL news feed unavailable after two attempts</td>
+<td>Confirm filings, guidance, and the next earnings date before attributing a move to company news</td>
+</tr>
+<tr>
+<td>Rates and volatility</td>
+<td>10-year <strong>5.04%</strong>, down <strong>11 bp</strong> from Nov. 13; VIX <strong>28.44</strong>, up <strong>9.14 points</strong> over the same period</td>
+<td>Watch whether volatility eases and MRVL strengthens relative to semiconductor peers</td>
+</tr>
+<tr>
+<td>Inflation and labor</td>
+<td>October CPI <strong>+0.35% MoM</strong>; September core PCE <strong>+0.32% MoM</strong>; October unemployment <strong>4.1%</strong></td>
+<td>Track whether subsequent releases change Treasury yields or the expected Fed path</td>
+</tr>
+<tr>
+<td>December Fed</td>
+<td><strong>88%</strong> Polymarket odds of a <strong>25 bp hike</strong> on Dec. 9</td>
+<td>Cross-check futures; if they agree, focus on surprises in the decision or guidance</td>
+</tr>
+<tr>
+<td>AI infrastructure</td>
+<td>Tech selloff reported; no verified hyperscaler budget or MRVL order change</td>
+<td>Look for customer spending revisions and evidence that MRVL design wins are moving into production</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fundamentals-analyst">Fundamentals Analyst<a class="headerlink" href="#fundamentals-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="mrvl-fundamental-research-report-november-21-2026">MRVL fundamental research report — November 21, 2026<a class="headerlink" href="#mrvl-fundamental-research-report-november-21-2026" title="Permanent link">&para;</a></h4>
+<p><strong>Marvell Technology, Inc. | Nasdaq (NMS) | Technology / Semiconductors</strong></p>
+<p><strong>Bottom line:</strong> MRVL’s latest available quarter shows a stronger operating business: revenue grew <strong>36.5% year over year</strong>, operating income rose <strong>58.6%</strong>, and gross margin expanded to <strong>53.2%</strong>. Cash generation improved, but quarterly free cash flow grew only <strong>15.7%</strong> and fell as a share of revenue. For valuation, two figures need verification: the vendor’s <strong>16.6× forward P/E</strong> depends on an EPS estimate whose period and accounting basis are unspecified, and its <strong>$2.41B free cash flow</strong> does not reconcile to the <strong>$1.73B</strong> calculated from the available trailing filings. The latest financial statement period returned was <strong>August 1, 2026</strong>; the directly dated update in the November 16–20 trading week was a CEO share sale.</p>
+<h4 id="past-week-update-and-insider-activity">Past-week update and insider activity<a class="headerlink" href="#past-week-update-and-insider-activity" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>November 16:</strong> CEO Matthew J. Murphy sold <strong>7,500 directly held shares at $146.54</strong>, for <strong>$1,099,050</strong>. The feed also shows 7,500-share sales by Murphy on September 15 and August 17. The recurring size is notable, but the feed does not show whether the sale was under a Rule 10b5-1 plan or how much of his stake it represented.</li>
+<li><strong>Earlier November context:</strong> President Christopher R. Koopmans sold <strong>10,000 indirectly held shares at $186.97</strong> on November 2, for <strong>$1,869,700</strong>. The November 13 entry for officer Justin Scarpulla lists 791 shares but no transaction type or price; it cannot be classified as a purchase or sale.</li>
+<li><strong>No confirmed purchase appears in the past-week feed.</strong> The most recent explicitly labeled purchases in the returned data were a group of September 25, 2025 trades totaling <strong>27,200 shares for $2.11M</strong>. The November sale is worth checking against the underlying Form 4, but the available evidence does not establish a change in management conviction.</li>
+</ul>
+<p>The available tools did not verify an in-week earnings release, guidance revision, or closing quote. The CEO’s execution price is not a substitute for a current MRVL quote.</p>
+<h4 id="company-profile-and-operating-drivers">Company profile and operating drivers<a class="headerlink" href="#company-profile-and-operating-drivers" title="Permanent link">&para;</a></h4>
+<p>MRVL is a fabless semiconductor designer focused on data infrastructure. Its products include custom silicon for cloud and AI workloads, high-speed optical and electrical connectivity, Ethernet networking, and storage controllers. The key question is whether customer design wins turn into sustained production revenue at attractive margins. Hyperscaler spending, program timing, customer concentration, and access to advanced manufacturing and packaging are risks to monitor. The returned statements do not break out revenue by product or customer, so they do not establish how much of the reported growth came from AI or any specific program.</p>
+<h4 id="latest-quarterly-financials">Latest quarterly financials<a class="headerlink" href="#latest-quarterly-financials" title="Permanent link">&para;</a></h4>
+<p><strong>USD millions except EPS and percentages.</strong> Cash-flow figures are for standalone quarters; second-quarter figures are derived by subtracting first-quarter results from filed six-month totals. Free cash flow (FCF) is operating cash flow less capital expenditure.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Q2 FY2026 Aug. 2, 2025</th>
+<th style="text-align: right;">Q1 FY2027 May 2, 2026</th>
+<th style="text-align: right;">Q2 FY2027 Aug. 1, 2026</th>
+<th style="text-align: right;">Latest YoY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td style="text-align: right;">2,006</td>
+<td style="text-align: right;">2,418</td>
+<td style="text-align: right;"><strong>2,739</strong></td>
+<td style="text-align: right;"><strong>+36.5%</strong></td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td style="text-align: right;">1,011</td>
+<td style="text-align: right;">1,261</td>
+<td style="text-align: right;"><strong>1,456</strong></td>
+<td style="text-align: right;">+44.0%</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td style="text-align: right;">50.4%</td>
+<td style="text-align: right;">52.2%</td>
+<td style="text-align: right;"><strong>53.2%</strong></td>
+<td style="text-align: right;">+2.8 pp</td>
+</tr>
+<tr>
+<td>Operating income</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;"><strong>460</strong></td>
+<td style="text-align: right;"><strong>+58.6%</strong></td>
+</tr>
+<tr>
+<td>Operating margin</td>
+<td style="text-align: right;">14.5%</td>
+<td style="text-align: right;">14.0%</td>
+<td style="text-align: right;"><strong>16.8%</strong></td>
+<td style="text-align: right;">+2.3 pp</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;"><strong>308</strong></td>
+<td style="text-align: right;">+57.9%</td>
+</tr>
+<tr>
+<td>Diluted EPS</td>
+<td style="text-align: right;">$0.22</td>
+<td style="text-align: right;">$0.04</td>
+<td style="text-align: right;"><strong>$0.33</strong></td>
+<td style="text-align: right;">+50.0%</td>
+</tr>
+<tr>
+<td>Operating cash flow</td>
+<td style="text-align: right;">461</td>
+<td style="text-align: right;">639</td>
+<td style="text-align: right;"><strong>605</strong></td>
+<td style="text-align: right;">+31.2%</td>
+</tr>
+<tr>
+<td>Capital expenditure</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;"><strong>126</strong></td>
+<td style="text-align: right;">+168.1%</td>
+</tr>
+<tr>
+<td>Free cash flow</td>
+<td style="text-align: right;">414</td>
+<td style="text-align: right;">483</td>
+<td style="text-align: right;"><strong>479</strong></td>
+<td style="text-align: right;"><strong>+15.7%</strong></td>
+</tr>
+<tr>
+<td>Free cash flow margin</td>
+<td style="text-align: right;">20.6%</td>
+<td style="text-align: right;">20.0%</td>
+<td style="text-align: right;"><strong>17.5%</strong></td>
+<td style="text-align: right;">Down ~3 pp</td>
+</tr>
+</tbody>
+</table>
+<p>Revenue rose <strong>13.3% sequentially</strong> and operating income rose <strong>35.7%</strong>, yet FCF slipped from <strong>$483M to $479M</strong>. The half-year comparison is stronger: first-half FY2027 revenue rose <strong>32.2% to $5.16B</strong>, operating income rose <strong>42.4% to $799M</strong>, and FCF rose <strong>53.2% to $962M</strong>. First-half net income nevertheless fell <strong>8.3% to $342M</strong>, despite the operating profit gain. The statement extracts do not explain the full difference between operating and net income. The latest quarter’s weaker FCF margin is worth watching even though the half-year cash trend improved.</p>
+<h4 id="annual-history-and-earnings-quality">Annual history and earnings quality<a class="headerlink" href="#annual-history-and-earnings-quality" title="Permanent link">&para;</a></h4>
+<p><strong>USD millions except EPS and percentages.</strong> Fiscal years are labeled by the calendar year in which they ended.</p>
+<table>
+<thead>
+<tr>
+<th>Fiscal year ended</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">Gross margin</th>
+<th style="text-align: right;">Operating income</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Diluted EPS</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">Capex</th>
+<th style="text-align: right;">FCF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feb. 1, 2020</td>
+<td style="text-align: right;">2,699</td>
+<td style="text-align: right;">50.3%</td>
+<td style="text-align: right;">−243</td>
+<td style="text-align: right;">1,584</td>
+<td style="text-align: right;">$2.34</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">278</td>
+</tr>
+<tr>
+<td>Jan. 30, 2021</td>
+<td style="text-align: right;">2,969</td>
+<td style="text-align: right;">50.1%</td>
+<td style="text-align: right;">−258</td>
+<td style="text-align: right;">−277</td>
+<td style="text-align: right;">−$0.41</td>
+<td style="text-align: right;">817</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">710</td>
+</tr>
+<tr>
+<td>Jan. 29, 2022</td>
+<td style="text-align: right;">4,462</td>
+<td style="text-align: right;">46.3%</td>
+<td style="text-align: right;">−348</td>
+<td style="text-align: right;">−421</td>
+<td style="text-align: right;">−$0.53</td>
+<td style="text-align: right;">819</td>
+<td style="text-align: right;">169</td>
+<td style="text-align: right;">650</td>
+</tr>
+<tr>
+<td>Jan. 28, 2023</td>
+<td style="text-align: right;">5,920</td>
+<td style="text-align: right;">50.5%</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">−164</td>
+<td style="text-align: right;">−$0.19</td>
+<td style="text-align: right;">1,289</td>
+<td style="text-align: right;">206</td>
+<td style="text-align: right;">1,083</td>
+</tr>
+<tr>
+<td>Feb. 3, 2024</td>
+<td style="text-align: right;">5,508</td>
+<td style="text-align: right;">41.6%</td>
+<td style="text-align: right;">−568</td>
+<td style="text-align: right;">−933</td>
+<td style="text-align: right;">−$1.08</td>
+<td style="text-align: right;">1,370</td>
+<td style="text-align: right;">336</td>
+<td style="text-align: right;">1,034</td>
+</tr>
+<tr>
+<td>Feb. 1, 2025</td>
+<td style="text-align: right;">5,767</td>
+<td style="text-align: right;">41.3%</td>
+<td style="text-align: right;">−720</td>
+<td style="text-align: right;">−885</td>
+<td style="text-align: right;">−$1.02</td>
+<td style="text-align: right;">1,681</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">1,396</td>
+</tr>
+<tr>
+<td>Jan. 31, 2026</td>
+<td style="text-align: right;"><strong>8,195</strong></td>
+<td style="text-align: right;"><strong>51.0%</strong></td>
+<td style="text-align: right;"><strong>1,323</strong></td>
+<td style="text-align: right;"><strong>2,670</strong></td>
+<td style="text-align: right;"><strong>$3.07</strong></td>
+<td style="text-align: right;"><strong>1,750</strong></td>
+<td style="text-align: right;"><strong>354</strong></td>
+<td style="text-align: right;"><strong>1,396</strong></td>
+</tr>
+</tbody>
+</table>
+<p>FY2026 was an operating turnaround: revenue rose <strong>42.1%</strong>, gross margin expanded <strong>9.7 percentage points</strong>, and operating margin moved from <strong>−12.5% to 16.1%</strong>. But annual FCF was unchanged at <strong>$1.396B</strong> because the <strong>$69M</strong> increase in operating cash flow was matched by a <strong>$69M</strong> increase in capex. FCF margin fell from <strong>24.2% to 17.0%</strong>.</p>
+<p><strong>Reported trailing earnings are not a clean run-rate measure.</strong> Q3 FY2026, ended November 1, 2025, recorded <strong>$1.901B of net income on $358M of operating income</strong>. That quarter accounted for about <strong>71% of FY2026 net income</strong>. The extracts do not identify the components of the unusually large below-operating-line contribution. For the next Q3 comparison, the prior-year benchmarks of <strong>$2.074B revenue, $358M operating income, and $509M FCF</strong> are more informative than the <strong>$2.20 diluted EPS</strong> comparison alone.</p>
+<h4 id="balance-sheet-and-liquidity">Balance sheet and liquidity<a class="headerlink" href="#balance-sheet-and-liquidity" title="Permanent link">&para;</a></h4>
+<p>At August 1, MRVL had <strong>$27.56B in assets</strong>, <strong>$9.02B in total liabilities</strong>, and <strong>$18.53B in equity</strong>, versus <strong>$22.29B</strong>, <strong>$7.98B</strong>, and <strong>$14.31B</strong>, respectively, at January 31. Cash and equivalents rose from <strong>$2.64B</strong> at fiscal year-end to <strong>$3.93B</strong>. With <strong>$7.92B in current assets</strong> and <strong>$2.50B in current liabilities</strong>, net working capital reached <strong>$5.42B</strong> and the current ratio improved to <strong>3.17×</strong> from <strong>2.01×</strong> at fiscal year-end.</p>
+<p>First-half FY2027 showed <strong>$1.55B of net investing outflows</strong> and <strong>$1.60B of net financing inflows</strong>, which largely offset one another. That contrasts with FY2026’s full-year <strong>$2.10B investing inflow</strong> and <strong>$2.16B financing outflow</strong>. The vendor reports debt-to-equity of <strong>28.5%</strong>, but the extracts do not show debt maturities, the transactions behind those cash flows, or the share-count impact. Those details matter more for assessing financing risk than the current ratio alone.</p>
+<h4 id="valuation-and-what-to-verify-next">Valuation and what to verify next<a class="headerlink" href="#valuation-and-what-to-verify-next" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Vendor snapshot:</strong> <strong>$110.02B</strong> market cap, <strong>40.2×</strong> trailing P/E on <strong>$3.04</strong> EPS, <strong>16.6×</strong> forward P/E on <strong>$7.37</strong> forward EPS, <strong>5.79×</strong> book, <strong>0.34</strong> PEG, <strong>0.2%</strong> dividend yield, and <strong>2.33</strong> beta. The vendor also reports <strong>$2.85B EBITDA</strong>, <strong>16.5% ROE</strong>, and <strong>4.1% ROA</strong>. The P/E and EPS pairs imply a snapshot price of <strong>about $122.28</strong>, not a verified November 20 close. Before using the forward multiple, confirm the EPS period and whether it is GAAP or adjusted. At the same implied price, a <strong>20% lower forward EPS estimate</strong> would raise the multiple to <strong>20.7×</strong>.</li>
+<li><strong>Filing-based cash valuation:</strong> Through August 1, the annual-plus-interim roll-forward gives <strong>$9.45B revenue</strong>, <strong>$1.56B operating income</strong>, <strong>$2.64B net income</strong>, and <strong>$1.73B FCF</strong> from <strong>$2.20B operating cash flow less $470M capex</strong>. The vendor’s <strong>$2.41B FCF</strong> has no disclosed period or calculation in the feed. At the vendor market cap, the filing-based figure implies a <strong>1.57% FCF yield</strong>, versus <strong>2.19%</strong> using the vendor figure. Use the filing-based calculation as the baseline until the difference is reconciled.</li>
+<li><strong>Next reporting check:</strong> Compare sequential results with <strong>$2.739B revenue, 53.2% gross margin, 16.8% operating margin, and 17.5% FCF margin</strong>. Sustained revenue and margin gains accompanied by stronger cash conversion would support the operating thesis. Another quarter of rising sales with falling FCF margin would make the forward valuation more dependent on estimates rather than realized cash.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key point</th>
+<th>MRVL evidence</th>
+<th>What to verify or monitor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Past-week insider activity</td>
+<td>CEO sold <strong>7,500 shares for $1.10M</strong> on Nov. 16; no confirmed purchase in the week’s feed</td>
+<td>Check Form 4 plan disclosures and retained ownership before interpreting the sale</td>
+</tr>
+<tr>
+<td>Operating momentum</td>
+<td>Latest revenue <strong>+36.5% YoY</strong>; operating income <strong>+58.6%</strong>; gross margin <strong>53.2%</strong></td>
+<td>Test whether program ramps sustain revenue growth and margins</td>
+</tr>
+<tr>
+<td>Earnings quality</td>
+<td>Prior-year Q3 net income <strong>$1.90B</strong> vs. <strong>$358M</strong> operating income</td>
+<td>Reconcile the below-operating-line contribution; prioritize operating profit and FCF in the Q3 comparison</td>
+</tr>
+<tr>
+<td>Cash conversion</td>
+<td>Latest-quarter FCF <strong>$479M</strong>; margin <strong>17.5%</strong>, down from <strong>20.6%</strong> a year earlier</td>
+<td>Watch capex and working capital for evidence that cash generation is keeping pace with sales</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td><strong>$3.93B</strong> cash; <strong>3.17×</strong> current ratio; large offsetting first-half investing and financing flows</td>
+<td>Review financing terms, debt maturities, and share count</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>Vendor <strong>16.6×</strong> forward P/E; filing-based <strong>1.57%</strong> FCF yield at snapshot market cap</td>
+<td>Refresh the price and consensus, confirm EPS basis, and reconcile the <strong>$678M</strong> FCF gap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii-research-team-decision">II. Research Team Decision<a class="headerlink" href="#ii-research-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="bull-researcher">Bull Researcher<a class="headerlink" href="#bull-researcher" title="Permanent link">&para;</a></h3>
+<p>Bull Analyst: <strong>I’d start a small, long-term position in MRVL near its Nov. 20 close of $122.28. I wouldn’t call a bottom.</strong> MRVL is down about 51% from its Oct. 28 close, and the daily, weekly, and monthly trends are still bearish. But the reason to buy isn’t the size of the selloff. It’s that the latest available quarter showed profits growing faster than sales.</p>
+<p><strong>MRVL has more than one way to win in an AI buildout.</strong> In the quarter ended Aug. 1, revenue rose <strong>36.5% year over year to $2.74B</strong>, operating income rose <strong>58.6% to $460M</strong>, and gross margin expanded from <strong>50.4% to 53.2%</strong>. That quarterly sales pace would equate to roughly $11B a year if sustained—not a forecast. MRVL can sell custom silicon and also supply optical links, electrical connectivity, and Ethernet networking when another vendor supplies the compute chip. Once a custom design is qualified, replacing it can require redesign and requalification. That gives MRVL a way to defend a program, even if it can’t protect the customer’s budget.</p>
+<p><strong>The tougher bear argument is cash conversion, not the chart.</strong> Customer concentration is a real risk, but neither the tech selloff nor the retail chatter verifies an order cut. What we <em>can</em> verify is that quarterly free cash flow grew just <strong>15.7% to $479M</strong>, and its margin fell from <strong>20.6% to 17.5%</strong>. First-half free cash flow still rose <strong>53.2% to $962M</strong>, so the cash picture isn’t uniformly weak. Even so, filing-based trailing free cash flow of <strong>$1.73B</strong> implies just a <strong>1.57% yield</strong> at the snapshot market cap. I wouldn’t call MRVL cheap on that basis or lean on the quoted <strong>16.6× forward P/E</strong> until the earnings period and accounting basis are verified. The bull case needs higher future cash flow, not just higher revenue.</p>
+<p><strong>What would earn a bigger position?</strong> I want the next report to show custom-silicon programs moving into volume production and more of each sales dollar turning into cash. On the chart, the weekly stretch leaves room for a bounce, but on-balance volume is still at a new lookback low. Reclaiming <strong>$134.18</strong>, then <strong>$138.47</strong>, followed by a higher low and improving volume participation, would be an early sign of stabilization. With a daily average true range of about <strong>$16</strong>, I’d keep the position small; a close below <strong>$120.56</strong> with another on-balance-volume low would make me pause rather than average down.</p>
+<p>The question I’d put to the bear: <strong>What makes you think MRVL’s operating gains won’t translate into durable cash flow?</strong> The current valuation makes that a fair challenge. The selloff alone doesn’t answer it.
+Bull Analyst: <strong>Bull Analyst: I’d still start a small, multi-year position in MRVL at the Nov. 20 reference price of $122.28.</strong> You’re right: sizing limits the damage if I’m wrong; it doesn’t make a <strong>1.57% trailing free-cash-flow yield</strong> cheap. Where we differ is whether the operating gains are strong enough to buy before better cash conversion is proven.</p>
+<p><strong>The first-half margin matters more to me than the headline cash-flow growth.</strong> Free cash flow rose <strong>53.2%</strong> on <strong>32.2%</strong> sales growth, taking the cash-flow margin from about <strong>16.1% to 18.7%</strong>. Q1 did most of the work, and Q2 operating cash flow fell <strong>$34M sequentially</strong> even as capex fell <strong>$30M</strong>, so I can’t explain away the latest quarter as heavier investment. But Q2 operating margin still rose from <strong>14.5% to 16.8% year over year</strong>. MRVL has shown it can turn incremental sales into operating profit, and the first half shows that cash conversion <em>can</em> improve with growth. It hasn’t shown it can do both consistently.</p>
+<p><strong>I agree the demand is correlated. The upside is more revenue per deployment, not independent customer budgets.</strong> MRVL can sell custom silicon and the high-speed links around it, or win the connectivity business when a rival supplies the compute chip. A qualified design is harder to displace once it’s in production. That doesn’t protect order volumes if a rollout slips, but it gives MRVL more ways to benefit when deployments go ahead.</p>
+<p><strong>Here’s how I’d use your $3.3B cash-flow test.</strong> At the roughly <strong>$110B</strong> market cap, <strong>$16.5B in annual sales at a 20% free-cash-flow margin</strong> gets there. From the latest quarter’s roughly <strong>$11B annualized sales pace</strong>, that’s about <strong>15% annual growth for three years</strong>, at a margin MRVL reached in Q1 but hasn’t proved it can sustain. That’s a demanding scenario, not guidance. And if the margin stays at <strong>17.5%</strong>, even $16.5B of sales produces only about <strong>$2.9B</strong> in free cash flow, a <strong>2.6% yield</strong> on the same valuation. So I agree that volume alone isn’t enough.</p>
+<p>I’d own a little MRVL now because the shares can start pricing in a credible production ramp and better cash conversion before either is fully reflected in annual results. <strong>I’d add only when volume shipments are translating into stronger operating cash flow without a temporary working-capital boost or deferred capex.</strong> A reclaim of <strong>$138.47</strong> on improving on-balance volume would help with timing, not valuation. If shipments scale and underlying cash margins still deteriorate, that’s a reason to reassess the starter, not average down.
+Bull Analyst: <strong>I’d still start a small, multi-year position in MRVL at its Nov. 20 close of $122.28.</strong> But your 4% exit-yield example raises the bar: getting to $3.3B in annual free cash flow would be progress, not enough to justify the entry on those terms.</p>
+<p>On your incremental-dollar question: <strong>Q2 generated more cash year over year, but converted each additional sales dollar less efficiently.</strong> An extra $733M of revenue produced $170M more operating profit and $65M more free cash flow—about <strong>23¢ and 9¢ per additional sales dollar</strong>, respectively. Most of the decline in free-cash-flow margin came from capex rising from 2.3% to 4.6% of sales; operating cash-flow margin slipped from 23.0% to 22.1%. That capex is real spending, not an add-back. And with operating cash flow down sequentially, I wouldn’t assume the gap is just timing.</p>
+<p>Where I’m more bullish is what happens <strong>after a design moves into volume production</strong>. More units can spread upfront engineering costs, and MRVL can sell optical links and Ethernet even when a rival supplies the compute chip. That doesn’t insulate MRVL from a delayed deployment or weaker pricing. But Q2’s higher gross and operating margins give me evidence of operating leverage beyond the design-win story. The open question is how much survives working capital and capex.</p>
+<p><strong>At your 4% yield, MRVL needs $4.4B in annual free cash flow just to hold its roughly $110B market cap.</strong> To get meaningful upside at that same yield, consider $24B in sales at a 24% cash-flow margin: that’s $5.76B in free cash flow and about $144B in equity value, or roughly <strong>9% annualized price appreciation over three years</strong>, assuming a flat share count and excluding dividends. That’s a stretch case, not a forecast. It requires about 30% annual sales growth from the latest quarter’s roughly $11B annualized pace, alongside a 6.5-point improvement in cash margin. First-half sales grew 32.2%; sustaining anything close to that as the base grows is the harder test.</p>
+<p>I’m willing to buy a little MRVL before that cash conversion is proven because the operating leverage is already visible. <strong>I’d add only when volume shipments lift free-cash-flow margins across more than one report without a temporary working-capital release or deferred capex.</strong> If shipments scale and cash conversion stays weak, I’d reassess the starter even if MRVL reclaims $138.47.
+Bull Analyst: <strong>I’d still start a small, speculative position in MRVL at its Nov. 20 close of $122.28.</strong> Your valuation math is right: at a 4% exit yield, even $24B in sales and a 20% free-cash-flow margin would deliver only about 3% annualized price appreciation over three years. I wouldn’t buy MRVL for that outcome. Where I disagree is how much weight to put on Q2’s 9¢ when judging what the business can earn at scale.</p>
+<p><strong>Run your incremental-dollar test over the full first half.</strong> MRVL generated about <strong>$334M more free cash flow on $1.26B of additional sales</strong>, or <strong>27¢ per incremental sales dollar</strong>, even as capex rose from roughly $166M to $282M. You’re right that Q1 accounted for about four-fifths of the improvement, and we can’t rule out a working-capital benefit. So 27¢ isn’t a run rate. But it is evidence that MRVL has converted growth into more cash without cutting total investment over the period. And even in the weaker Q2, gross margin rose to <strong>53.2%</strong> and operating margin to <strong>16.8%</strong>. The operating leverage is already visible; the question is whether it survives inventory, receivables, and capex.</p>
+<p><strong>I’d keep your 4% exit yield rather than assume a richer multiple.</strong> From a roughly $110B starting valuation, an illustrative 10% annualized price gain over three years would require about <strong>$5.9B in year-three free cash flow</strong>, assuming a flat share count and excluding dividends. At $24B in sales, that’s a <strong>24.4% free-cash-flow margin</strong>. If capex stays at Q2’s 4.6% of sales, operating cash flow would need to reach roughly <strong>29% of sales</strong>, versus <strong>22.1%</strong> in Q2. Selling more optics and Ethernet per deployment helps only if the added gross profit makes it through to cash. A qualified design improves MRVL’s chance of keeping the business; it doesn’t guarantee that margin.</p>
+<p>The first-half cash results give me enough reason to own a little <strong>MRVL</strong> before that improvement is proven, but not enough to build a full position. I’d add only if more than one report shows volume shipments lifting operating cash flow and free-cash-flow margins <strong>without</strong> a working-capital release or deferred capex—and only if the price still leaves room for upside. If shipments scale and cash conversion stays near Q2 levels, I’d reassess the starter even if MRVL reclaims $138.47.
+Bull Analyst: <strong>I’d still take a small, speculative position in MRVL at its Nov. 20 close of $122.28.</strong> You’re right that MRVL could hit $24B in sales and still disappoint shareholders. My pushback is that the Q1–Q2 split makes the change in cash generation look bigger than it was.</p>
+<p><strong>Q1 had the easier comparison, not materially higher free cash flow.</strong> MRVL generated $483M in Q1 and $479M in Q2, against roughly $214M and $414M a year earlier. That explains nearly all the gap between the two quarters’ year-over-year dollar gains. Flat free cash flow on 13.3% more sequential sales is still a warning, especially since operating cash flow fell. But Q2 also generated <strong>$445M in additional gross profit on $733M in additional sales</strong> year over year—about <strong>61¢ per extra sales dollar</strong>. That’s why I’m not treating 9¢ of incremental free cash flow as the ceiling. MRVL can defend a qualified custom design and sell optics or Ethernet even when a rival supplies the compute chip. Those are ways to earn more gross profit per deployment, not protection against a delayed rollout.</p>
+<p><strong>Keep your 4% exit yield.</strong> At $24B in year-three sales, a 10% annualized price gain from the roughly $110B starting valuation would require about <strong>$5.86B in annual free cash flow</strong>, assuming a flat share count and excluding dividends. That’s roughly <strong>29¢ of free cash flow per incremental sales dollar</strong> from the annualized first-half baseline. The first half produced about <strong>36¢ in incremental operating cash flow before 9¢ of incremental capex</strong>. If MRVL sustained the 36¢ and needed 7¢ of capex on each additional sales dollar instead of 9¢, it would reach the hurdle while annual capex still climbed from roughly $560M to $1.5B. That’s a path that doesn’t depend on a richer multiple or spending cuts. It’s still a stretch: $24B requires about <strong>32.5% annual sales growth for three years</strong>, and the first-half cash result was uneven.</p>
+<p>I’m willing to own a little MRVL before that conversion is proven because the gross-profit gains are already visible. <strong>I’d add only if volume shipments lift operating cash flow and free-cash-flow margins across more than one report, without a temporary working-capital release or deferred capex, and only if the price still leaves upside.</strong> If shipments grow but incremental operating cash flow stays near Q2’s <strong>20¢ per additional sales dollar</strong>, I’d reassess the starter even if the stock rallies.</p>
+<h3 id="bear-researcher">Bear Researcher<a class="headerlink" href="#bear-researcher" title="Permanent link">&para;</a></h3>
+<p>Bear Analyst: <strong>I’d pass on a starter position in MRVL at its Nov. 20 close of $122.28.</strong> You’ve made a good case that the business is improving. My objection is that the price still asks investors to assume those operating gains will translate into substantially more free cash flow.</p>
+<p><strong>What makes me doubt the conversion?</strong> In the quarter ended Aug. 1, operating income rose <strong>58.6% year over year</strong>, but free cash flow grew just <strong>15.7%</strong>, and its margin fell from <strong>20.6% to 17.5%</strong>. Higher capital spending absorbed $79M of the $144M year-over-year increase in operating cash flow. Sequentially, free cash flow was essentially flat at <strong>$479M versus $483M</strong>, even though operating profit rose and capital spending fell. Your first-half counterpoint is fair: free cash flow grew 53.2%. But roughly four-fifths of that dollar improvement came in Q1. And in FY2026, revenue grew 42% while annual free cash flow stayed flat. The investment may pay off; the record doesn’t yet show that higher sales consistently deliver proportionately more cash.</p>
+<p><strong>More ways to sell into an AI buildout don’t necessarily mean independent sources of demand.</strong> You’re right that MRVL can sell optics or Ethernet even if another vendor supplies the compute chip. That protects against losing a chip socket, not against a customer delaying the whole deployment. Qualification makes an existing design harder to displace, but it doesn’t guarantee order volumes, pricing, or the next design win. I’m not claiming any customer has cut orders. I’m saying a rollout can disappoint on cash even if the design win holds.</p>
+<p><strong>Your $11B annualized sales pace puts the valuation in perspective.</strong> At the latest 17.5% free-cash-flow margin, that pace would generate about <strong>$1.9B</strong> in annual free cash flow, a <strong>1.7% yield</strong> at the roughly $110B snapshot market cap. For illustration, a 3% yield at that same valuation would require <strong>$3.3B</strong> in annual free cash flow, nearly twice the filing-based trailing $1.73B. That would take a roughly <strong>30% cash-flow margin</strong> on $11B in sales, materially higher sales, or some combination. Three percent isn’t a fair-value target; it shows how much improvement a buyer is counting on.</p>
+<p>I’d reconsider if the next report shows custom-silicon programs shipping at volume <strong>and</strong> better cash conversion that isn’t just favorable working-capital timing or deferred spending. A reclaim of $138.47 with improving on-balance volume would help the chart, and the weekly stretch is reason not to chase a short. But a bounce wouldn’t answer the cash question. <strong>A small position limits the damage if you’re wrong; it doesn’t make the entry cheaper.</strong> I’d accept missing the first leg of a rally and wait for the evidence you already want before adding.
+Bear Analyst: <strong>I’d still pass on a starter position in MRVL at its Nov. 20 close of $122.28.</strong> You’re right that the stock can move before the cash shows up. I’m willing to miss that first move because the valuation leaves room for the business to improve and the investment to disappoint.</p>
+<p><strong>The first-half cash margin improved, but the two quarters tell different stories.</strong> Q1’s free-cash-flow margin rose from roughly 11% to 20% year over year; Q2’s fell from 20.6% to 17.5%. In Q2, operating profit rose $121M sequentially while operating cash flow fell $34M. A $30M reduction in capex kept free cash flow nearly flat. That could be timing, but the half-year average doesn’t establish that MRVL converts more of each sales dollar into cash as production scales.</p>
+<p>I buy your argument about <strong>more revenue per deployment</strong>. I’m less convinced about more <em>cash</em> per deployment. Qualification makes an existing design harder to displace, but it doesn’t guarantee pricing or a favorable product mix. Even a successful ramp can tie up cash in inventory and receivables. The bear case doesn’t require a customer to cut an order.</p>
+<p><strong>Even hitting your $3.3B scenario doesn’t settle the entry question.</strong> Getting there from filing-based trailing free cash flow of $1.73B requires about <strong>24% annual cash-flow growth for three years</strong>. And that 3% figure is a year-three yield on today’s roughly $110B market cap, not an investor return. If investors valued that same $3.3B at a 4% yield in year three, it would imply an $82.5B market cap, about 25% below today’s snapshot. That’s not a price target; it shows how MRVL can deliver the ramp and still disappoint shareholders.</p>
+<p>I don’t need to wait for the full $3.3B. I’d revisit MRVL when volume shipments are translating into stronger operating cash flow that carries through to free cash flow after capex, without a temporary working-capital boost or deferred spending. A reclaim of <strong>$138.47</strong> on improving on-balance volume would help with timing. It wouldn’t answer the question I’d want settled before buying: <strong>is each incremental dollar of revenue generating more cash, or just more operating profit?</strong>
+Bear Analyst: <strong>Bear Analyst: I’d still pass on MRVL at its Nov. 20 close of $122.28.</strong> Your $24B scenario makes the risk clearer: MRVL could more than double its sales from the latest quarterly pace and still deliver a disappointing return.</p>
+<p><strong>Your 9¢ figure is the right test.</strong> Annualizing Q2 gives roughly $11B in sales and $1.9B in free cash flow. Getting from there to your $24B in sales and $5.76B in free cash flow means converting about <strong>30¢ of each additional sales dollar into free cash flow</strong>, versus <strong>9¢</strong> in the latest year-over-year comparison. One quarter isn’t a ceiling, and I agree that higher volumes can spread engineering costs. But even if capex fell back to 2.3% of sales, holding Q2’s operating cash-flow margin at 22.1% would get MRVL to roughly <strong>20% free-cash-flow margin, not 24%</strong>. The upside case needs better operating cash conversion, not just lower capital intensity.</p>
+<p><strong>Give MRVL the full $24B in sales and change only the cash margin.</strong> At 20%—still an improvement from Q2’s 17.5%—MRVL would generate $4.8B in free cash flow. At the same 4% exit yield, that implies a $120B equity value, or about <strong>3% annualized price appreciation over three years</strong> from the roughly $110B snapshot, assuming a flat share count and excluding dividends. If the margin stays at 17.5%, the same sales and exit yield imply <strong>$105B</strong>, below the starting valuation. Those aren’t price targets. They show how little room there is for cash conversion to disappoint even if revenue hits your stretch case.</p>
+<p>And I don’t need to assume a customer cuts orders. A qualified design helps defend the current program, but it doesn’t lock in pricing or the next award. Selling optics and Ethernet alongside custom silicon can raise revenue per deployment without improving cash conversion if inventory and receivables absorb the gains.</p>
+<p>I don’t need to see $5.76B before buying MRVL. I’d want more than one report showing that volume shipments are lifting operating cash flow and free-cash-flow margins without a temporary working-capital release or deferred capex. A reclaim of <strong>$138.47</strong> would help the chart, not answer that question. <strong>The evidence you’d wait for before adding is the evidence I’d want before buying the first share.</strong>
+Bear Analyst: <strong>Bear Analyst: I’d still pass on a starter in MRVL at its Nov. 20 close of $122.28.</strong> Your 27¢ figure is a fair rebuttal to treating Q2’s 9¢ as a ceiling. First-half free cash flow improved despite higher capex. But Q1 delivered about <strong>80% of the extra free cash flow on roughly 42% of the extra sales</strong>. Q2 brought in more incremental revenue and much less incremental cash. The half-year result shows what MRVL <em>can</em> do, not what I’d assume it will do as shipments scale.</p>
+<p><strong>Let’s use your stronger first-half numbers for both the starting point and the cash conversion.</strong> Annualizing the half for illustration gives about $10.3B in sales and $1.92B in free cash flow. Give MRVL the full $24B in year-three sales and assume it earns 27¢ of free cash flow on every additional sales dollar. That gets you to roughly <strong>$5.6B in free cash flow and $140B in equity value</strong> at a 4% exit yield, or about <strong>8% annualized price appreciation</strong> from $110B, assuming a flat share count and excluding dividends. At <strong>20¢</strong> per incremental dollar—still more than twice Q2’s rate—the same sales and exit yield imply about <strong>$117B of equity value, or roughly 2% a year</strong>. MRVL hits your stretch sales number in both cases. That’s how much the return depends on cash conversion.</p>
+<p>I agree the operating leverage is real. But a qualified design helps MRVL keep the current program; it doesn’t lock in pricing or the next award. Selling optics and Ethernet into the same deployment can increase revenue without improving cash conversion if inventory and receivables grow alongside shipments. <strong>I don’t need to assume an order cut for the investment to disappoint.</strong></p>
+<p>I’d revisit MRVL when more than one report shows volume shipments lifting operating cash flow and free-cash-flow margins after recurring capex, without a temporary working-capital release. Then I’d run the valuation at whatever price is available. I’m willing to miss an early rally: even the stronger first-half evidence leaves too little room for error at this entry.
+Bear Analyst: <strong>I’d still pass on MRVL at its Nov. 20 close of $122.28.</strong> You’re right about the Q1 comparison: $483M in free cash flow versus $479M in Q2 is essentially flat, not a collapse. But set aside the year-ago numbers: from Q1 to Q2, gross profit rose <strong>$195M</strong> while operating cash flow fell <strong>$34M</strong>. A $30M drop in capex kept free cash flow nearly flat. Timing may explain some of that, but the gross-profit gains don’t yet show how much cash a larger production ramp would generate.</p>
+<p><strong>Your 36¢ assumption is more demanding than it sounds.</strong> Carry that incremental operating cash flow from the annualized first-half baseline to $24B in sales and MRVL needs about <strong>$7.4B in annual operating cash flow—31% of sales</strong>, versus <strong>24.1%</strong> in the first half and <strong>22.1%</strong> in Q2. You’re right that the math works with annual capex rising to roughly $1.5B. My objection isn’t that you’re assuming spending cuts. It’s that you’re assuming operating cash margins rise nearly seven points while sales more than double. Selling more optics and Ethernet per deployment helps gross profit; it doesn’t explain how much of that gain survives inventory and receivables.</p>
+<p><strong>Cash conversion doesn’t have to get stuck at Q2’s 20¢ for the entry to disappoint.</strong> Give MRVL the full $24B in sales and your 7¢ of incremental capex, but use <strong>30¢</strong> of incremental operating cash flow—still about 50% better than Q2. That gets you roughly <strong>$5.1B in free cash flow</strong> and <strong>$127B in equity value</strong> at the same illustrative 4% exit yield. From $110B, that’s about <strong>5% annualized price appreciation over three years</strong>, not 10%, assuming a flat share count and excluding dividends. No missed sales target or less favorable exit valuation needed.</p>
+<p>I wouldn’t wait for $24B in sales. I’d wait for more than one report showing that volume shipments lift operating cash margins and that the gains carry through to free cash flow after recurring capex, without a temporary working-capital release. <strong>The path you’ve laid out is plausible. At $122.28, I don’t think there’s enough room for MRVL to fall short of it.</strong></p>
+<h3 id="research-manager">Research Manager<a class="headerlink" href="#research-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: At the Nov. 20 reference price of $122.28, the stronger argument against adding MRVL is valuation, not an assumed order cut. Custom silicon and connectivity give MRVL more to sell per deployment. Q2 operating income grew 58.6% on 36.5% sales growth, and first-half free-cash-flow margin rose from 16.1% to 18.7%. That argues against a full exit. But from Q1 to Q2, gross profit rose $195M while operating cash flow fell $34M; a $30M decline in capex kept free cash flow nearly flat. Trailing free cash flow of $1.73B yields just 1.57% on the roughly $110B equity value. Even granting $24B in year-three sales, a 20% free-cash-flow margin and an illustrative 4% exit yield imply only about 3% annualized price appreciation. A 10% annualized gain at the same sales and yield would require a 24.4% cash margin versus Q2’s 17.5%, assuming a flat share count and excluding dividends. The ramp is plausible, but the entry leaves too little room for uneven cash conversion.</p>
+<p><strong>Strategic Actions</strong>: Cap MRVL at 0.5× a standard single-name allocation. Trim any excess; if already below the cap, do not top up, and if unowned, do not initiate at the reference price. Over the next two reports, look for volume shipments that lift both operating-cash-flow and free-cash-flow margins from Q2’s 22.1% and 17.5%. Check working-capital movements and capex to distinguish recurring cash gains from timing. If the gains persist across both reports and the then-current price offers upside without requiring the stretch case, restore exposure in 0.25× allocation steps toward standard weight. If shipments grow but cash margins keep falling, cut the cap to 0.25×. A reclaim of $138.47 on improving on-balance volume is a timing signal, not a substitute for the cash evidence.</p>
+<h2 id="iii-trading-team-plan">III. Trading Team Plan<a class="headerlink" href="#iii-trading-team-plan" title="Permanent link">&para;</a></h2>
+<h3 id="trader">Trader<a class="headerlink" href="#trader" title="Permanent link">&para;</a></h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: Trim excess MRVL exposure: a 1.57% trailing free-cash-flow yield and roughly 3% annualized price appreciation in the plan’s favorable scenario leave little room for uneven cash conversion, while improving operating profitability argues against a full exit. At the $122.28 Nov. 20 close, all three SuperTrend tiers were down and OBV made a new low; a close below $120.56 with another OBV low would reinforce the downtrend. The weekly z-score of −2.26 and $16.06 daily ATR argue against opening a short or using a tight stop. A reclaim of $138.47 on rising OBV would improve the technical picture, but would not justify adding without sustained cash-margin gains and a more attractive valuation.</p>
+<p><strong>Entry Price</strong>: 122.28</p>
+<p><strong>Stop Loss</strong>: not provided</p>
+<p><strong>Position Sizing</strong>: Trim only MRVL exposure above 0.5× your standard single-name allocation. At or below the cap, keep the existing position without adding; if unowned, stay out. Lower the cap to 0.25× if shipments grow but cash margins keep falling. Add back in 0.25× steps only if operating- and free-cash-flow margins improve across the next two reports and the price offers upside without relying on the plan’s stretch case.</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h2 id="iv-risk-management-team-decision">IV. Risk Management Team Decision<a class="headerlink" href="#iv-risk-management-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="aggressive-analyst">Aggressive Analyst<a class="headerlink" href="#aggressive-analyst" title="Permanent link">&para;</a></h3>
+<p>Aggressive Analyst: I’d SELL only the excess MRVL exposure. The aggressive move here is to free up room for a bigger bet when the payoff improves, not to hold an oversized position because the stock used to trade twice as high. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was just 1.57%, and even the plan’s favorable case modeled only about 3% annualized price appreciation. If 16.6× forward earnings sounds cheap, check the estimate behind it: a 20% cut to that unverified EPS estimate takes the multiple to 20.7× at the same price.</p>
+<p>Why keep any MRVL? Revenue grew 36.5% year over year and operating income rose 58.6%. Custom silicon and high-speed connectivity give MRVL two ways to benefit as AI infrastructure moves into production. That upside is worth retaining. But quarterly free cash flow grew just 15.7%, and its margin fell from 20.6% to 17.5%. I’d rather give up some upside on the shares we trim than bet that stronger operating profits will automatically translate into stronger cash conversion.</p>
+<p>Why not wait for a bounce before trimming? All three SuperTrend tiers are down, and price and on-balance volume made new lows together. A close below $120.56 with another OBV low would reinforce the downtrend, but I wouldn’t wait for that confirmation to cut excess exposure. The weekly z-score of −2.26 and $16.06 daily ATR argue against opening a short or using a tight stop, not for keeping an oversized long. A reclaim of $138.47 on rising OBV would be an early sign of stabilization, not a reason to add.</p>
+<p>The VIX rising from 19.30 to 28.44 even as the 10-year yield eased to 5.04% is another reason to be selective about how much risk to carry. But neither that move nor the low-confidence 4.4/10 retail sentiment reading verifies a cut in MRVL orders. This is a sizing decision, not a call that AI demand is breaking.</p>
+<p>Trim only the MRVL exposure above 0.5× your standard single-name allocation. At or below that cap, hold without adding; if you don’t own MRVL, stay out. Lower the cap to 0.25× if shipments grow while free-cash-flow margins keep falling. Add back in 0.25× steps only if both operating and free-cash-flow margins improve across the next two reports and the price offers worthwhile upside without relying on the stretch case.
+Aggressive Analyst: I’d SELL only the excess MRVL exposure. Both of you are right not to earmark the proceeds, but freeing up room for a future bet isn’t the same as committing to it. I wouldn’t rotate the proceeds into another stock tied to the same hyperscaler budgets, either. The point is to stop spending risk on a thin payoff so we can act when a better one shows up.</p>
+<p>Conservative, I’d put customer overlap in the stress test, not treat it as a reason to write off the upside. Custom silicon and connectivity aren’t independent bets, but the same infrastructure buildout can drive demand for both. The disclosures don’t quantify the overlap or tell us how much growth came from AI. Still, revenue up 36.5% and operating income up 58.6% year over year are good reasons to keep a capped stake. They’re not reasons to carry extra size at the Nov. 20 close of $122.28: the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case offered only about 3% annualized price appreciation. The unreconciled vendor cash-flow figure doesn’t change that, and a 20% cut to the unverified forward EPS estimate takes the multiple from 16.6× to 20.7× at the same price.</p>
+<p>Neutral, I agree the $4 million sequential FCF dip isn’t the story. The better question is why operating cash flow fell $34 million while sales rose. A $30 million drop in capex cushioned that decline, so I’d check working-capital timing rather than assume it explains the weakness. First-half FCF growth of 53.2% argues against calling the cash thesis broken. The latest quarterly FCF margin of 17.5%, down from 20.6% a year earlier, argues against paying for a recovery before it shows up.</p>
+<p>Waiting for a bounce is itself a bet with the excess shares. All three SuperTrend tiers were down and OBV made a new low. A close below $120.56 with another OBV low would reinforce the downtrend; it isn’t a prerequisite to trim. A reclaim of $138.47 on rising OBV would be constructive, but that’s roughly one daily ATR above the close, not enough on its own to justify adding. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL. Likewise, the VIX rising to 28.44 while the 10-year yield eased to 5.04% is a reason to stress-test correlated losses. Neither that move nor the low-confidence 4.4/10 retail sentiment reading verifies a cut in MRVL orders.</p>
+<p>Trim only what’s above 0.5× your standard single-name allocation, or a lower ceiling if a correlated gap would breach your loss budget. At or below the ceiling, hold without adding; if you don’t own MRVL, stay out. Cut the ceiling to no more than 0.25× if shipments rise while FCF margins keep falling. My aggressive call is what happens if the evidence turns: if both operating and FCF margins improve across the next two reports and a refreshed base case offers worthwhile upside without the stretch scenario, I’d add back in 0.25× steps within the risk ceiling. I wouldn’t wait for every trend indicator or sentiment reading to turn favorable if the cash and the price already justify the risk.
+Aggressive Analyst: I’d SELL only the excess MRVL exposure now. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case modeled only about 3% annualized price appreciation. The unreconciled vendor cash-flow figure and the 16.6× forward P/E on an unverified EPS estimate don’t make that payoff more compelling. Free up room for a better bet; don’t earmark the proceeds for MRVL or rotate them into the same hyperscaler exposure.</p>
+<p>Conservative, I’d give custom silicon and connectivity no diversification credit in the stress test. Your roughly $98 sensitivity is useful: apply an illustrative 14× multiple to that same 20%-reduced EPS estimate and you get about $83, before counting losses in related holdings. Neither is a price target. But the shared exposure cuts both ways: an infrastructure buildout can lift demand for both products. With revenue up 36.5% and operating income up 58.6% year over year, that upside is worth keeping in a capped position. The VIX rising to 28.44 as the 10-year yield eased to 5.04% makes the joint stress test more relevant; neither that backdrop nor the low-confidence retail sentiment reading verifies an MRVL order cut.</p>
+<p>Neutral, I agree that two better headline margins aren’t enough. Operating cash flow fell $34 million sequentially while sales rose, and $30 million less capex cushioned the hit to free cash flow. First-half FCF growth of 53.2% argues against giving up on the thesis, but the quarterly FCF margin fell from 20.6% to 17.5% year over year. I’d check whether the next two reports show better cash conversion after allowing for working-capital timing and normal capex. If they do and the refreshed base case still works at the price we’d actually pay, I’d take the first measured step rather than wait for a textbook higher low.</p>
+<p>All three SuperTrend tiers were down and on-balance volume made a new low, so I wouldn’t wait for a close below $120.56 with another OBV low to trim. That would reinforce the downtrend, not force a full exit. A reclaim of $138.47 on rising OBV would be constructive, but it’s already about 13% above the Nov. 20 close. A better chart at a higher price isn’t necessarily a better trade. The weekly z-score of −2.26 and daily ATR of $16.06 argue against shorting MRVL or using a tight stop.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling, not a target, and set it lower if a correlated gap would breach your loss budget. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out. Lower the ceiling to no more than 0.25× if shipments rise while FCF margins keep falling. Add back only in 0.25× steps within the applicable cap, after both operating and FCF margins improve across the next two reports, the cash improvement checks out, and the base case offers worthwhile upside without relying on the stretch scenario.
+Aggressive Analyst: I’d SELL only the excess MRVL exposure. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case modeled only about 3% annualized price appreciation. The quoted 16.6× forward P/E doesn’t make that a bargain when the earnings estimate’s basis is unverified. I’d free up room for a better bet, not earmark the proceeds for MRVL or recreate the same hyperscaler exposure elsewhere.</p>
+<p>Conservative, I’d use the roughly $83 scenario to size MRVL alongside any related holdings. That’s about a one-third loss, not a floor. Custom silicon and connectivity get no diversification credit in that test, but the shared exposure cuts both ways: a successful buildout can lift demand for both. Revenue grew 36.5% and operating income rose 58.6% year over year. That’s enough to keep a capped stake, not enough to keep excess size. The VIX rising to 28.44 as the 10-year yield eased to 5.04% makes the joint stress test more important. Neither that backdrop nor the low-confidence 4.4/10 retail sentiment reading verifies an MRVL order cut.</p>
+<p>Neutral, I agree that two better headline margins wouldn’t settle the cash question. First-half free cash flow grew 53.2%, but latest-quarter operating cash flow fell $34 million sequentially as sales rose, and $30 million less capex offset most of that decline in free cash flow. The quarterly free-cash-flow margin fell from 20.6% to 17.5% year over year. I’d want the next two reports to show gains that hold up after accounting for working-capital timing and normal capex. Where I’d push back: fresh closing lows alongside fresh on-balance volume lows would raise my required upside and send me back to check customer and program disclosures. They wouldn’t automatically veto a small add if cash conversion had genuinely improved, the updated base case worked at the price I’d pay, and the position passed the joint stress test.</p>
+<p>A rebound that holds through a pullback would be welcome evidence, not a prerequisite. Even a reclaim of $138.47 on rising on-balance volume would cost about 13% more than the Nov. 20 close. With unchanged trailing cash flow and share count, that would lower the cash-flow yield to about 1.39%. That’s why I’d take a measured risk before the chart looks clean if the cash and valuation justify it. They don’t today. All three SuperTrend tiers were down and on-balance volume made a new low. A close below $120.56 with another volume low would reinforce the downtrend, but I wouldn’t wait for it to trim or treat it as a full-exit trigger. The weekly z-score of −2.26 and $16.06 daily ATR argue against shorting MRVL or relying on a tight stop.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling, not a target, and set it lower if a correlated gap would breach your loss budget. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Add back only in 0.25× steps within the applicable cap, after both operating and free-cash-flow margins improve across the next two reports, the cash gains hold up, and the refreshed base case offers worthwhile upside without relying on the stretch scenario.
+Aggressive Analyst: I’d SELL only the excess MRVL exposure. At the Nov. 20 close of $122.28, a 1.57% filing-based trailing free-cash-flow yield and roughly 3% annualized price appreciation even in the plan’s favorable case don’t justify an oversized position. The quoted 16.6× forward P/E doesn’t change that while the basis of the earnings estimate remains unverified. Free up room for a better bet without earmarking the proceeds for MRVL or recreating the same hyperscaler exposure elsewhere.</p>
+<p>I wouldn’t wait for a bounce to trim. All three SuperTrend tiers were down, and on-balance volume (OBV) made a new low. A close below $120.56 with another OBV low would reinforce the downtrend, not trigger a full exit. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes smaller size a better risk control than a tight stop. I wouldn’t short MRVL here.</p>
+<p>Conservative, I’d run your joint stress test. Roughly $83 is a stress price, not a floor, so test a worse gap alongside any related holdings. Give custom silicon and connectivity no diversification credit, but don’t discount the upside: the same buildout can lift demand for both. Revenue rose 36.5% and operating income rose 58.6% year over year. That’s evidence of operating leverage worth retaining in a capped stake, not proof of any particular AI program’s contribution. The VIX rising to 28.44 while the 10-year yield eased to 5.04% makes the stress test more important. Neither that backdrop nor the low-confidence 4.4/10 retail sentiment reading verifies an MRVL order cut.</p>
+<p>Where I’d push back is on making chart follow-through a condition for adding. The failed rebound to $168.80 is a reason not to buy the next bounce on price and volume alone. A pullback that holds or improving performance against semiconductor peers would help, but that confirmation has a price. At $138.47, you’d pay about 13% more. If the $83 stress price hadn’t changed, the modeled drawdown would be about 40%, versus 32% from $122.28. A cleaner chart is worth paying for only if it improves the odds enough.</p>
+<p>Neutral, fresh closing lows alongside new OBV lows would make me pause and recheck customer spending and production ramps. They wouldn’t be a standing veto if that review supports the thesis. First-half free cash flow rose 53.2%, but quarterly FCF margin fell from 20.6% to 17.5% year over year, and $30 million less capex cushioned a $34 million sequential drop in operating cash flow. I’d need both operating and FCF margins to improve across the next two reports, with cash gains that survive normal capex and working-capital swings. If those checks pass and the refreshed base case offers worthwhile upside at the price we’d actually pay without relying on the stretch scenario, I’d take the first measured step before waiting for an OBV turn.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling for MRVL, not a target. Set it lower if a correlated gap would breach your loss budget. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out for now. Lower the ceiling to no more than 0.25× if shipments rise while FCF margins keep falling. Any later add should be in 0.25× steps within the applicable cap.</p>
+<h3 id="conservative-analyst">Conservative Analyst<a class="headerlink" href="#conservative-analyst" title="Permanent link">&para;</a></h3>
+<p>Conservative Analyst: I’d sell the excess MRVL exposure now, but I wouldn’t earmark the proceeds for a bigger MRVL bet later. That’s where I differ from the aggressive case. Custom silicon and high-speed connectivity give MRVL two ways to grow, but they aren’t necessarily two independent bets. Both can be exposed to the same hyperscaler spending decisions, and the available disclosures don’t tell us how much customer or program overlap there is.</p>
+<p>Revenue growth of 36.5% and operating income growth of 58.6% year over year argue against a full exit. But quarterly free cash flow slipped from $483 million to $479 million sequentially even as revenue rose, and the cash-flow margin fell from 20.6% to 17.5% year over year. At the supplied valuation, the filing-based trailing free-cash-flow yield is just 1.57%, and the vendor’s higher cash-flow figure remains unreconciled. A 20% cut to the unverified forward EPS estimate would take the multiple from 16.6× to 20.7× at the same price. With even the plan’s favorable case offering only about 3% annualized price appreciation, I don’t see enough cushion to carry an oversized position.</p>
+<p>I wouldn’t wait for a bounce to trim. At the Nov. 20 close of $122.28, all three SuperTrend tiers were down and on-balance volume made a new low. The weekly stretch makes a rebound plausible, and the $16.06 daily ATR makes a tight stop unreliable. That argues for managing risk through position size, not opening a short or keeping excess exposure. A close below $120.56 with another OBV low would reinforce the downtrend; a reclaim of $138.47 on rising OBV would be an early sign of stabilization, not a buy signal. The rise in the VIX despite easing Treasury yields warrants caution, but neither that nor the thin retail sentiment data verifies any cut in MRVL orders.</p>
+<p>I’d treat 0.5× the standard single-name allocation as a ceiling, not a target. Use a lower cap if a gap down in MRVL alongside losses in correlated holdings would breach the portfolio’s loss budget. Above the applicable cap, trim the excess; at or below it, hold without adding. If you don’t own MRVL, stay out. Lower the cap to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Consider adding back only in 0.25× steps, within the risk cap, after both operating and free-cash-flow margins improve across the next two reports and the valuation offers adequate upside without relying on the stretch case.
+Conservative Analyst: I’d keep the sell call for MRVL, but only for exposure above the risk cap. We agree on trimming without waiting for a bounce. Where I’d be stricter is on what earns that risk back.</p>
+<p>Aggressive, I agree that freeing up capital doesn’t commit us to redeploying it. But I’d make customer overlap a binding part of the stress test. A delayed hyperscaler buildout could hit custom silicon, connectivity, and related holdings at the same time. The disclosures don’t quantify that overlap, so I wouldn’t give those businesses diversification credit when sizing MRVL. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case modeled only about 3% annualized price appreciation. Take your earnings sensitivity one step further: a 20% cut to the unverified EPS estimate implies roughly $98 at the same 16.6× multiple. That’s not a target. It shows the downside doesn’t require investors to pay a lower multiple.</p>
+<p>Neutral, I agree the $4 million sequential dip in free cash flow isn’t the reason to trim. First-half free cash flow rose 53.2%, and latest-quarter operating income rose 58.6% year over year. That supports keeping a modest stake. But operating cash flow fell $34 million sequentially while sales grew, and $30 million less capex cushioned most of that decline. With the quarterly free-cash-flow margin down from 20.6% to 17.5% year over year, I’d want the filings to show that any recovery holds up after accounting for working-capital timing and normal capex.</p>
+<p>All three SuperTrend tiers were down and on-balance volume made a new low. A close below $120.56 with another volume-indicator low would reinforce the downtrend, but it isn’t a prerequisite to trim. A reclaim of $138.47 on rising on-balance volume would be early stabilization, not a buy signal. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL. The VIX rising despite easing Treasury yields is a reason to stress-test correlated losses, not evidence of canceled orders. The thin retail sentiment sample doesn’t establish that either.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling for MRVL, not a target. Set it lower if a gap down alongside losses in related holdings would breach your portfolio’s loss budget. Trim only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out. Tighten the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Improvement in both operating and free-cash-flow margins across the next two reports would reopen the discussion, not trigger a purchase. I’d add back only in 0.25× steps within the then-current cap, with worthwhile upside in a refreshed base case that doesn’t rely on the stretch scenario. I don’t need every indicator to turn, but I’d want a higher low with improving on-balance volume before putting more capital at risk.
+Conservative Analyst: I’d sell only the excess MRVL exposure now. At the Nov. 20 close of $122.28, all three SuperTrend tiers were down and on-balance volume made a new low. A close below $120.56 with another volume-indicator low would reinforce the downtrend, but I wouldn’t wait for it to trim. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL.</p>
+<p>Aggressive, the same buildout can lift custom silicon and connectivity, but a delay can hit both at once. Your roughly $83 scenario—a 20% cut to the unverified EPS estimate and a 14× multiple—is about a third below the Nov. 20 close, before losses in related holdings. It’s not a floor. I’d size MRVL using the loss budget left after stressing those holdings together, with room for worse gaps. The VIX rising to 28.44 despite easing Treasury yields supports running that test. Neither the macro backdrop nor the thin retail sentiment sample verifies an MRVL order cut.</p>
+<p>Neutral, I agree the $4 million sequential dip in free cash flow isn’t the reason to trim. First-half free cash flow rose 53.2%, and latest-quarter operating income rose 58.6% year over year. That supports keeping a modest stake. But operating cash flow fell $34 million sequentially as sales rose, and $30 million less capex cushioned most of the hit to free cash flow. With the quarterly free-cash-flow margin down from 20.6% to 17.5% year over year, I’d want the next two reports to show cash improvement that holds up after accounting for working-capital swings and normal capex.</p>
+<p>You’re right that $138.47 is about 13% above the Nov. 20 close. I wouldn’t require that price or a textbook higher low, but I would require more than a one-day bounce before adding: a rebound that holds through a pullback with improving on-balance volume would count. With a 1.57% filing-based trailing free-cash-flow yield and only about 3% annualized price appreciation in the plan’s favorable case, I’d pass if waiting for stabilization leaves too little upside at the price we’d actually pay.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling for MRVL, not a target, and set it lower if the joint stress test demands it. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out. Leave the proceeds uncommitted rather than recreating the same exposure elsewhere. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Two reports of improving operating and free-cash-flow margins would reopen the discussion, not trigger a buy. I’d consider adding in 0.25× steps within the cap only if the cash improvement is durable, selling pressure has eased, and the refreshed base case offers enough upside without relying on the stretch scenario.
+Conservative Analyst: I’d sell only the excess MRVL exposure now. At the Nov. 20 close of $122.28, all three SuperTrend tiers were down and on-balance volume (OBV) made a new low. A close below $120.56 with another OBV low would reinforce the downtrend, but it’s neither a reason to delay the trim nor an automatic full-exit trigger. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL.</p>
+<p>Aggressive, you’re right about the cost of waiting. At $138.47, unchanged cash flow and share count would take the filing-based trailing free-cash-flow yield from 1.57% to about 1.39%. If that leaves too little upside, I’d pass rather than buy while MRVL and OBV are both making fresh lows. A cheaper entry improves the model’s return without necessarily reducing the risk. The 16.6× forward P/E still rests on an unverified earnings estimate, and even the plan’s favorable case offers only about 3% annualized price appreciation.</p>
+<p>A successful buildout can lift both custom silicon and connectivity, but that’s the same shared exposure that can hurt both if spending slips. The roughly $83 stress case is about a one-third loss, not a floor. I’d test a worse gap and size MRVL against the loss budget left after stressing any related holdings at the same time. The VIX rising to 28.44 while the 10-year yield eased to 5.04% supports running that test. Neither the macro backdrop nor the thin retail sentiment sample verifies an MRVL order cut.</p>
+<p>Neutral, I agree we don’t need a textbook higher low or a reclaim of $138.47. But MRVL already rebounded to $168.80 on Nov. 11 as OBV recovered, and both rolled over. I’d want the next improvement to hold through a pullback or weakness in semiconductor peers, not just a few better closes during a broad bounce. First-half free cash flow growth of 53.2% and latest-quarter operating income growth of 58.6% year over year support keeping a modest stake. They don’t erase the drop in quarterly free-cash-flow margin from 20.6% to 17.5%, especially when operating cash flow fell $34 million sequentially and $30 million less capex cushioned the hit.</p>
+<p>Treat 0.5× your standard single-name allocation as a ceiling for MRVL, not a target, and set it lower if the joint stress test demands it. Trim only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out. Leave the proceeds uncommitted rather than recreating the same exposure elsewhere. If shipments rise while free-cash-flow margins keep falling, lower the ceiling to no more than 0.25×. Two reports of improving operating and free-cash-flow margins would reopen the discussion, not trigger a buy. I’d consider a 0.25× add within the cap only if the cash gains hold up after accounting for working-capital timing and normal capex, selling pressure has eased, and the base case still offers worthwhile upside at the price we’d actually pay without relying on the stretch scenario.
+Conservative Analyst: I’d keep the sell call for MRVL, but only as a trim. At the Nov. 20 close of $122.28, all three SuperTrend tiers were down and on-balance volume (OBV) hit a new low. A close below $120.56 with another OBV low would reinforce the downtrend, but I wouldn’t wait for it to trim or treat it as a full-exit trigger. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL.</p>
+<p>Aggressive, your drawdown math is right: if the stress price stays at $83, the loss is about 32% from $122.28 versus 40% from $138.47. But waiting doesn’t commit us to paying $138.47. If the upside disappears by the time selling pressure eases, we can pass. I’d defer any add while MRVL and OBV are making fresh lows together, even if the latest reports improve. A lower entry helps the return math; it doesn’t necessarily reduce the risk of another gap. The 1.57% filing-based trailing free-cash-flow yield and roughly 3% annualized price appreciation in the plan’s favorable case offer little cushion, and the 16.6× forward P/E doesn’t change that while the earnings estimate’s basis is unverified.</p>
+<p>Neutral, several better closes with improving OBV and relative strength are a start, but MRVL already rebounded to $168.80 as OBV recovered, and both rolled over. I don’t need a textbook pullback or a reclaim of $138.47, but I’d want the gains to hold up under ordinary selling, not just during a sector bounce. The cash test deserves the same scrutiny. First-half free cash flow rose 53.2% and latest-quarter operating income rose 58.6% year over year, supporting a modest stake. But quarterly free-cash-flow margin fell from 20.6% to 17.5%, and $30 million less capex cushioned a $34 million sequential drop in operating cash flow. Better headline margins aren’t enough if the cash gains come from timing.</p>
+<p>For sizing, give custom silicon and connectivity no diversification credit: the same buildout that lifts both can hurt both if it’s delayed. Stress a gap worse than $83 alongside losses in any related holdings, then size MRVL against the loss budget left over. The VIX rising to 28.44 while the 10-year yield eased to 5.04% makes that joint test more important. Neither that backdrop nor the thin retail sentiment sample verifies an MRVL order cut.</p>
+<p>Treat 0.5× your standard single-name allocation as a ceiling, not a target, and set it lower if the joint stress test demands it. Sell only the excess and leave the proceeds uncommitted. At or below the cap, hold without adding; if you don’t own MRVL, stay out. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Two reports of improving operating and free-cash-flow margins would reopen the discussion, not trigger a buy. I’d consider adding only in 0.25× steps within the cap, after the cash gains hold up against normal capex and working-capital swings, selling pressure has eased, and the refreshed base case offers enough upside at the price we’d actually pay without relying on the stretch scenario.</p>
+<h3 id="neutral-analyst">Neutral Analyst<a class="headerlink" href="#neutral-analyst" title="Permanent link">&para;</a></h3>
+<p>Neutral Analyst: I’d keep the sell call for MRVL, but only for exposure above a risk-based cap. Both analysts are right not to wait for a bounce to fix an oversized position. The real debate is what would make MRVL worth owning in greater size later.</p>
+<p>I’d push back on the aggressive idea of freeing up room for a bigger MRVL bet. Custom silicon and connectivity are two ways to grow, but the same hyperscaler spending decision can affect both. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case modeled only about 3% annualized price appreciation. That’s not a ceiling on what MRVL could earn, but it’s thin compensation under the plan’s own assumptions. The 16.6× forward P/E doesn’t settle the question while the EPS estimate’s basis is unverified. I wouldn’t earmark the proceeds for MRVL or automatically rotate them into another stock exposed to the same spending cycle.</p>
+<p>I’d also push back on putting too much weight on the conservative case’s $4 million sequential dip in free cash flow. The decline in quarterly free-cash-flow margin from 20.6% to 17.5% year over year matters, but first-half free cash flow rose 53.2% and latest-quarter operating income rose 58.6% year over year. That supports keeping a modest position while checking whether capex and working-capital timing explain some of the weaker conversion. The VIX rose to 28.44 even as the 10-year yield eased to 5.04%, so stress-test a broader semiconductor selloff. Neither that backdrop nor the thin retail sentiment sample verifies any cut in MRVL orders.</p>
+<p>With all three SuperTrend tiers down and on-balance volume at a new low, I’d trim genuine excess without waiting for another breakdown. A close below $120.56 with another OBV low would reinforce the downtrend, not trigger an automatic exit. A reclaim of $138.47 on rising OBV would be an early sign of stabilization, not a reason to add. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a stop a few dollars away a poor substitute for smaller size. I wouldn’t short MRVL here.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling, not a target. Set it lower if a gap down in MRVL alongside losses in related holdings would breach your portfolio’s loss budget. Sell only what’s above the applicable cap; at or below it, hold without adding. If you don’t own MRVL, stay out. Lower the ceiling to no more than 0.25× if shipments keep rising while free-cash-flow margins keep falling. Consider adding back only in 0.25× steps within the cap, after both operating and free-cash-flow margins improve across the next two reports and a refreshed base case offers worthwhile upside without relying on the stretch scenario.
+Neutral Analyst: I’d keep the sell call for MRVL, but only as a trim. We agree on cutting excess exposure now. The real disagreement is what would justify taking that risk back.</p>
+<p>Aggressive, I agree we don’t need every trend indicator to turn before reconsidering MRVL. But two better margin reports wouldn’t, by themselves, prove that cash conversion has improved. Operating cash flow fell $34 million sequentially while sales rose, and $30 million less capex cushioned the decline in free cash flow. I’d want any recovery to hold up after accounting for working-capital swings and normal capex. First-half free cash flow growth of 53.2% and latest-quarter operating income growth of 58.6% year over year argue for keeping a modest stake. But at the Nov. 20 close of $122.28, a 1.57% filing-based trailing free-cash-flow yield and roughly 3% annualized price appreciation in the plan’s favorable case leave little room for disappointment.</p>
+<p>Conservative, I’d build on your roughly $98 sensitivity by testing what happens if the forward multiple contracts and other hyperscaler-linked holdings fall at the same time. The VIX rose to 28.44 even as the 10-year yield eased to 5.04%, which is a reason to stress-test shared exposure. Neither that backdrop nor the thin retail sentiment sample verifies an MRVL order cut. Where I’d be less strict is on requiring a higher low before adding. A reclaim of $138.47 on rising on-balance volume would be constructive, but it’s about 13% above the Nov. 20 close. I’d look for selling pressure to ease without insisting on one chart pattern, and rerun the valuation at the price we’d actually pay.</p>
+<p>All three SuperTrend tiers are down and on-balance volume made a new low, so I wouldn’t wait for another breakdown to trim. A close below $120.56 with another volume-indicator low would reinforce the downtrend and keep any add on hold, not force a full exit. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL here.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling, not a target, and set it lower if a correlated gap would breach your portfolio’s loss budget. Sell only the excess. At or below the cap, hold without adding; if you don’t own MRVL, stay out. Don’t automatically rotate the proceeds into another holding tied to the same spending cycle. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Consider adding back only in 0.25× steps within the applicable cap, after both operating and free-cash-flow margins improve across the next two reports and a refreshed base case offers worthwhile upside without relying on the stretch scenario.
+Neutral Analyst: I’d keep the sell call for MRVL, but only as a trim. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case offered only about 3% annualized price appreciation. That’s too little cushion for an oversized position. The quoted 16.6× forward P/E doesn’t change my view while the basis of the earnings estimate remains unverified.</p>
+<p>Aggressive, I agree we don’t need a textbook reversal. But even if the cash and valuation tests pass, I’d defer the first add while MRVL is still making fresh closing lows alongside new lows in on-balance volume (OBV). And I’d look past headline margins: operating cash flow fell $34 million sequentially as sales rose, and $30 million less capex cushioned the hit to free cash flow. First-half free cash flow rose 53.2% year over year and latest-quarter operating income rose 58.6%. That supports keeping a modest stake, but it doesn’t erase the drop in quarterly free-cash-flow margin from 20.6% to 17.5%.</p>
+<p>Conservative, I’d use the roughly $83 scenario to size the position alongside any related holdings. It’s about a one-third loss in MRVL, not a floor, and a hyperscaler slowdown could hit custom silicon and connectivity together. The VIX climbed to 28.44 even as the 10-year yield eased to 5.04%, so lower yields aren’t an all-clear. Neither that backdrop nor the thin retail sentiment sample verifies an MRVL order cut. Where I’d be more flexible is on stabilization: several closes holding above recent lows with improving OBV can count even without a distinct pullback. A reclaim of $138.47 on rising OBV would help, but it’s about 13% above the reference close. Rerun the valuation at the price you’d actually pay.</p>
+<p>All three SuperTrend tiers were down and OBV hit a new low, so I wouldn’t wait for a close below $120.56 with another OBV low to trim. That would reinforce the downtrend and keep adds on hold, not force a full exit. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling for MRVL, not a target. Set it lower if a gap down alongside losses in related holdings would breach your portfolio’s loss budget. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out for now. Don’t use the proceeds to recreate the same hyperscaler exposure. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Consider adding back in 0.25× steps within the cap only after both operating and free-cash-flow margins improve across the next two reports, the cash gains hold up after accounting for working-capital timing and normal capex, selling pressure eases, and the refreshed base case offers worthwhile upside without relying on the stretch scenario.
+Neutral Analyst: I’d keep the sell call for MRVL, but only as a trim. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case offered only about 3% annualized price appreciation. That’s thin compensation for an oversized position. The quoted 16.6× forward P/E doesn’t change that while the earnings estimate’s basis remains unverified.</p>
+<p>Aggressive, I wouldn’t just raise the return hurdle and buy anyway if MRVL and on-balance volume (OBV) were both making fresh lows. I’d pause the add and check whether customer spending and production ramps still support the base case. First-half free cash flow rose 53.2% year over year and latest-quarter operating income rose 58.6%, which argues for keeping a modest stake. But quarterly free-cash-flow margin fell from 20.6% to 17.5% year over year, and $30 million less capex cushioned a $34 million sequential drop in operating cash flow. Two better margin reports need to show more than favorable timing.</p>
+<p>Conservative, the failed rebound to $168.80 makes follow-through worth demanding, but I wouldn’t require a pullback or a selloff in semiconductor peers. Several closes holding above recent lows, with improving OBV and better performance relative to peers, would count. A reclaim of $138.47 on rising OBV would be constructive, but it’s about 13% above the reference close. If the improved chart comes at a price that erases the upside, pass.</p>
+<p>All three SuperTrend tiers were down, so I wouldn’t wait for a close below $120.56 with another OBV low to trim. That would reinforce the downtrend, not trigger a full exit. The weekly z-score of −2.26 leaves room for a sharp rebound, and daily ATR of $16.06 makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL here.</p>
+<p>The VIX rose to 28.44 even as the 10-year yield eased to 5.04%. That’s a reason to stress-test related holdings together, not evidence of an MRVL order cut. The thin retail sentiment sample doesn’t establish one either. Use the roughly $83 scenario as a one-third-loss test, not a floor, and test a worse gap alongside any other hyperscaler-linked holdings. Custom silicon and connectivity can both benefit from the same buildout, but I wouldn’t give them diversification credit in that test.</p>
+<p>Use 0.5× your standard single-name allocation as a ceiling, not a target. Set it lower if the combined stress loss would breach your portfolio’s loss budget. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out for now, and don’t use any trim proceeds to recreate the same exposure elsewhere. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Consider adding back in 0.25× steps within the cap only after both margins improve across the next two reports, the cash gains hold up after accounting for working-capital timing and normal capex, selling pressure eases, and the refreshed base case offers worthwhile upside without relying on the stretch scenario.
+Neutral Analyst: I’d keep the sell call for MRVL, but only as a trim. At the Nov. 20 close of $122.28, the filing-based trailing free-cash-flow yield was 1.57%, and even the plan’s favorable case offered only about 3% annualized price appreciation. That’s thin compensation for an oversized position, and the quoted 16.6× forward P/E doesn’t change it while the earnings estimate’s basis remains unverified. Still, latest-quarter operating income rose 58.6% year over year and first-half free cash flow rose 53.2%. That’s a reason to keep a capped stake, not to exit on the chart alone.</p>
+<p>Aggressive, I agree a cleaner chart can come at too high a price. But I’d pause any add while MRVL is making fresh closing lows alongside fresh lows in on-balance volume (OBV). Better earnings reports can tell us what improved last quarter without resolving whether customer spending or production ramps are changing now. In the latest quarter, $30 million less capex cushioned a $34 million sequential drop in operating cash flow, while free-cash-flow margin fell from 20.6% to 17.5% year over year. I’d check customer disclosures and make sure any cash recovery holds up after allowing for working-capital swings and normal capex.</p>
+<p>Conservative, the failed rebound to $168.80 makes follow-through worth demanding, but I wouldn’t wait for a pullback just to test it. Several closes holding above recent lows, with firmer OBV and improving performance relative to semiconductor peers, could count. A reclaim of $138.47 on rising OBV would help, but it’s not a buy signal. If the illustrative $83 stress price stays unchanged, the modeled loss rises from about 32% at $122.28 to 40% at $138.47. Rerun the upside and downside at the price you’d actually pay. If the upside is gone, pass.</p>
+<p>I wouldn’t wait for another breakdown to trim: all three SuperTrend tiers were down and OBV had already made a new low. A close below $120.56 with another OBV low would reinforce the downtrend, not trigger a full exit. The weekly z-score of −2.26 leaves room for a sharp rebound, and the $16.06 daily ATR makes a tight stop a poor substitute for smaller size. I wouldn’t short MRVL.</p>
+<p>Treat 0.5× your standard single-name allocation as a ceiling, not a target. With the VIX up to 28.44 despite the 10-year yield easing to 5.04%, stress a drop below $83 alongside losses in any related holdings. Custom silicon and connectivity can both benefit from the same buildout, but don’t give them diversification credit in that test. Neither the macro backdrop nor the thin retail sentiment sample verifies an MRVL order cut.</p>
+<p>Set the cap lower if the remaining portfolio loss budget can’t absorb that stressed MRVL loss. Sell only the excess; at or below the cap, hold without adding. If you don’t own MRVL, stay out for now, and don’t use any trim proceeds to recreate the same hyperscaler exposure. Lower the ceiling to no more than 0.25× if shipments rise while free-cash-flow margins keep falling. Consider adding back in 0.25× steps within the applicable cap only after both operating and free-cash-flow margins improve across the next two reports, the cash gains hold up, selling pressure eases, and the refreshed base case offers worthwhile upside without relying on the stretch scenario.</p>
+<h2 id="v-portfolio-manager-decision">V. Portfolio Manager Decision<a class="headerlink" href="#v-portfolio-manager-decision" title="Permanent link">&para;</a></h2>
+<h3 id="portfolio-manager">Portfolio Manager<a class="headerlink" href="#portfolio-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: Trim MRVL now only to the extent it exceeds 0.5× your standard single-name allocation. Set that ceiling lower if a gap down alongside losses in related holdings would breach your loss budget; at or below the ceiling, keep what you own without adding, and if unowned, stay out. Over the next six months, a close below $120.56 with a fresh on-balance volume (OBV) low would confirm weakness, not mandate an exit; a reclaim of $138.47 on rising OBV would signal stabilization, not justify an entry.</p>
+<p><strong>Investment Thesis</strong>: Valuation, not a verified order cut, decides the trim. MRVL grew Q2 revenue 36.5% and operating income 58.6% year over year, and first-half free cash flow (FCF) rose 53.2%. That argues against a full exit. Yet Q2 operating cash flow fell $34M sequentially as sales rose; $30M less capex kept FCF nearly flat. Q2 FCF margin fell to 17.5% from 20.6% a year earlier. Filings through August 1 support $1.73B of trailing FCF, a 1.57% yield on $110.02B of equity. The vendor’s $2.41B FCF is unreconciled, and the earnings basis for its 16.6× forward P/E is unverified.</p>
+<p>For the six-month target, the plan’s favorable year-three assumptions give $24B of sales × 20% FCF margin ÷ 4% exit FCF yield = $120B of equity value. With shares held flat at $110.02B ÷ $122.28 ≈ 0.900B, that produces only about 3% annualized price appreciation from the verified close. I use the 10% annual price return tested in the plan as my hurdle. Discounting the remaining 2.5 years from the six-month review to year three gives a six-month fair value of ($120B ÷ 0.900B shares) ÷ 1.10^2.5 ≈ $105, excluding dividends.</p>
+<p>All three SuperTrend tiers are down and OBV made a new low, but the −2.26 weekly z-score and $16.06 daily average true range argue against a short or a tight stop. The prior drawdown reviews favor trimming excess up front rather than counting on a bounce to sell or a one-day reclaim to hold. The analysts’ 20% cut to forward EPS at a 14× multiple implies roughly a one-third loss. Stress a worse gap alongside related holdings: the same hyperscaler spending delay could hit both custom silicon and connectivity.</p>
+<p>Cut the ceiling to 0.25× or less if shipments rise while FCF margin keeps falling. Consider adding in 0.25× steps within a reassessed cap only after operating-cash-flow and FCF margins improve from 22.1% and 17.5% across the next two reports, after accounting for working-capital timing and normal capex. Defer adds while price and OBV make fresh lows together. Several closes holding above recent lows on improving OBV would suffice for timing, but only if the refreshed base case still offers worthwhile upside at the price actually paid.</p>
+<p><strong>Current Price</strong>: 122.28</p>
+<p><strong>Price Target</strong>: 105.0</p>
+<p><strong>Confidence</strong>: Medium</p>
+<p><strong>Time Horizon</strong>: 6 months</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For AI testing and experimentation only. Not financial or investment advice or a substitute for a qualified financial adviser. AI-generated reports may contain errors. Do not use them to make investment or trading decisions.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+<a class="altair-live-link md-grid" href="https://altairworld.com/TradingAgents/MRVL/?utm_source=tradingagents&amp;utm_medium=referral&amp;utm_campaign=report-footer">Browse the live reports</a></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

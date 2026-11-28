@@ -1,0 +1,829 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-agent LLM trading analysis runs">
+      
+      
+      
+        <link rel="canonical" href="https://bichengwang.github.io/TradingAgents/NFLX/20261121_gpt-6-2-astra_20261121_115306/complete_report/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Trading Analysis Report: NFLX - TradingAgents Reports</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#trading-analysis-report-nflx" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="TradingAgents Reports" class="md-header__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TradingAgents Reports
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Trading Analysis Report: NFLX
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs"> <div class="md-grid"> <ul class="md-tabs__list"> <li class="md-tabs__item"> <a href="../../.." class="md-tabs__link"> TradingAgents Reports </a> </li> <li class="md-tabs__item"> <a href="../../../AAPL/" class="md-tabs__link"> AAPL </a> </li> <li class="md-tabs__item"> <a href="../../../ADBE/" class="md-tabs__link"> ADBE </a> </li> <li class="md-tabs__item"> <a href="../../../AMAT/" class="md-tabs__link"> AMAT </a> </li> <li class="md-tabs__item"> <a href="../../../AMD/" class="md-tabs__link"> AMD </a> </li> <li class="md-tabs__item"> <a href="../../../AMZN/" class="md-tabs__link"> AMZN </a> </li> <li class="md-tabs__item"> <a href="../../../ANET/" class="md-tabs__link"> ANET </a> </li> <li class="md-tabs__item"> <a href="../../../ARM/" class="md-tabs__link"> ARM </a> </li> <li class="md-tabs__item"> <a href="../../../AVGO/" class="md-tabs__link"> AVGO </a> </li> <li class="md-tabs__item"> <a href="../../../BABA/" class="md-tabs__link"> BABA </a> </li> <li class="md-tabs__item"> <a href="../../../BE/" class="md-tabs__link"> BE </a> </li> <li class="md-tabs__item"> <a href="../../../CARR/" class="md-tabs__link"> CARR </a> </li> <li class="md-tabs__item"> <a href="../../../COHR/" class="md-tabs__link"> COHR </a> </li> <li class="md-tabs__item"> <a href="../../../CRDO/" class="md-tabs__link"> CRDO </a> </li> <li class="md-tabs__item"> <a href="../../../CRM/" class="md-tabs__link"> CRM </a> </li> <li class="md-tabs__item"> <a href="../../../GEV/" class="md-tabs__link"> GEV </a> </li> <li class="md-tabs__item"> <a href="../../../GOOGL/" class="md-tabs__link"> GOOGL </a> </li> <li class="md-tabs__item"> <a href="../../../INTC/" class="md-tabs__link"> INTC </a> </li> <li class="md-tabs__item"> <a href="../../../INTU/" class="md-tabs__link"> INTU </a> </li> <li class="md-tabs__item"> <a href="../../../JD/" class="md-tabs__link"> JD </a> </li> <li class="md-tabs__item"> <a href="../../../KGC/" class="md-tabs__link"> KGC </a> </li> <li class="md-tabs__item"> <a href="../../../LITE/" class="md-tabs__link"> LITE </a> </li> <li class="md-tabs__item"> <a href="../../../LLY/" class="md-tabs__link"> LLY </a> </li> <li class="md-tabs__item"> <a href="../../../MCD/" class="md-tabs__link"> MCD </a> </li> <li class="md-tabs__item"> <a href="../../../META/" class="md-tabs__link"> META </a> </li> <li class="md-tabs__item"> <a href="../../../MKSI/" class="md-tabs__link"> MKSI </a> </li> <li class="md-tabs__item"> <a href="../../../MRVL/" class="md-tabs__link"> MRVL </a> </li> <li class="md-tabs__item"> <a href="../../../MSFT/" class="md-tabs__link"> MSFT </a> </li> <li class="md-tabs__item"> <a href="../../../MU/" class="md-tabs__link"> MU </a> </li> <li class="md-tabs__item"> <a href="../../../NBIS/" class="md-tabs__link"> NBIS </a> </li> <li class="md-tabs__item"> <a href="../../" class="md-tabs__link"> NFLX </a> </li> <li class="md-tabs__item"> <a href="../../../NKE/" class="md-tabs__link"> NKE </a> </li> <li class="md-tabs__item"> <a href="../../../NOW/" class="md-tabs__link"> NOW </a> </li> <li class="md-tabs__item"> <a href="../../../NVDA/" class="md-tabs__link"> NVDA </a> </li> <li class="md-tabs__item"> <a href="../../../NVO/" class="md-tabs__link"> NVO </a> </li> <li class="md-tabs__item"> <a href="../../../ORCL/" class="md-tabs__link"> ORCL </a> </li> <li class="md-tabs__item"> <a href="../../../PDD/" class="md-tabs__link"> PDD </a> </li> <li class="md-tabs__item"> <a href="../../../QCOM/" class="md-tabs__link"> QCOM </a> </li> <li class="md-tabs__item"> <a href="../../../SMCI/" class="md-tabs__link"> SMCI </a> </li> <li class="md-tabs__item"> <a href="../../../SNDK/" class="md-tabs__link"> SNDK </a> </li> <li class="md-tabs__item"> <a href="../../../STRL/" class="md-tabs__link"> STRL </a> </li> <li class="md-tabs__item"> <a href="../../../TCEHY/" class="md-tabs__link"> TCEHY </a> </li> <li class="md-tabs__item"> <a href="../../../TEAM/" class="md-tabs__link"> TEAM </a> </li> <li class="md-tabs__item"> <a href="../../../TLT/" class="md-tabs__link"> TLT </a> </li> <li class="md-tabs__item"> <a href="../../../TSLA/" class="md-tabs__link"> TSLA </a> </li> <li class="md-tabs__item"> <a href="../../../UBER/" class="md-tabs__link"> UBER </a> </li> <li class="md-tabs__item"> <a href="../../../UNH/" class="md-tabs__link"> UNH </a> </li> </ul> </div> </nav> </header> <div class="md-container" data-md-component="container"> <main class="md-main" data-md-component="main"> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" > <div class="md-sidebar__scrollwrap"> <div class="md-sidebar__inner"> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0"> <label class="md-nav__title" for="__drawer"> <a href="../../.." title="TradingAgents Reports" class="md-nav__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg> </a> TradingAgents Reports </label> <ul class="md-nav__list" data-md-scrollfix> <li class="md-nav__item"> <a href="../../.." class="md-nav__link"> <span class="md-ellipsis"> TradingAgents Reports </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" > <div class="md-nav__link md-nav__container"> <a href="../../../AAPL/" class="md-nav__link "> <span class="md-ellipsis"> AAPL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_2"> <span class="md-nav__icon md-icon"></span> AAPL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" > <div class="md-nav__link md-nav__container"> <a href="../../../ADBE/" class="md-nav__link "> <span class="md-ellipsis"> ADBE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_3"> <span class="md-nav__icon md-icon"></span> ADBE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" > <div class="md-nav__link md-nav__container"> <a href="../../../AMAT/" class="md-nav__link "> <span class="md-ellipsis"> AMAT </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_4"> <span class="md-nav__icon md-icon"></span> AMAT </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" > <div class="md-nav__link md-nav__container"> <a href="../../../AMD/" class="md-nav__link "> <span class="md-ellipsis"> AMD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_5"> <span class="md-nav__icon md-icon"></span> AMD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" > <div class="md-nav__link md-nav__container"> <a href="../../../AMZN/" class="md-nav__link "> <span class="md-ellipsis"> AMZN </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_6"> <span class="md-nav__icon md-icon"></span> AMZN </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" > <div class="md-nav__link md-nav__container"> <a href="../../../ANET/" class="md-nav__link "> <span class="md-ellipsis"> ANET </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_7"> <span class="md-nav__icon md-icon"></span> ANET </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" > <div class="md-nav__link md-nav__container"> <a href="../../../ARM/" class="md-nav__link "> <span class="md-ellipsis"> ARM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_8"> <span class="md-nav__icon md-icon"></span> ARM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" > <div class="md-nav__link md-nav__container"> <a href="../../../AVGO/" class="md-nav__link "> <span class="md-ellipsis"> AVGO </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_9"> <span class="md-nav__icon md-icon"></span> AVGO </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" > <div class="md-nav__link md-nav__container"> <a href="../../../BABA/" class="md-nav__link "> <span class="md-ellipsis"> BABA </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_10"> <span class="md-nav__icon md-icon"></span> BABA </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" > <div class="md-nav__link md-nav__container"> <a href="../../../BE/" class="md-nav__link "> <span class="md-ellipsis"> BE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_11"> <span class="md-nav__icon md-icon"></span> BE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" > <div class="md-nav__link md-nav__container"> <a href="../../../CARR/" class="md-nav__link "> <span class="md-ellipsis"> CARR </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_12"> <span class="md-nav__icon md-icon"></span> CARR </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" > <div class="md-nav__link md-nav__container"> <a href="../../../COHR/" class="md-nav__link "> <span class="md-ellipsis"> COHR </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_13"> <span class="md-nav__icon md-icon"></span> COHR </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" > <div class="md-nav__link md-nav__container"> <a href="../../../CRDO/" class="md-nav__link "> <span class="md-ellipsis"> CRDO </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_14"> <span class="md-nav__icon md-icon"></span> CRDO </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" > <div class="md-nav__link md-nav__container"> <a href="../../../CRM/" class="md-nav__link "> <span class="md-ellipsis"> CRM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_15"> <span class="md-nav__icon md-icon"></span> CRM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" > <div class="md-nav__link md-nav__container"> <a href="../../../GEV/" class="md-nav__link "> <span class="md-ellipsis"> GEV </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_16"> <span class="md-nav__icon md-icon"></span> GEV </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" > <div class="md-nav__link md-nav__container"> <a href="../../../GOOGL/" class="md-nav__link "> <span class="md-ellipsis"> GOOGL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_17"> <span class="md-nav__icon md-icon"></span> GOOGL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" > <div class="md-nav__link md-nav__container"> <a href="../../../INTC/" class="md-nav__link "> <span class="md-ellipsis"> INTC </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_18"> <span class="md-nav__icon md-icon"></span> INTC </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" > <div class="md-nav__link md-nav__container"> <a href="../../../INTU/" class="md-nav__link "> <span class="md-ellipsis"> INTU </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_19"> <span class="md-nav__icon md-icon"></span> INTU </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" > <div class="md-nav__link md-nav__container"> <a href="../../../JD/" class="md-nav__link "> <span class="md-ellipsis"> JD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_20"> <span class="md-nav__icon md-icon"></span> JD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" > <div class="md-nav__link md-nav__container"> <a href="../../../KGC/" class="md-nav__link "> <span class="md-ellipsis"> KGC </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_21"> <span class="md-nav__icon md-icon"></span> KGC </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" > <div class="md-nav__link md-nav__container"> <a href="../../../LITE/" class="md-nav__link "> <span class="md-ellipsis"> LITE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_22"> <span class="md-nav__icon md-icon"></span> LITE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" > <div class="md-nav__link md-nav__container"> <a href="../../../LLY/" class="md-nav__link "> <span class="md-ellipsis"> LLY </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_23"> <span class="md-nav__icon md-icon"></span> LLY </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_24" > <div class="md-nav__link md-nav__container"> <a href="../../../MCD/" class="md-nav__link "> <span class="md-ellipsis"> MCD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_24"> <span class="md-nav__icon md-icon"></span> MCD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" > <div class="md-nav__link md-nav__container"> <a href="../../../META/" class="md-nav__link "> <span class="md-ellipsis"> META </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_25"> <span class="md-nav__icon md-icon"></span> META </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_26" > <div class="md-nav__link md-nav__container"> <a href="../../../MKSI/" class="md-nav__link "> <span class="md-ellipsis"> MKSI </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_26"> <span class="md-nav__icon md-icon"></span> MKSI </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" > <div class="md-nav__link md-nav__container"> <a href="../../../MRVL/" class="md-nav__link "> <span class="md-ellipsis"> MRVL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_27"> <span class="md-nav__icon md-icon"></span> MRVL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_28" > <div class="md-nav__link md-nav__container"> <a href="../../../MSFT/" class="md-nav__link "> <span class="md-ellipsis"> MSFT </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_28_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_28"> <span class="md-nav__icon md-icon"></span> MSFT </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" > <div class="md-nav__link md-nav__container"> <a href="../../../MU/" class="md-nav__link "> <span class="md-ellipsis"> MU </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_29"> <span class="md-nav__icon md-icon"></span> MU </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" > <div class="md-nav__link md-nav__container"> <a href="../../../NBIS/" class="md-nav__link "> <span class="md-ellipsis"> NBIS </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_30"> <span class="md-nav__icon md-icon"></span> NBIS </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_31" > <div class="md-nav__link md-nav__container"> <a href="../../" class="md-nav__link "> <span class="md-ellipsis"> NFLX </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_31_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_31"> <span class="md-nav__icon md-icon"></span> NFLX </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" > <div class="md-nav__link md-nav__container"> <a href="../../../NKE/" class="md-nav__link "> <span class="md-ellipsis"> NKE </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_32"> <span class="md-nav__icon md-icon"></span> NKE </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_33" > <div class="md-nav__link md-nav__container"> <a href="../../../NOW/" class="md-nav__link "> <span class="md-ellipsis"> NOW </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_33_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_33"> <span class="md-nav__icon md-icon"></span> NOW </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_34" > <div class="md-nav__link md-nav__container"> <a href="../../../NVDA/" class="md-nav__link "> <span class="md-ellipsis"> NVDA </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_34_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_34"> <span class="md-nav__icon md-icon"></span> NVDA </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_35" > <div class="md-nav__link md-nav__container"> <a href="../../../NVO/" class="md-nav__link "> <span class="md-ellipsis"> NVO </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_35_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_35"> <span class="md-nav__icon md-icon"></span> NVO </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_36" > <div class="md-nav__link md-nav__container"> <a href="../../../ORCL/" class="md-nav__link "> <span class="md-ellipsis"> ORCL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_36_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_36"> <span class="md-nav__icon md-icon"></span> ORCL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_37" > <div class="md-nav__link md-nav__container"> <a href="../../../PDD/" class="md-nav__link "> <span class="md-ellipsis"> PDD </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_37_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_37"> <span class="md-nav__icon md-icon"></span> PDD </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_38" > <div class="md-nav__link md-nav__container"> <a href="../../../QCOM/" class="md-nav__link "> <span class="md-ellipsis"> QCOM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_38_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_38"> <span class="md-nav__icon md-icon"></span> QCOM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_39" > <div class="md-nav__link md-nav__container"> <a href="../../../SMCI/" class="md-nav__link "> <span class="md-ellipsis"> SMCI </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_39_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_39"> <span class="md-nav__icon md-icon"></span> SMCI </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_40" > <div class="md-nav__link md-nav__container"> <a href="../../../SNDK/" class="md-nav__link "> <span class="md-ellipsis"> SNDK </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_40_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_40"> <span class="md-nav__icon md-icon"></span> SNDK </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_41" > <div class="md-nav__link md-nav__container"> <a href="../../../STRL/" class="md-nav__link "> <span class="md-ellipsis"> STRL </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_41_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_41"> <span class="md-nav__icon md-icon"></span> STRL </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_42" > <div class="md-nav__link md-nav__container"> <a href="../../../TCEHY/" class="md-nav__link "> <span class="md-ellipsis"> TCEHY </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_42_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_42"> <span class="md-nav__icon md-icon"></span> TCEHY </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_43" > <div class="md-nav__link md-nav__container"> <a href="../../../TEAM/" class="md-nav__link "> <span class="md-ellipsis"> TEAM </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_43_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_43"> <span class="md-nav__icon md-icon"></span> TEAM </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_44" > <div class="md-nav__link md-nav__container"> <a href="../../../TLT/" class="md-nav__link "> <span class="md-ellipsis"> TLT </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_44_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_44"> <span class="md-nav__icon md-icon"></span> TLT </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_45" > <div class="md-nav__link md-nav__container"> <a href="../../../TSLA/" class="md-nav__link "> <span class="md-ellipsis"> TSLA </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_45_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_45"> <span class="md-nav__icon md-icon"></span> TSLA </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_46" > <div class="md-nav__link md-nav__container"> <a href="../../../UBER/" class="md-nav__link "> <span class="md-ellipsis"> UBER </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_46_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_46"> <span class="md-nav__icon md-icon"></span> UBER </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_47" > <div class="md-nav__link md-nav__container"> <a href="../../../UNH/" class="md-nav__link "> <span class="md-ellipsis"> UNH </span> </a> </div> <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_47_label" aria-expanded="false"> <label class="md-nav__title" for="__nav_47"> <span class="md-nav__icon md-icon"></span> UNH </label> <ul class="md-nav__list" data-md-scrollfix> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" > <div class="md-sidebar__scrollwrap"> <div class="md-sidebar__inner"> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class="md-nav__title" for="__toc"> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix> <li class="md-nav__item"> <a href="#i-analyst-team-reports" class="md-nav__link"> <span class="md-ellipsis"> I. Analyst Team Reports </span> </a> <nav class="md-nav" aria-label="I. Analyst Team Reports"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#market-analyst" class="md-nav__link"> <span class="md-ellipsis"> Market Analyst </span> </a> <nav class="md-nav" aria-label="Market Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#nflx-the-downtrend-is-strengthening-but-the-selloff-is-stretched" class="md-nav__link"> <span class="md-ellipsis"> NFLX: The downtrend is strengthening, but the selloff is stretched </span> </a> </li> <li class="md-nav__item"> <a href="#what-to-watch-next-for-nflx" class="md-nav__link"> <span class="md-ellipsis"> What to watch next for NFLX </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#sentiment-analyst" class="md-nav__link"> <span class="md-ellipsis"> Sentiment Analyst </span> </a> <nav class="md-nav" aria-label="Sentiment Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#nflx-sentiment-2026-11-14-to-2026-11-21" class="md-nav__link"> <span class="md-ellipsis"> NFLX sentiment | 2026-11-14 to 2026-11-21 </span> </a> </li> <li class="md-nav__item"> <a href="#1-source-by-source-breakdown" class="md-nav__link"> <span class="md-ellipsis"> 1. Source-by-source breakdown </span> </a> </li> <li class="md-nav__item"> <a href="#2-cross-source-alignment-and-divergence" class="md-nav__link"> <span class="md-ellipsis"> 2. Cross-source alignment and divergence </span> </a> </li> <li class="md-nav__item"> <a href="#3-dominant-themes" class="md-nav__link"> <span class="md-ellipsis"> 3. Dominant themes </span> </a> </li> <li class="md-nav__item"> <a href="#4-catalysts-and-risks" class="md-nav__link"> <span class="md-ellipsis"> 4. Catalysts and risks </span> </a> </li> <li class="md-nav__item"> <a href="#5-key-sentiment-signals" class="md-nav__link"> <span class="md-ellipsis"> 5. Key sentiment signals </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#news-analyst" class="md-nav__link"> <span class="md-ellipsis"> News Analyst </span> </a> <nav class="md-nav" aria-label="News Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#nflx-weekly-news-and-macro-brief-november-21-2026" class="md-nav__link"> <span class="md-ellipsis"> NFLX weekly news and macro brief | November 21, 2026 </span> </a> </li> <li class="md-nav__item"> <a href="#nflx-and-the-competition-for-viewing-time" class="md-nav__link"> <span class="md-ellipsis"> NFLX and the competition for viewing time </span> </a> </li> <li class="md-nav__item"> <a href="#macro-and-cross-market-evidence" class="md-nav__link"> <span class="md-ellipsis"> Macro and cross-market evidence </span> </a> </li> <li class="md-nav__item"> <a href="#forward-catalysts" class="md-nav__link"> <span class="md-ellipsis"> Forward catalysts </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#fundamentals-analyst" class="md-nav__link"> <span class="md-ellipsis"> Fundamentals Analyst </span> </a> <nav class="md-nav" aria-label="Fundamentals Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#nflx-fundamental-research-november-21-2026" class="md-nav__link"> <span class="md-ellipsis"> NFLX fundamental research — November 21, 2026 </span> </a> </li> <li class="md-nav__item"> <a href="#company-profile" class="md-nav__link"> <span class="md-ellipsis"> Company profile </span> </a> </li> <li class="md-nav__item"> <a href="#quarterly-results-and-cash-conversion" class="md-nav__link"> <span class="md-ellipsis"> Quarterly results and cash conversion </span> </a> </li> <li class="md-nav__item"> <a href="#balance-sheet-and-liquidity" class="md-nav__link"> <span class="md-ellipsis"> Balance sheet and liquidity </span> </a> </li> <li class="md-nav__item"> <a href="#annual-financial-history" class="md-nav__link"> <span class="md-ellipsis"> Annual financial history </span> </a> </li> <li class="md-nav__item"> <a href="#valuation-and-data-reconciliation" class="md-nav__link"> <span class="md-ellipsis"> Valuation and data reconciliation </span> </a> </li> <li class="md-nav__item"> <a href="#insider-activity" class="md-nav__link"> <span class="md-ellipsis"> Insider activity </span> </a> </li> <li class="md-nav__item"> <a href="#nflx-trader-checklist" class="md-nav__link"> <span class="md-ellipsis"> NFLX trader checklist </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#ii-research-team-decision" class="md-nav__link"> <span class="md-ellipsis"> II. Research Team Decision </span> </a> <nav class="md-nav" aria-label="II. Research Team Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#bull-researcher" class="md-nav__link"> <span class="md-ellipsis"> Bull Researcher </span> </a> </li> <li class="md-nav__item"> <a href="#bear-researcher" class="md-nav__link"> <span class="md-ellipsis"> Bear Researcher </span> </a> </li> <li class="md-nav__item"> <a href="#research-manager" class="md-nav__link"> <span class="md-ellipsis"> Research Manager </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#iii-trading-team-plan" class="md-nav__link"> <span class="md-ellipsis"> III. Trading Team Plan </span> </a> <nav class="md-nav" aria-label="III. Trading Team Plan"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#trader" class="md-nav__link"> <span class="md-ellipsis"> Trader </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#iv-risk-management-team-decision" class="md-nav__link"> <span class="md-ellipsis"> IV. Risk Management Team Decision </span> </a> <nav class="md-nav" aria-label="IV. Risk Management Team Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#aggressive-analyst" class="md-nav__link"> <span class="md-ellipsis"> Aggressive Analyst </span> </a> </li> <li class="md-nav__item"> <a href="#conservative-analyst" class="md-nav__link"> <span class="md-ellipsis"> Conservative Analyst </span> </a> </li> <li class="md-nav__item"> <a href="#neutral-analyst" class="md-nav__link"> <span class="md-ellipsis"> Neutral Analyst </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#v-portfolio-manager-decision" class="md-nav__link"> <span class="md-ellipsis"> V. Portfolio Manager Decision </span> </a> <nav class="md-nav" aria-label="V. Portfolio Manager Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#portfolio-manager" class="md-nav__link"> <span class="md-ellipsis"> Portfolio Manager </span> </a> </li> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class="md-content" data-md-component="content"> <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="trading-analysis-report-nflx">Trading Analysis Report: NFLX<a class="headerlink" href="#trading-analysis-report-nflx" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Analysis date: 2026-11-21</li>
+<li>Rating: Underweight</li>
+<li>Generated: 2026-11-21 11:53:06</li>
+<li>TradingAgents 0.7.1: openai, deep gpt-6.2-astra, quick gpt-6.2-sol</li>
+<li>Analysts: market, sentiment, news, fundamentals; research debate rounds 5, risk debate rounds 5</li>
+<li>Data vendors: core_stock_apis yfinance, technical_indicators yfinance, fundamental_data sec_edgar,yfinance, news_data yfinance, macro_data fred, prediction_markets polymarket</li>
+</ul>
+<h2 id="i-analyst-team-reports">I. Analyst Team Reports<a class="headerlink" href="#i-analyst-team-reports" title="Permanent link">&para;</a></h2>
+<h3 id="market-analyst">Market Analyst<a class="headerlink" href="#market-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Current Price</strong>: $56.73
+<strong>Price As Of</strong>: 2026-11-20</p>
+<h4 id="nflx-the-downtrend-is-strengthening-but-the-selloff-is-stretched">NFLX: The downtrend is strengthening, but the selloff is stretched<a class="headerlink" href="#nflx-the-downtrend-is-strengthening-but-the-selloff-is-stretched" title="Permanent link">&para;</a></h4>
+<p>NFLX closed at its lowest level in the 30 verified sessions. The rebounds peaked on a closing basis at <strong>$66.39 on November 4</strong> and <strong>$64.54 on November 11</strong>, then gave way to fresh lows. On November 20, NFLX traded between <strong>$56.56 and $59.35</strong> and finished just <strong>$0.17 above the low</strong> on <strong>67,968,000 shares</strong>, the heaviest volume in the supplied history since October 21. OBV also made a new low in its available lookback. That combination confirms the latest leg lower on volume; it does not yet show sellers losing control.</p>
+<p><strong>Trend direction and strength still favor the downside.</strong> SuperTrend is down on all three timeframes. The weekly signal carries the most weight, the monthly signal provides regime context, and the daily signal is useful for timing. ADX rose from <strong>17.9 on November 16</strong> to <strong>33.1 on November 20</strong>, clearing the usual 25 trend-strength threshold. ADX itself does not indicate direction; here, the falling price and aligned SuperTrend readings establish that the strengthening trend is down.</p>
+<p><strong>The exhaustion readings argue against chasing the move, not against the trend itself.</strong> Daily RSI fell below 30 to <strong>27.49</strong>. Weekly and daily TD-9 buy setups both completed, and both timeframes are more than two standard deviations below their respective 20-period means. The monthly readings are less extreme: TD-9 is still at <strong>+6</strong>, and the z-score is <strong>−1.74</strong>. The weekly signal makes a reversal worth watching, but falling OBV and rising ADX leave it unconfirmed.</p>
+<h4 id="what-to-watch-next-for-nflx">What to watch next for NFLX<a class="headerlink" href="#what-to-watch-next-for-nflx" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Downside continuation:</strong> A daily close below <strong>$56.56</strong>, the November 20 low, with OBV continuing to fall would strengthen the continuation case. An intraday break that recovers by the close would be weaker evidence. The low is a decision reference, not established support.</li>
+<li><strong>Countertrend rebound:</strong> A close above <strong>$59.35</strong>, the November 20 high, with RSI recovering above 30 and OBV stabilizing would provide initial evidence that selling pressure is easing. That would still be a rebound within a downtrend. A close through the <strong>then-current daily SuperTrend line</strong>—now <strong>$63.88</strong>—would improve the daily picture, but a weekly flip would matter more for the primary trend.</li>
+<li><strong>Volatility and risk:</strong> The latest <strong>$2.79</strong> session range was about <strong>1.4×</strong> the verified daily ATR of <strong>$1.98</strong>. The current daily SuperTrend line is <strong>$7.15</strong> above the close, about <strong>3.6 ATR</strong>, so it is a trend reference rather than a tight risk level near the current price. ATR helps calibrate position size and stop distance, but it does not cap gap risk.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Selected indicator</th>
+<th>Latest NFLX reading</th>
+<th>Why it matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SuperTrend (<code>supertrend</code>)</td>
+<td><strong>Weekly:</strong> Down, stop <strong>$75.89</strong>; <strong>Monthly:</strong> Down, stop <strong>$101.08</strong>; <strong>Daily:</strong> Down, stop <strong>$63.88</strong></td>
+<td>All three timeframes agree. Use weekly for the primary bias and daily for the first sign of trend repair.</td>
+</tr>
+<tr>
+<td>ADX (<code>adx</code>)</td>
+<td><strong>33.1</strong>, up from <strong>17.9</strong> on November 16</td>
+<td>Distinguishes a strengthening trend from a quiet range; does not supply direction by itself.</td>
+</tr>
+<tr>
+<td>RSI (<code>rsi</code>)</td>
+<td><strong>27.49</strong></td>
+<td>Downside momentum is oversold. A recovery above 30 would be more informative if price and volume improve too.</td>
+</tr>
+<tr>
+<td>ATR (<code>atr</code>)</td>
+<td><strong>$1.98</strong></td>
+<td>Puts the session range and potential stop distances in volatility terms.</td>
+</tr>
+<tr>
+<td>OBV (<code>obv</code>)</td>
+<td>Falling; fresh low in the available lookback</td>
+<td>Volume confirms the latest price low rather than showing a bullish divergence.</td>
+</tr>
+<tr>
+<td>TD-9 (<code>td_9</code>)</td>
+<td><strong>Weekly +9</strong> complete; <strong>Monthly +6</strong> in progress; <strong>Daily +9</strong> complete</td>
+<td>Flags possible selling exhaustion, with weekly completion more consequential than daily completion alone.</td>
+</tr>
+<tr>
+<td>Z-score (<code>z_score</code>)</td>
+<td><strong>Weekly −2.14</strong>; <strong>Monthly −1.74</strong>; <strong>Daily −2.39</strong></td>
+<td>Measures how far price has moved from its mean. The weekly and daily readings flag rebound risk, not a reversal trigger.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentiment-analyst">Sentiment Analyst<a class="headerlink" href="#sentiment-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Overall Sentiment:</strong> <strong>Mildly Bearish</strong> (Score: 4.2/10)
+<strong>Confidence:</strong> Low</p>
+<h4 id="nflx-sentiment-2026-11-14-to-2026-11-21">NFLX sentiment | 2026-11-14 to 2026-11-21<a class="headerlink" href="#nflx-sentiment-2026-11-14-to-2026-11-21" title="Permanent link">&para;</a></h4>
+<p><strong>Read-through:</strong> The available retail discussion leans mildly bearish on near-term momentum. Complaints about repeated lows and eroding support outweigh the bounce case, but the user tags are evenly split and some buyers are adding despite expecting further weakness. This is a low-confidence snapshot, not a seven-day trend or a price forecast.</p>
+<h4 id="1-source-by-source-breakdown">1. Source-by-source breakdown<a class="headerlink" href="#1-source-by-source-breakdown" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Yahoo Finance news — unavailable.</strong> The request failed with <code>YFDataException</code>, and no configured vendor supplied headlines. There is no independent news or institutional framing to assess; the failure says nothing about NFLX sentiment.</li>
+<li><strong>StockTwits — 30 messages over roughly 19 hours.</strong> The latest batch runs from Nov. 20 at 23:17 UTC to Nov. 21 at 18:22 UTC. There were <strong>2 Bullish, 2 Bearish, and 26 unlabeled</strong> messages. The labeled split was <strong>50/50</strong>, but only <strong>4 of 30</strong> posts carried a tag. The unlabeled posts are not neutral by default; several contain clear opinions, while some are bare cashtags or incidental mentions. Repeat posters also limit how broadly the views can be generalized.</li>
+<li><strong>Negative tone:</strong> @stockwarrior86 complained about repeated lows and floated another 10–20% downside. @Shortmyshorts saw no support, and @WestGunz posted a bearish $40 view without a stated rationale. @KC117 reported losses of 17% and 4% on two batches of long-dated options; those are reported position losses, not NFLX stock returns.</li>
+<li><strong>Counterweight:</strong> @stockwarrior86 also reported adding $7,500, illustrating that dip buying and downside concern can coexist in the same account. @NCStockGuy relayed a MarketEdge claim of “slow, steady accumulation,” which the feed does not independently verify. @MannyG_ argued for spending restraint and repurchases; @SilverTrader47 cited $4.8 billion in Q3 buybacks and $22.3 billion in remaining authorization. Those figures are user-posted claims, not verified disclosures in this dataset.</li>
+<li><strong>Reddit — not collected.</strong> Collection was disabled, so there is no evidence from r/wallstreetbets, r/stocks, or r/investing. This is not evidence that those communities were silent.</li>
+</ul>
+<h4 id="2-cross-source-alignment-and-divergence">2. Cross-source alignment and divergence<a class="headerlink" href="#2-cross-source-alignment-and-divergence" title="Permanent link">&para;</a></h4>
+<p>No independent cross-source comparison is possible. StockTwits references to MarketEdge and a purported Wells Fargo $57 target are secondhand, not separate institutional evidence. The observable split is within StockTwits: the tags are balanced, but discussion of immediate price action is more defensive than the longer-term or rebound-oriented posts.</p>
+<h4 id="3-dominant-themes">3. Dominant themes<a class="headerlink" href="#3-dominant-themes" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Weak momentum versus dip buying.</strong> Repeated-low and no-support comments point to deteriorating confidence in the near-term trend. The buying posts show willingness to take the other side, not broad agreement that a bottom is in.</li>
+<li><strong>Capital returns and growth beyond the U.S.</strong> The longer-term constructive case rests on spending discipline, repurchases, and the international subscriber and advertising opportunity raised by @HATCITY. These are retail theses; the feed does not establish that growth or capital returns are accelerating.</li>
+</ul>
+<h4 id="4-catalysts-and-risks">4. Catalysts and risks<a class="headerlink" href="#4-catalysts-and-risks" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Possible rebound trigger:</strong> @MITCH1099 described a broader-market bid, short covering, and stronger volume through $58–59 as conditions for a bounce. Conversely, @GexPulse described bearish structure without a confirmed breakdown and cited a $56 put wall. These are poster-supplied scenarios and levels, not verified market data or established support and resistance.</li>
+<li><strong>Risks and evidence gaps:</strong> Further weakness before a bounce and leverage-sensitive losses are prominent near-term concerns. The longer-term constructive case depends on execution in spending, buybacks, international growth, and ad monetization. No upcoming company catalyst is confirmed by the supplied sources. Weigh this retail snapshot alongside verified fundamentals and technicals rather than treating it as predictive.</li>
+</ul>
+<h4 id="5-key-sentiment-signals">5. Key sentiment signals<a class="headerlink" href="#5-key-sentiment-signals" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User-labeled sentiment</td>
+<td>Inconclusive</td>
+<td>StockTwits tags</td>
+<td>2 Bullish, 2 Bearish, 26 unlabeled</td>
+</tr>
+<tr>
+<td>Near-term momentum</td>
+<td>Bearish</td>
+<td>StockTwits message bodies</td>
+<td>Recurring complaints about fresh lows and lost support; reported long-dated option losses</td>
+</tr>
+<tr>
+<td>Dip buying and rebound hopes</td>
+<td>Constructive, conditional</td>
+<td>StockTwits</td>
+<td>Reported $7,500 add alongside a further-downside scenario; bounce thesis depends on market strength and volume</td>
+</tr>
+<tr>
+<td>Capital allocation and growth</td>
+<td>Constructive, unverified</td>
+<td>StockTwits</td>
+<td>Buyback and cost-discipline discussion; international subscriber and advertising thesis</td>
+</tr>
+<tr>
+<td>Independent corroboration</td>
+<td>Not assessable</td>
+<td>Yahoo Finance / Reddit</td>
+<td>News retrieval failed; Reddit collection was disabled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="news-analyst">News Analyst<a class="headerlink" href="#news-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="nflx-weekly-news-and-macro-brief-november-21-2026">NFLX weekly news and macro brief | November 21, 2026<a class="headerlink" href="#nflx-weekly-news-and-macro-brief-november-21-2026" title="Permanent link">&para;</a></h4>
+<p><strong>The clearest near-term risk for NFLX is the broad equity selloff, not a confirmed drop in streaming demand.</strong> The Nasdaq Composite fell 5.0% from November 13 through the latest available close on November 19, even as Treasury yields eased. <em>Grand Theft Auto VI</em> is a credible competitor for viewers’ time, but the available coverage does not show that it hurt NFLX viewing, retention, or advertising. The dedicated NFLX news feed was unavailable, so this brief cannot verify the stock’s weekly return or any new company guidance.</p>
+<h4 id="nflx-and-the-competition-for-viewing-time">NFLX and the competition for viewing time<a class="headerlink" href="#nflx-and-the-competition-for-viewing-time" title="Permanent link">&para;</a></h4>
+<p>Take-Two reported <strong>$3.79 billion in first-day retail sales</strong> for <em>Grand Theft Auto VI</em> (<a href="https://finance.yahoo.com/media-advertising/articles/grand-theft-auto-vi-shatters-192000423.html">Business Wire</a>). <a href="https://finance.yahoo.com/media-advertising/articles/gta-6-vs-sam-bankman-120008275.html">Benzinga</a> reported that NFLX released an FTX series on the same day, while <a href="https://finance.yahoo.com/media-advertising/articles/prediction-netflix-disney-blame-grand-215941213.html">TIKR</a> relayed speculation that the game could pull viewers away from streaming. The sales figure establishes the scale of the launch, not how much viewing it displaced. A brief dip could reduce ad impressions, all else equal, without materially affecting subscription revenue.</p>
+<p><strong>What to check:</strong> Compare NFLX’s weekly title views with similar premieres at the same point in their release cycle, accounting for Thanksgiving and the content slate. Cross-check broader U.S. viewing share when Nielsen data arrive. A sustained decline across several weeks, backed by weaker ad or retention metrics, would matter more than one title slipping in the rankings. Polymarket priced <em>The Body: Season 1</em> at <strong>97%</strong> to lead the global NFLX show chart in a contract resolving November 25, but the contract had only about <strong>$6,800</strong> traded and measures rank, not audience size.</p>
+<h4 id="macro-and-cross-market-evidence">Macro and cross-market evidence<a class="headerlink" href="#macro-and-cross-market-evidence" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Stocks fell despite lower yields.</strong> From November 13 to 19, the <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P 500</a> fell <strong>5.1%</strong>, the <a href="https://fred.stlouisfed.org/series/NASDAQCOM">Nasdaq Composite</a> fell <strong>5.0%</strong>, and the <a href="https://fred.stlouisfed.org/series/VIXCLS">VIX</a> climbed from <strong>19.30 to 28.44</strong>. Over the same dates, the U.S. 10-year yield fell <strong>11 bp to 5.04%</strong> and the 2-year fell <strong>12 bp to 4.76%</strong>. The 2s10s spread was <strong>+29 bp</strong> on November 20. Lower yields alone did not support equities; check NFLX against both the Nasdaq and streaming peers before attributing any weakness to company news.</li>
+<li><strong>Inflation remains elevated, but labor data do not show a sharp deterioration.</strong> October <a href="https://fred.stlouisfed.org/series/CPIAUCSL">headline CPI</a> rose <strong>0.35% month over month</strong>, down from <strong>0.65%</strong> in September. September <a href="https://fred.stlouisfed.org/series/PCEPILFE">core PCE inflation</a> was <strong>3.12% year over year</strong>. October unemployment fell to <strong>4.1%</strong> from <strong>4.2%</strong>, and initial claims edged up to <strong>203,000</strong> in the week ended November 14. Q3 real GDP grew about <strong>3.4% annualized</strong> from Q2, though real consumer spending was nearly flat in September. That is a mixed backdrop for subscription demand and advertising, not evidence of a current contraction.</li>
+<li><strong>A stronger dollar is a risk to reported international revenue, but the reading is lagged.</strong> The ECB deposit rate was <strong>2.50%</strong> on November 20 versus a U.S. fed-funds target of <strong>3.75%–4.00%</strong>. FRED’s 19-country euro-area HICP series rose <strong>4.0% year over year</strong> in October. The broad dollar index was up <strong>0.8%</strong> from October 30 to November 13, its latest available reading. Refresh FX quotes before changing NFLX’s dollar-revenue assumptions.</li>
+</ul>
+<h4 id="forward-catalysts">Forward catalysts<a class="headerlink" href="#forward-catalysts" title="Permanent link">&para;</a></h4>
+<p><strong>December 9 Fed decision:</strong> Polymarket priced a <strong>90% chance of a 25 bp hike</strong> (up <strong>3 percentage points</strong> over the week; <strong>$11.1 million</strong> traded on that contract), versus <strong>7%</strong> for no change and <strong>2%</strong> for a hike of 50 bp or more. A quarter-point hike is already the clear baseline in this market. Cross-check with fed-funds futures and focus on what moves the 10-year yield and volatility: more hawkish guidance or a yield rebound toward <strong>5.15%</strong> would add valuation pressure, while lower yields alongside easing volatility would be a more constructive signal than lower yields alone.</p>
+<p><strong>Recession pricing:</strong> Polymarket put a U.S. recession by year-end <strong>2026 at 3%</strong> and by year-end <strong>2027 at 31%</strong>. The 2027 contract had only about <strong>$27,000</strong> traded, versus <strong>$2.53 million</strong> for 2026. These are differently dated contracts, not forecasts; use the 2027 figure as a downside scenario to test against labor and spending data, not as a base case.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Latest evidence</th>
+<th>What to watch for NFLX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broad equity risk</td>
+<td>Nasdaq <strong>−5.0%</strong>; VIX <strong>28.44</strong>, Nov. 13–19</td>
+<td>Compare NFLX with the Nasdaq and streaming peers before assigning a company-specific cause.</td>
+</tr>
+<tr>
+<td>Rates and Fed</td>
+<td>10-year <strong>5.04%</strong> on Nov. 19; <strong>90%</strong> Polymarket odds of a Dec. 9 quarter-point hike</td>
+<td>Verify futures pricing; watch yields and volatility for a reaction to guidance rather than the expected hike itself.</td>
+</tr>
+<tr>
+<td>Competition for viewing</td>
+<td><em>GTA VI</em> reported <strong>$3.79B</strong> in day-one retail sales; no verified NFLX viewing impact</td>
+<td>Look for sustained weakness in comparable viewing data before revising ad or retention assumptions.</td>
+</tr>
+<tr>
+<td>Consumer and ad demand</td>
+<td>Unemployment <strong>4.1%</strong>; September real spending nearly flat</td>
+<td>Watch for rising claims and weaker spending together before marking down demand.</td>
+</tr>
+<tr>
+<td>International revenue</td>
+<td>Broad dollar <strong>+0.8%</strong> through Nov. 13; no newer reading in the feed</td>
+<td>Refresh FX quotes and distinguish currency translation from local-currency growth.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fundamentals-analyst">Fundamentals Analyst<a class="headerlink" href="#fundamentals-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="nflx-fundamental-research-november-21-2026">NFLX fundamental research — November 21, 2026<a class="headerlink" href="#nflx-fundamental-research-november-21-2026" title="Permanent link">&para;</a></h4>
+<p><strong>NFLX’s operating performance improved faster than its cash conversion.</strong> Third-quarter revenue grew <strong>11.9% year over year</strong>, operating margin rose <strong>6.42 percentage points to 34.64%</strong>, and diluted EPS increased <strong>47.5%</strong>. But free cash flow grew only <strong>8.4%</strong>, and working capital fell to <strong>$921 million</strong> from <strong>$3.231 billion</strong> a year earlier. At the vendor’s <strong>$232.95 billion</strong> market capitalization, NFLX trades at <strong>16.4× trailing earnings</strong> but <strong>20.5× trailing free cash flow</strong> calculated from the filings. The difference matters: the earnings multiple makes NFLX look less expensive than the cash-flow multiple does.</p>
+<p><strong>Review window:</strong> November 15–21, 2026. The latest financial period in the SEC EDGAR data returned is <strong>September 30, 2026</strong>; the latest completed fiscal year is <strong>December 31, 2025</strong>. These are the latest figures available to this review, not necessarily disclosures made during the week. The tools did not supply a dated news or filing log, so they cannot establish whether NFLX issued other disclosures during the window. The insider feed showed no transactions dated within it.</p>
+<h4 id="company-profile">Company profile<a class="headerlink" href="#company-profile" title="Permanent link">&para;</a></h4>
+<p><strong>Netflix, Inc. (NFLX)</strong> is listed on <strong>Nasdaq (NMS)</strong> and classified as <strong>Communication Services / Entertainment</strong>. Its core business is global streaming of original and licensed programming, funded primarily by paid memberships, with advertising revenue from its ad-supported tier. The fundamentals to watch are pricing and plan mix, retention, ad monetization, and the cash cost of acquiring and producing content. The statements returned do not isolate those drivers, so the margin gains should not be attributed to any one of them without management commentary or filing footnotes.</p>
+<h4 id="quarterly-results-and-cash-conversion">Quarterly results and cash conversion<a class="headerlink" href="#quarterly-results-and-cash-conversion" title="Permanent link">&para;</a></h4>
+<p>Dollar figures are in <strong>USD billions</strong>, except diluted EPS. Free cash flow (FCF) is defined here as <strong>operating cash flow less capital expenditures</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">Gross margin</th>
+<th style="text-align: right;">Operating income / margin</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Diluted EPS</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">Capex</th>
+<th style="text-align: right;">FCF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q3 2025</td>
+<td style="text-align: right;">$11.510</td>
+<td style="text-align: right;">46.45%</td>
+<td style="text-align: right;">$3.248 / 28.22%</td>
+<td style="text-align: right;">$2.547</td>
+<td style="text-align: right;">$0.59</td>
+<td style="text-align: right;">$2.825</td>
+<td style="text-align: right;">$0.165</td>
+<td style="text-align: right;">$2.660</td>
+</tr>
+<tr>
+<td>Q4 2025, derived</td>
+<td style="text-align: right;">$12.051</td>
+<td style="text-align: right;">45.87%</td>
+<td style="text-align: right;">$2.957 / 24.54%</td>
+<td style="text-align: right;">$2.419</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">$2.112</td>
+<td style="text-align: right;">$0.239</td>
+<td style="text-align: right;">$1.873</td>
+</tr>
+<tr>
+<td>Q1 2026</td>
+<td style="text-align: right;">$12.250</td>
+<td style="text-align: right;">51.93%</td>
+<td style="text-align: right;">$3.957 / 32.30%</td>
+<td style="text-align: right;">$5.283</td>
+<td style="text-align: right;">$1.23</td>
+<td style="text-align: right;">$5.290</td>
+<td style="text-align: right;">$0.196</td>
+<td style="text-align: right;">$5.094</td>
+</tr>
+<tr>
+<td>Q2 2026</td>
+<td style="text-align: right;">$12.560</td>
+<td style="text-align: right;">51.93%</td>
+<td style="text-align: right;">$4.193 / 33.38%</td>
+<td style="text-align: right;">$3.401</td>
+<td style="text-align: right;">$0.80</td>
+<td style="text-align: right;">$1.744</td>
+<td style="text-align: right;">$0.219</td>
+<td style="text-align: right;">$1.525</td>
+</tr>
+<tr>
+<td>Q3 2026</td>
+<td style="text-align: right;">$12.874</td>
+<td style="text-align: right;">52.78%</td>
+<td style="text-align: right;">$4.459 / 34.64%</td>
+<td style="text-align: right;">$3.664</td>
+<td style="text-align: right;">$0.87</td>
+<td style="text-align: right;">$3.162</td>
+<td style="text-align: right;">$0.279</td>
+<td style="text-align: right;">$2.883</td>
+</tr>
+</tbody>
+</table>
+<p><em>Q4 2025 is the full year less the first nine months, using rounded SEC figures. EPS is not derived by subtraction. Older per-share figures in the feed appear to mix split-adjustment bases and are not used for historical comparisons.</em></p>
+<ul>
+<li><strong>Margins expanded as sales growth slowed.</strong> NFLX’s year-over-year revenue growth moderated from <strong>16.2% in Q1</strong> to <strong>13.4% in Q2</strong> and <strong>11.9% in Q3</strong>. Yet Q3 operating income grew <strong>37.3%</strong> and net income grew <strong>43.9%</strong>. Cost of revenue fell from <strong>$6.164 billion to $6.079 billion</strong> despite higher sales, explaining nearly all of the operating-margin expansion. The next filing should help distinguish durable cost improvements from timing or a favorable comparison.</li>
+<li><strong>Cash improved, but not as much as earnings.</strong> Q3 operating cash flow rose <strong>11.9%</strong> year over year. Capex increased from <strong>$165 million to $279 million</strong>, so FCF rose only <strong>8.4%</strong> and FCF margin slipped from <strong>23.11% to 22.39%</strong>. Q3 FCF rebounded from <strong>$1.525 billion in Q2</strong>, but combined Q2–Q3 FCF was <strong>$4.408 billion</strong>, down <strong>10.5%</strong> from the same two quarters in 2025. The capex line is not a measure of content investment; content payments and amortization should be checked separately.</li>
+<li><strong>Q1 accounts for more than all of the year-to-date FCF improvement.</strong> Through September, revenue was <strong>$37.684 billion (+13.7%)</strong>, operating income <strong>$12.609 billion (+21.6%)</strong>, net income <strong>$12.348 billion (+44.2%)</strong>, and FCF <strong>$9.502 billion (+25.2%)</strong>. Q1 is also notable because net income exceeded operating income by <strong>$1.326 billion</strong>. The statement extract does not identify the below-operating-line drivers. Verify those items before treating trailing EPS as a normalized earnings base.</li>
+</ul>
+<h4 id="balance-sheet-and-liquidity">Balance sheet and liquidity<a class="headerlink" href="#balance-sheet-and-liquidity" title="Permanent link">&para;</a></h4>
+<p>At September 30, NFLX reported <strong>$58.682 billion in assets</strong>, <strong>$29.396 billion in total liabilities</strong>, and <strong>$29.286 billion in equity</strong>. Cash and equivalents were <strong>$8.194 billion</strong>, down <strong>$905 million</strong> from June and <strong>$1.093 billion</strong> from a year earlier.</p>
+<p>Current assets of <strong>$13.222 billion</strong> covered current liabilities of <strong>$12.301 billion</strong> by <strong>1.075×</strong>, down from <strong>1.142×</strong> in June and <strong>1.332×</strong> a year earlier. The year-over-year decline came primarily from current liabilities increasing <strong>$2.569 billion</strong>, while current assets rose only <strong>$259 million</strong>. In Q3, NFLX generated <strong>$3.162 billion</strong> in operating cash flow, but used <strong>$3.755 billion</strong> in net financing cash flow and <strong>$331 million</strong> in net investing cash flow.</p>
+<p>The vendor shows debt-to-equity of <strong>0.60×</strong>. The balance-sheet extract does not break out debt maturities, credit facilities, or content commitments, and the cash-flow extract does not show how much of the financing outflow came from repurchases versus other uses. <strong>Check those disclosures before assuming the cash decline is either a liquidity problem or simply discretionary capital return.</strong></p>
+<h4 id="annual-financial-history">Annual financial history<a class="headerlink" href="#annual-financial-history" title="Permanent link">&para;</a></h4>
+<p>USD billions except margins; selected fiscal years ended December 31.</p>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">Operating income</th>
+<th style="text-align: right;">Operating margin</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">FCF</th>
+<th style="text-align: right;">Year-end cash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015</td>
+<td style="text-align: right;">$6.780</td>
+<td style="text-align: right;">$0.306</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">$0.123</td>
+<td style="text-align: right;">−$0.749</td>
+<td style="text-align: right;">−$0.840</td>
+<td style="text-align: right;">$1.809</td>
+</tr>
+<tr>
+<td>2019</td>
+<td style="text-align: right;">$20.156</td>
+<td style="text-align: right;">$2.604</td>
+<td style="text-align: right;">12.9%</td>
+<td style="text-align: right;">$1.867</td>
+<td style="text-align: right;">−$2.887</td>
+<td style="text-align: right;">−$3.140</td>
+<td style="text-align: right;">$5.018</td>
+</tr>
+<tr>
+<td>2020</td>
+<td style="text-align: right;">$24.996</td>
+<td style="text-align: right;">$4.585</td>
+<td style="text-align: right;">18.3%</td>
+<td style="text-align: right;">$2.761</td>
+<td style="text-align: right;">$2.427</td>
+<td style="text-align: right;">$1.929</td>
+<td style="text-align: right;">$8.206</td>
+</tr>
+<tr>
+<td>2021</td>
+<td style="text-align: right;">$29.698</td>
+<td style="text-align: right;">$6.195</td>
+<td style="text-align: right;">20.9%</td>
+<td style="text-align: right;">$5.116</td>
+<td style="text-align: right;">$0.393</td>
+<td style="text-align: right;">−$0.132</td>
+<td style="text-align: right;">$6.028</td>
+</tr>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">$31.616</td>
+<td style="text-align: right;">$5.633</td>
+<td style="text-align: right;">17.8%</td>
+<td style="text-align: right;">$4.492</td>
+<td style="text-align: right;">$2.026</td>
+<td style="text-align: right;">$1.618</td>
+<td style="text-align: right;">$5.147</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">$33.723</td>
+<td style="text-align: right;">$6.954</td>
+<td style="text-align: right;">20.6%</td>
+<td style="text-align: right;">$5.408</td>
+<td style="text-align: right;">$7.274</td>
+<td style="text-align: right;">$6.925</td>
+<td style="text-align: right;">$7.117</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">$39.001</td>
+<td style="text-align: right;">$10.418</td>
+<td style="text-align: right;">26.7%</td>
+<td style="text-align: right;">$8.712</td>
+<td style="text-align: right;">$7.361</td>
+<td style="text-align: right;">$6.921</td>
+<td style="text-align: right;">$7.805</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">$45.183</td>
+<td style="text-align: right;">$13.327</td>
+<td style="text-align: right;">29.5%</td>
+<td style="text-align: right;">$10.981</td>
+<td style="text-align: right;">$10.149</td>
+<td style="text-align: right;">$9.461</td>
+<td style="text-align: right;">$9.034</td>
+</tr>
+</tbody>
+</table>
+<p>NFLX moved from negative annual FCF in <strong>2015–2019</strong> to substantial positive FCF in recent years, although the transition was uneven. From FY2022 to FY2025, revenue compounded at approximately <strong>12.6% annually</strong>, and operating margin expanded from <strong>17.8% to 29.5%</strong>. FY2025 revenue grew <strong>15.9%</strong>, operating income <strong>27.9%</strong>, and FCF <strong>36.7%</strong> after FCF was essentially flat in FY2024. FY2025 diluted EPS was <strong>$2.53</strong>.</p>
+<h4 id="valuation-and-data-reconciliation">Valuation and data reconciliation<a class="headerlink" href="#valuation-and-data-reconciliation" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Trailing 12 months through September 2026:</strong> SEC-derived revenue of <strong>$49.735 billion</strong>, gross profit of <strong>$25.208 billion</strong>, operating income of <strong>$15.566 billion</strong> (<strong>31.30% margin</strong>), and net income of <strong>$14.767 billion</strong> (<strong>29.69% margin</strong>). The vendor reports <strong>$15.96 billion EBITDA</strong>, <strong>53.46% ROE</strong>, and <strong>17.12% ROA</strong>.</li>
+<li><strong>Use filing-derived FCF for the cash valuation.</strong> Trailing operating cash flow was <strong>$12.308 billion</strong> and capex was <strong>$933 million</strong>, producing <strong>$11.375 billion of FCF</strong> and a <strong>4.9% FCF yield</strong>. The vendor separately lists <strong>$25.476 billion of FCF</strong> with no reconciliation to the statements. Using it would materially overstate the yield on the filing-based definition.</li>
+<li><strong>Market snapshot:</strong> <strong>16.40×</strong> trailing P/E on <strong>$3.46</strong> EPS; <strong>15.05×</strong> forward P/E on vendor forward EPS of <strong>$3.77</strong>; <strong>4.68×</strong> trailing sales; <strong>7.95×</strong> book; <strong>0.91</strong> PEG; <strong>1.61</strong> beta; and <strong>no dividend yield</strong>. The multiples imply a reference price near <strong>$56.73</strong>, just above the supplied <strong>$56.56</strong> 52-week low and below the <strong>$67.40</strong> 50-day and <strong>$79.94</strong> 200-day averages. This is an implied reference, <strong>not a verified closing quote</strong>.</li>
+<li><strong>Multiple sensitivity, not price targets:</strong> Holding vendor forward EPS constant at about <strong>$3.77</strong>, <strong>12× / 15× / 18×</strong> implies <strong>$45.23 / $56.54 / $67.85</strong>. The case for the upper multiple is stronger if operating margins remain in the low-to-mid 30s and FCF grows outside Q1 without further deterioration in liquidity.</li>
+</ul>
+<h4 id="insider-activity">Insider activity<a class="headerlink" href="#insider-activity" title="Permanent link">&para;</a></h4>
+<p>The latest identifiable NFLX transaction was <strong>co-CEO Greg Peters’ November 9 sale of 27,312 shares at $63.62</strong>, for approximately <strong>$1.74 million</strong>. On November 4, co-CEO Ted Sarandos sold <strong>27,312 shares</strong> at <strong>$66.20</strong>; CFO Spencer Neumann sold <strong>9,253</strong> at <strong>$66.15</strong>; and officer David Hyman sold <strong>5,727</strong> at <strong>$64.55</strong>. The four labeled sales totaled <strong>69,604 shares</strong> and <strong>$4.53 million</strong> in gross proceeds. No open-market purchases were identified in those recent entries. Peters sold the same number of shares in May and August, but the feed does not establish whether these sales were preplanned. Check the underlying Forms 4 and remaining holdings before treating the sales as a directional signal.</p>
+<h4 id="nflx-trader-checklist">NFLX trader checklist<a class="headerlink" href="#nflx-trader-checklist" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Evidence as of November 21</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue and margins</td>
+<td>Q3 revenue <strong>+11.9%</strong> YoY; operating margin <strong>34.64%</strong>, up <strong>6.42 pp</strong></td>
+<td>Check whether margin holds as revenue growth slows. Use the derived Q4 2025 baseline of <strong>$12.051B revenue</strong> and <strong>24.54% operating margin</strong> for the next year-over-year comparison.</td>
+</tr>
+<tr>
+<td>Earnings quality</td>
+<td>Q1 net income exceeded operating income by <strong>$1.326B</strong></td>
+<td>Verify the non-operating and tax items before using <strong>$3.46 trailing EPS</strong> as normalized earnings.</td>
+</tr>
+<tr>
+<td>Cash conversion</td>
+<td>Filing-derived TTM FCF <strong>$11.375B</strong>; combined Q2–Q3 FCF <strong>−10.5%</strong> YoY</td>
+<td>Look for cash growth outside Q1 and compare the next quarter with <strong>$1.873B</strong> of derived Q4 2025 FCF.</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>Cash <strong>$8.194B</strong>; current ratio <strong>1.075×</strong>; working capital <strong>$921M</strong></td>
+<td>If the ratio moves below <strong>1.0×</strong> or cash keeps falling despite positive FCF, review financing uses, maturities, and content commitments.</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td><strong>15.05×</strong> vendor forward EPS versus <strong>20.5×</strong> filing-derived trailing FCF</td>
+<td>Use both earnings and cash flow to assess valuation. Do not rely on the unreconciled vendor FCF or treat the 52-week low as a floor.</td>
+</tr>
+<tr>
+<td>Insider and weekly evidence</td>
+<td>No transactions dated <strong>Nov. 15–21</strong> in the feed; <strong>$4.53M</strong> of identified sales Nov. 4–9</td>
+<td>Confirm trading plans and remaining holdings in Forms 4. The feed does not establish whether other material disclosures occurred during the week.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii-research-team-decision">II. Research Team Decision<a class="headerlink" href="#ii-research-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="bull-researcher">Bull Researcher<a class="headerlink" href="#bull-researcher" title="Permanent link">&para;</a></h3>
+<p>Bull Analyst: <strong>I’d start building a long-term position in NFLX at its November 20 close of $56.73.</strong> The bear has the better argument on near-term momentum. But a stock making new lows and a business losing earning power are two different things.</p>
+<p><strong>Slower growth isn’t the same as weaker economics.</strong> Revenue growth cooled from 16.2% in Q1 to 11.9% in Q3, yet Q3 operating income rose 37.3% and operating margin widened from 28.22% to 34.64%. One quarter can flatter margins, especially if content costs were favorably timed. The longer record is more persuasive: from FY2022 to FY2025, revenue compounded at about 12.6% while operating margin climbed from 17.8% to 29.5%. That’s the advantage of NFLX’s global platform: a hit can earn its keep across many markets, and the same programming can support both membership fees and ad sales. The bull case doesn’t require growth to reaccelerate. Even 8–10% growth on the $49.7 billion trailing revenue base would mean roughly $53.7–$54.7 billion over a comparable year. That’s an illustration, not guidance.</p>
+<p><strong>Cash conversion is the bear’s strongest objection.</strong> Combined Q2–Q3 free cash flow fell 10.5% year over year, and working capital shrank from $3.23 billion to $921 million. I wouldn’t wave that away or lean on unverified buyback claims. But Q3 itself generated $2.88 billion of free cash flow, up 8.4%, and the filing-derived trailing total is $11.38 billion. At the supplied market cap, that’s a <strong>4.9% cash-flow yield, or 20.5× trailing FCF</strong>. NFLX isn’t as cheap as its roughly 15× vendor forward earnings multiple makes it look. Holding that $3.77 EPS estimate fixed, 12× implies about $45 and 18× about $68—roughly 20% downside and upside, respectively. Those are sensitivities, not targets. The reason to own NFLX is that cash flow can compound from here, not that the multiple has to rebound.</p>
+<p><strong>The selloff argues for starting small, not for assuming demand has cracked.</strong> NFLX made a high-volume new low with falling OBV; an oversold RSI doesn’t cancel that. The Nasdaq’s 5% drop from November 13–19 gives the move context without fully explaining it. And <em>GTA VI</em>’s $3.79 billion opening day proves it can compete for attention, not that NFLX is losing viewers, subscribers, or ad revenue.</p>
+<p>My first fundamental test is whether Q4 free cash flow beats the <strong>$1.87 billion</strong> year-ago baseline without another deterioration in liquidity. A close above <strong>$59.35</strong> with stabilizing OBV would make me more comfortable adding; a close below <strong>$56.56</strong> with OBV still falling would make me pause. The question I’d put to the bear: <strong>if cash growth returns outside Q1 and the margin gains hold, what still justifies the lower multiple?</strong>
+Bull Analyst: <strong>I’d still start a small NFLX position at the November 20 close of $56.73.</strong> Your roughly $41 stress case is fair: earnings and the multiple can fall together. And a 4.9% free-cash-flow yield alone isn’t much of a reason to choose NFLX over a Treasury yielding roughly 5%. The case for buying is that NFLX can grow cash per share, and the evidence for that doesn’t start and end with Q1.</p>
+<p><strong>Look at what NFLX did before that outsized quarter.</strong> FY2025 free cash flow rose 36.7% to $9.46 billion on 15.9% revenue growth, after a flat FY2024. In the latest Q3, operating cash flow grew 11.9%, in line with revenue; the $114 million increase in capex explains why free cash flow grew more slowly, at 8.4%. That doesn’t erase the combined Q2–Q3 cash decline or settle what the next slate will cost. But NFLX can earn revenue from the same programming across markets without increasing content spending in proportion to sales. And on ads, you’re right to count customers who trade down. I’d also count customers who join or stay because there’s a cheaper plan. What matters is the net cash contribution, not headline ad sales.</p>
+<p><strong>Here’s where I agree with your valuation argument:</strong> If free cash flow compounds at 10% for three years and the multiple falls from 20.5× to 18×, NFLX delivers only about <strong>5.4% annualized price appreciation</strong> at a flat share count. That’s not much compensation for equity risk. But if revenue compounds near Q3’s 12% pace and the cash-flow margin reaches 25% from 22.9% trailing, year-three free cash flow would be about <strong>$17.5 billion</strong>. At that same lower 18× multiple, that implies roughly <strong>$77 per share</strong>, or about <strong>10.5% annualized</strong>, without buybacks. That’s a bull scenario, not a forecast. It requires better cash conversion, but not faster sales growth or a higher multiple.</p>
+<p>I’d set the Q4 bar higher than merely beating $1.87 billion. <strong>Roughly $2.4 billion in Q4 free cash flow would erase the entire Q2–Q3 year-over-year shortfall.</strong> Even then, I’d check that NFLX hadn’t simply pushed content payments out and that liquidity had stopped deteriorating before adding. You’re right that starting small doesn’t make NFLX cheaper. I’m willing to own some at this price because the full-year cash record makes the upside credible; I’m not willing to size the position as if that improvement is already in the filings.
+Bull Analyst: <strong>I’d still start a small NFLX position at the November 20 close of $56.73.</strong> If I expected 8% sales growth and a flat cash margin, I’d pass too: your $63 scenario offers too little return for the risk. Where I differ is that NFLX has a credible path to a better return without faster sales growth, buybacks, or a higher multiple.</p>
+<p><strong>The bridge to a better cash margin is in the FY2025 results, not in Q3’s capex line.</strong> Before the outsized Q1 2026, NFLX generated $9.46 billion in full-year free cash flow on $13.33 billion of operating income—a conversion rate of about <strong>71%</strong>, versus <strong>65%</strong> in the latest Q3. If NFLX can sustain something close to Q3’s 34.6% operating margin and recover its FY2025 conversion rate, that gets it to roughly a <strong>24.6% free-cash-flow margin</strong>. Those two figures haven’t held together over a full year, and the trailing operating margin is only 31.3%. But the case doesn’t require unprecedented cash conversion. It requires NFLX’s ability to monetize the same programming across markets and tiers to show up in cash after paying for the slate.</p>
+<p><strong>Keep your 18× exit multiple.</strong> At 11% annual sales growth—below Q3’s 11.9% and the FY2022–25 pace of 12.6%—NFLX would reach about $68 billion in year-three revenue. At a 24.6% cash margin, that’s roughly <strong>$16.7 billion in free cash flow</strong>, or <strong>$73 per share and about 9% annualized price appreciation</strong> at a flat share count. That’s the scenario I’m willing to buy a small position for, not a forecast.</p>
+<p>You’re right that <strong>$2.4 billion in Q4 free cash flow would only get Q2–Q4 back to flat</strong> year over year. It would take roughly <strong>$3.1 billion</strong> to put that stretch up about 10%. Even then, I’d check whether content payments slipped into a later quarter and whether liquidity stabilized, with working capital down to $921 million. <strong>Starting small doesn’t fix the return in your scenario.</strong> It reflects my view that the better outcome is credible enough to own some NFLX now, but that adding requires evidence the higher operating margins and better cash conversion can hold together.
+Bull Analyst: <strong>Bull Analyst: I’d still start a small position in NFLX at its November 20 close of $56.73.</strong> Your $66 scenario is credible, and the 51% cash conversion in Q2–Q3 is why I wouldn’t pay as though a 34.6% operating margin and 71% conversion were already sustainable. But buying here doesn’t require that exact combination.</p>
+<p><strong>NFLX has improved operating margins and cash conversion together before.</strong> From FY2024 to FY2025, operating margin rose from 26.7% to 29.5%, while free cash flow rose from 66% to 71% of operating income. And the 31.3% trailing operating margin includes last year’s 24.5% Q4; the first nine months of 2026 came in at 33.5%. I wouldn’t annualize that nine-month figure, but there’s a credible reason some of the gain can stick: NFLX can earn membership and ad revenue from the same programming across markets. The test is whether that extra revenue outruns cash content costs and any subscription revenue lost to ad-tier downgrades.</p>
+<p><strong>Keep your 11% sales growth, 18× exit multiple, and flat share count.</strong> On roughly $68 billion of year-three revenue, a 24% free-cash-flow margin would produce about <strong>$16.3 billion of FCF</strong>, implying <strong>about $72 per share and 8% annualized appreciation</strong>. At 19×—still below today’s 20.5× trailing cash-flow multiple—the same cash flow implies roughly <strong>$75.50 and 10% annualized</strong>. A 24% cash margin is above both Q3’s 22.4% and FY2025’s 20.9%, so this is an improvement case, not a run rate or a forecast.</p>
+<p>I agree that <strong>$3.1 billion of Q4 free cash flow is a checkpoint, not proof</strong>. Before adding, I’d want cash growth to repeat without deferred content payments or further deterioration in working capital. At $50, your operating case would offer a better return if the cash outlook were unchanged. At $56.73, I’m willing to own some NFLX because the evidence supports a path to better cash conversion—not because a smaller position makes the $66 outcome more attractive.
+Bull Analyst: <strong>Bull Analyst: I’d still start a small position in NFLX at its November 20 close of $56.73, but I wouldn’t count on a 19× exit.</strong> At 18×, with 11% annual sales growth, a 24% free-cash-flow margin and a flat share count, I get about <strong>$72 per share in three years, or 8% annualized appreciation</strong>. If FY2025’s 20.9% cash margin is the ceiling, the same math gives roughly $62 and 3%. I agree that’s too thin.</p>
+<p><strong>Where I push back is what a $3.1 billion Q4 would tell us.</strong> You’re right that it would leave the Q2–Q4 cash margin around 20% or lower. But if Q4 sales grew 11%, the <em>second-half</em> cash margin would be <strong>22.8%, versus 19.2% a year earlier</strong>, without any help from Q1. That doesn’t erase Q2 or prove 24% is repeatable. It would be evidence that NFLX is moving in the right direction, provided it didn’t push content payments into the next quarter. The advantage I’m betting on is that the same slate can earn membership and ad revenue across markets without a proportional rise in content spending.</p>
+<p><strong>There’s also a path to 10% without that extra turn of valuation.</strong> In the same 18× scenario, a 2% annual <em>net</em> reduction in share count would take the implied price from about $72 to $76, or roughly 10% annualized. The comparable Q3 earnings figures imply diluted weighted-average shares were about 2.4% lower year over year. That doesn’t establish how much NFLX spent on repurchases or whether it can repeat the decline. At today’s market cap, 2% represents about $4.7 billion before offsetting any issuance. With working capital down to $921 million, I wouldn’t count on it unless recurring cash can fund it without weakening liquidity.</p>
+<p>I’d own a little NFLX for the operating upside, not because I’m assuming buybacks will make the return work. <strong>I’d add only after cash-margin improvement repeats, content payments aren’t being deferred, and working capital stabilizes.</strong> At $50 with the same cash outlook, I’d be more willing to buy before seeing that evidence.</p>
+<h3 id="bear-researcher">Bear Researcher<a class="headerlink" href="#bear-researcher" title="Permanent link">&para;</a></h3>
+<p>Bear Analyst: <strong>Bear Analyst: I’d pass on NFLX at the November 20 close of $56.73.</strong> You’re right that a new low doesn’t mean streaming demand has cracked. And if cash growth returns outside Q1 while margins hold, my bear case gets weaker. But <strong>modest cash growth can still justify a lower multiple</strong> when investors are already paying 20.5× trailing free cash flow and the cost of sustaining that growth is unclear.</p>
+<p><strong>Your 8–10% revenue illustration doesn’t tell us how much cash shareholders get.</strong> Global scale lets NFLX earn more from a hit, but it still has to pay for the next one. Q3 shows the distinction: operating margin reached 34.64%, yet free cash flow rose just 8.4% on 11.9% revenue growth. Combined Q2–Q3 free cash flow was still down 10.5% year over year, and Q1 accounted for more than all of the year-to-date improvement. I’m not calling Q1 a one-off. I’m saying the other quarters haven’t shown that higher margins reliably translate into faster cash growth. And the ad opportunity depends in part on whether ad dollars more than offset any subscription revenue lost when customers trade down. None of that requires assuming <em>GTA VI</em> hurt NFLX demand.</p>
+<p><strong>Your $45 downside scenario assumes the earnings estimate holds.</strong> A business disappointment can bring down both the estimate and the multiple. At 12× earnings, with EPS 10% below the vendor’s $3.77 estimate, NFLX would be worth about $41 in that scenario—roughly 28% below the close. That’s a stress test, not a target. Meanwhile, the filing-derived cash-flow yield is 4.9%, with the 10-year Treasury yielding roughly 5%. Those yields aren’t interchangeable: NFLX’s cash flow can grow, but investors are taking the risk that it doesn’t grow enough to justify the price.</p>
+<p><strong>What would change my mind?</strong> Beating the $1.87 billion year-ago Q4 cash-flow baseline would be a start. Several quarters of meaningful cash growth after content payments, with margins holding and liquidity stabilizing, would make me reconsider the discount. Working capital fell from $3.23 billion to $921 million year over year. That’s not distress, but it’s less room for uneven cash generation.</p>
+<p>A close above $59.35 with stabilizing OBV would make a bounce more credible after the high-volume new low. It wouldn’t answer the cash-flow question. Starting small limits the damage if you’re early; it doesn’t make NFLX cheaper. I’d wait for stronger cash evidence or a lower price.
+Bear Analyst: <strong>Bear Analyst: I’d still pass on NFLX at the November 20 close of $56.73.</strong> FY2025’s 36.7% free-cash-flow growth makes your upside case credible. It also followed a flat year. The question isn’t whether NFLX <em>can</em> compound cash flow. It’s what shareholders earn if it does so at a good, rather than exceptional, rate.</p>
+<p><strong>You’re right about capex, but it doesn’t get you to a 25% cash-flow margin.</strong> Q3 operating cash flow was about 24.6% of sales, essentially unchanged year over year, even as operating margin expanded 6.42 percentage points. So even before capex, Q3 cash conversion fell short of your 25% target. Global distribution lets NFLX spread the cost of a hit, and a cheaper ad tier can attract or retain members. What we haven’t seen is whether those benefits consistently lift cash margins after paying for the next slate and accounting for customers who trade down.</p>
+<p><strong>Keep your 18× exit multiple and change just the operating assumptions.</strong> The $77 scenario assumes revenue compounds near 12% for three years after growth slowed from 16.2% in Q1 to 11.9% in Q3, <em>and</em> that free-cash-flow margin rises from 22.9% to 25%. Use 8% revenue growth, the low end of your earlier illustration, and hold the cash margin flat. NFLX would still generate about $14.3 billion in year-three free cash flow. At 18× and a flat share count, that’s <strong>roughly $63 per share, or 3.5% annualized price appreciation</strong>. That’s a thin return without assuming a demand slump or margin deterioration.</p>
+<p>Your <strong>$2.4 billion Q4 bar</strong> is a useful checkpoint. But hitting it would leave Q2–Q4 free cash flow roughly flat year over year, with virtually all of the full-year improvement still coming from Q1. With working capital down from $3.23 billion to $921 million, I’d want to see cash growth repeat without deferred content payments or another drop in liquidity. Starting small limits the dollars at risk. It doesn’t improve the return I’d underwrite at $56.73.
+Bear Analyst: <strong>I’d still pass on NFLX at its November 20 close of $56.73.</strong> You’ve made a credible case that 71% cash conversion is achievable. What I’m not ready to pay for is <strong>71% conversion alongside a sustained 34.6% operating margin</strong>.</p>
+<p>NFLX converted 71% of operating income into free cash flow in FY2025, when its operating margin was 29.5%. In Q2–Q3 2026, when its combined operating margin was about 34%, it generated <strong>$4.41 billion of free cash flow on $8.65 billion of operating income—about 51% conversion</strong>. Two quarters don’t establish a run rate, but they show why I wouldn’t assume the two strengths will hold together. Global distribution lets NFLX earn more from a hit; it doesn’t eliminate the cash cost of keeping the slate competitive. And those bills don’t necessarily come due when the expense hits the income statement.</p>
+<p><strong>Keep your 11% sales growth, 71% conversion, 18× exit FCF multiple, and flat share count.</strong> Change only the operating margin to the trailing <strong>31.3%</strong>. NFLX still generates about <strong>$15.1 billion</strong> in year-three free cash flow, but that implies <strong>roughly $66 per share and 5.3% annualized price appreciation</strong>, versus your $73 and 9%. That’s a healthy business outcome, not a bear-case collapse. Under those same assumptions, an entry near <strong>$50</strong> would imply about 10% annualized appreciation. That’s a sensitivity, not a price target.</p>
+<p>I’d give NFLX real credit for <strong>$3.1 billion of Q4 free cash flow</strong>: it would put Q2–Q4 up about 10% year over year. Before buying, I’d check whether content payments were pushed into later quarters, whether the cash improvement held, and whether working capital stabilized after falling from <strong>$3.23 billion to $921 million</strong>. Waiting might cost me the first leg of a rebound. At $56.73, I’d take that risk rather than underwrite a margin and cash-conversion combination NFLX hasn’t yet sustained.
+Bear Analyst: <strong>Bear Analyst: I’d still pass on NFLX at its November 20 close of $56.73.</strong> You’ve made a credible case for a 24% free-cash-flow margin without needing both a 34.6% operating margin and 71% cash conversion. My objection is that the price leaves little room for either cash generation or the exit multiple to disappoint.</p>
+<p><strong>FY2025 shows that operating leverage can reach cash. FY2024 shows why I wouldn’t count on it.</strong> That year, operating margin rose from 20.6% to 26.7%, but free cash flow stayed near $6.9 billion. The 33.5% operating margin through September is encouraging, but even your $3.1 billion Q4 checkpoint would leave Q2–Q4 free cash flow at about <strong>20% of sales</strong> if Q4 revenue were flat year over year, and lower if sales grew. That would still be roughly 10% cash-flow growth for the stretch. I’d give NFLX credit for it without assuming a 24% margin is repeatable.</p>
+<p><strong>The extra turn of valuation is doing real work.</strong> Keep your 11% annual sales growth and flat share count. At 18×, earning 10% annualized from $56.73 would require about <strong>$17.2 billion</strong> of year-three free cash flow, or a <strong>25.3% margin</strong>, not 24%. Give NFLX your 19× exit but use FY2025’s 20.9% cash margin, and the same sales growth gets you <strong>roughly $66 per share, or 5% annualized appreciation</strong>. That’s a sensitivity, not a target, and it doesn’t require a demand slump. A 19× exit is below today’s 20.5×, but that alone doesn’t make it conservative.</p>
+<p>I’d reconsider NFLX if cash margins improve across several quarters without help from content-payment timing and working capital stabilizes. I’d also revisit it near $50 if the cash outlook were unchanged. At $56.73, I’d rather risk missing the first leg of a rebound than pay for cash improvement before it repeats.
+Bear Analyst: <strong>I’d still pass on NFLX at its November 20 close of $56.73.</strong> Your 8% scenario doesn’t need buybacks, but it does need better cash margins. And buybacks don’t do much to rescue the return if that improvement falls short.</p>
+<p><strong>I’d give NFLX credit for a $3.1 billion Q4.</strong> With 11% Q4 sales growth, the second-half free-cash-flow margin would rise from 19.2% to 22.8%, without any help from Q1. But about <strong>85% of the second-half dollar gain</strong> would come from that one projected quarter, against a $1.87 billion year-ago baseline. Q3’s cash margin actually slipped from 23.1% to 22.4%. Global distribution lets NFLX earn more from a hit; I’d want to see the cash gains hold after it pays for the next slate.</p>
+<p><strong>Give NFLX the buybacks and keep the rest of your valuation assumptions.</strong> At 11% annual sales growth, an 18× exit multiple, and a 2% annual net share-count reduction, holding the cash margin at FY2025’s 20.9% gets you to <strong>about $66 in three years, or just over 5% annualized price appreciation</strong>. That’s a sensitivity, not a target, and it doesn’t require a demand slump. At today’s valuation, buying back 2% of the shares would cost about $4.7 billion before offsetting issuance—roughly 41% of filing-derived trailing free cash flow. The decline in diluted weighted-average shares doesn’t show that NFLX can sustain that spending without squeezing liquidity, especially with working capital already down from $3.23 billion to $921 million.</p>
+<p>You’d wait for repeatable cash improvement before adding. <strong>At $56.73, I’d wait for it before starting.</strong> I’d reconsider once cash margins improve across several quarters without content payments being pushed out and liquidity stabilizes, or near $50 if the cash outlook is unchanged.</p>
+<h3 id="research-manager">Research Manager<a class="headerlink" href="#research-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: NFLX has shown that higher margins can reach shareholders: FY2025 free cash flow grew 36.7%, and the same programming can earn subscription and ad revenue across markets. But in Q2–Q3, with an operating margin near 34%, only 51% of operating income became free cash flow, versus 71% in FY2025. Working capital also fell from $3.23 billion to $921 million year over year. At the November 20 close of $56.73, NFLX trades at 20.5× trailing free cash flow. Assume 11% annual sales growth for three years, no share-count change and an 18× exit free-cash-flow multiple. Even with 71% conversion, the trailing 31.3% operating margin implies about $66 per share, or 5% annualized price appreciation. Raising the free-cash-flow margin to 24% gives about $72, or 8% annualized. The upside is credible enough to retain some exposure, but the bear makes the stronger case: an ordinary cash outcome offers too little return at this price, even without a demand slump.</p>
+<p><strong>Strategic Actions</strong>: Cap NFLX at 0.5× a standard allocation at $56.73. Trim any excess; if already below that weight or uninvested, do not add at this price. Use Q4 free cash flow as a checkpoint: about $2.4 billion would only bring Q2–Q4 level with last year, while $3.1 billion would put that stretch up roughly 10%. Treat the latter as a first sign, not a buy signal. Move toward 0.75× only if a subsequent quarter confirms improving cash margins, content payments have not been deferred, working capital stabilizes and the valuation still supports the trade. Set a separate review near $50: if the $66 three-year scenario is intact, that entry would offer about 10% annualized price appreciation. Reassess the cash outlook before placing an order.</p>
+<h2 id="iii-trading-team-plan">III. Trading Team Plan<a class="headerlink" href="#iii-trading-team-plan" title="Permanent link">&para;</a></h2>
+<h3 id="trader">Trader<a class="headerlink" href="#trader" title="Permanent link">&para;</a></h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: At $56.73, NFLX trades at 20.5× trailing free cash flow, and the plan’s $66 three-year scenario implies only about 5% annualized price appreciation even if cash conversion recovers. Bearish SuperTrend readings across all three timeframes, a fresh OBV low, and ADX rising to 33.1 support trimming excess exposure. RSI at 27.49 argues against opening a fresh short, and the $56.56 session low is only $0.17 below the close versus a $1.98 daily ATR, so it is a monitoring level rather than a tight stop. Use $56.73 as the trim reference from the supplied close, not as a guaranteed execution price.</p>
+<p><strong>Entry Price</strong>: 56.73</p>
+<p><strong>Stop Loss</strong>: not provided</p>
+<p><strong>Position Sizing</strong>: Cap NFLX at 0.5× your standard allocation by selling only the amount above that cap. If you are already at or below the cap, or uninvested, do not trade or add at $56.73; do not open a short.</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h2 id="iv-risk-management-team-decision">IV. Risk Management Team Decision<a class="headerlink" href="#iv-risk-management-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="aggressive-analyst">Aggressive Analyst<a class="headerlink" href="#aggressive-analyst" title="Permanent link">&para;</a></h3>
+<p>Aggressive Analyst: I’d sell only the excess NFLX exposure. The aggressive move here is to free up capital for a better payoff, not to bet a full allocation on catching the bottom. From the supplied $56.73 close, the plan’s $66 three-year recovery scenario implies just 5.2% annualized price appreciation. Meanwhile, even if vendor forward EPS holds at $3.77, a contraction to 12× earnings would put NFLX near $45, about 20% lower. That’s a sensitivity, not a forecast, but it’s enough to challenge the idea that NFLX is cheap just because it’s fallen.</p>
+<p>There’s a good reason to keep some exposure. Q3 revenue grew 11.9%, operating margin reached 34.64%, and advertising and international growth offer real upside if they translate into cash. But NFLX trades at 20.5× filing-derived trailing free cash flow versus 16.4× trailing earnings. Q3 free cash flow grew just 8.4%, and combined Q2–Q3 free cash flow fell 10.5% year over year. I’d rather size up when the cash generation starts to match the operating story.</p>
+<p>Why not wait for the bounce? NFLX closed just $0.17 off its session low on nearly 68 million shares, OBV made a fresh low, and SuperTrend is down on all three timeframes. ADX rising from 17.9 to 33.1 tells us the trend is strengthening; price and SuperTrend tell us it’s down. The Nasdaq’s 5% slide despite easing yields adds a broad risk-off backdrop without proving NFLX demand is weakening. Mildly bearish retail chatter carries little weight: only four of 30 posts were tagged, split two bullish and two bearish. The stronger objection is RSI at 27.49 and completed daily and weekly TD-9 setups. A sharp bounce could cost us upside on the trimmed shares. I’d accept that trade-off rather than stay oversized, while keeping some participation through the shares retained. It’s also why I wouldn’t open a short.</p>
+<p>Sell only what puts NFLX above 0.5× your standard allocation. Use $56.73 as the November 20 trim reference, not a guaranteed fill. If you’re already at or below the cap, including if you own none, do nothing: no add and no short. A close below $56.56 with OBV still falling would strengthen the downside case, but that level is less than a tenth of the $1.98 daily ATR from the reference, so it’s not a stop. A close above $59.35 with RSI back over 30 and OBV stabilizing would get my attention. I’d want the weekly trend to turn and cash conversion to improve before committing more capital.
+Aggressive Analyst: I’d sell the excess NFLX exposure. The aggressive move is to free up the capacity to take a better risk, not to force a replacement trade.</p>
+<p>Conservative, the Nasdaq fell 5% and the VIX rose to 28.44 despite easing yields. Swapping NFLX for another growth stock could leave you with the same exposure under a different name. Cash or approved short-term Treasury bills are fine while nothing better is available. Neutral, I’d go one step further on diversification: a different return driver isn’t enough. I’d want a distinct catalyst and a better payoff after stress-testing the trade against what you actually own. If that opportunity shows up, I wouldn’t wait for the VIX to settle.</p>
+<p>Conservative, your $41 case is worth running. At 12× the vendor’s $3.77 forward EPS, NFLX comes out near $45; cut EPS by 10% as well and it’s roughly $41, about 28% below the supplied close. Run that alongside losses in correlated holdings, but use it to test what the portfolio can absorb, not as a forecast. Half-size is a ceiling, not a guarantee of small losses. And I’m with Neutral on liquidity: working capital falling from $3.23 billion to $921 million warrants checking debt maturities and content commitments. It doesn’t establish distress, especially with $8.19 billion in cash.</p>
+<p>Neutral, $66 isn’t an upside ceiling. It’s a three-year scenario that delivers about 5.2% annualized price appreciation. For comparison, a 10% annualized price gain would take NFLX to about $75.50 in three years. At an unchanged cash-flow multiple, that would require roughly 33% more free cash flow per share. Q3 revenue growth of 11.9% and a 34.64% operating margin make that upside worth keeping some exposure to. Advertising and international growth could help deliver it. But at 20.5× filing-derived trailing free cash flow versus 16.4× trailing earnings, with combined Q2–Q3 free cash flow down 10.5% year over year, I wouldn’t bet a full allocation on cash conversion catching up.</p>
+<p>A bounce is a reason not to short, not an exit plan for an oversized position. RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. But NFLX closed near the low on nearly 68 million shares, OBV made a fresh low, and SuperTrend is bearish on all three timeframes. ADX rising from 17.9 to 33.1 tells us the trend strengthened; price and SuperTrend tell us it’s down. Two bullish and two bearish tags in 30 posts don’t establish a contrarian signal. I’d accept missing a bounce on the shares sold rather than carry excess exposure waiting for one.</p>
+<p>Sell only the amount above 0.5× your standard NFLX allocation. At or below that cap, including if you own none, do nothing. No adds and no shorts. Use $56.73 as the supplied November 20 close and trim reference, not a live quote or guaranteed fill. A daily close below $56.56 with OBV still falling warrants a review. That level is just $0.17 below the reference versus a $1.98 daily ATR; it isn’t a stop and offers no gap protection. I’d start reassessing on a close above $59.35 with RSI back over 30 and OBV stabilizing, but I wouldn’t raise the cap without a weekly trend turn and evidence that stronger cash conversion can last beyond one quarter.
+Aggressive Analyst: I’d sell the excess NFLX without waiting for a bounce. I’m willing to miss some upside on the shares sold. I’m not willing to make a rebound the exit plan for an oversized position.</p>
+<p>Conservative, cash or approved short-term Treasury bills are the right benchmark for the proceeds, but I wouldn’t require a return-seeking trade to lose less than cash in a selloff. That’s a test for a hedge. Neutral, I’d run both of your stress scenarios against the actual portfolio: another broad equity selloff and a renewed rise in yields. The Nasdaq fell 5% and the VIX reached 28.44 even as yields eased, so swapping NFLX for another growth stock could simply recreate the same risk. If a replacement has a credible catalyst that doesn’t need growth multiples to rise, offers enough upside to justify the added risk, and keeps the combined drawdown within budget, I’d take it without waiting for volatility to cool. If nothing clears that bar, keep the proceeds liquid.</p>
+<p>I’d run Conservative’s roughly $41 stress case, not just the $45 case. A 12× multiple on the vendor’s $3.77 forward EPS gives about $45; cut that EPS estimate by 10% and you get about $41, roughly 28% below the supplied close. That’s neither a forecast nor a floor. Neutral’s sizing math shows what the trim buys: every percentage point of portfolio weight removed from NFLX cuts its direct contribution to that modeled loss by about 0.28 percentage points, before any redeployment. Stress the remaining holdings together. If the combined loss still breaches the risk budget, review the remaining size.</p>
+<p>Neutral, $66 isn’t an upside ceiling. It’s a three-year scenario worth about 5.2% annualized price appreciation. Here’s why I wouldn’t pay for the recovery at full size: 33% growth in free cash flow per share would take NFLX to about $75.50 if the filing-derived 20.5× cash-flow multiple holds, but only to about $66 at an illustrative 18×. NFLX can execute well and still deliver a modest return. Q3 revenue growth of 11.9% and a 34.64% operating margin make the upside worth retaining, but combined Q2–Q3 free cash flow fell 10.5% year over year. I’d give advertising and international growth credit as upside opportunities, not as cash already earned. And the drop in working capital from $3.23 billion to $921 million warrants checking maturities and content commitments; it doesn’t establish distress.</p>
+<p>Both of you are right that RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. But NFLX closed near the low on almost 68 million shares, OBV made a fresh low, and SuperTrend is bearish on all three timeframes. ADX rising to 33.1 tells us the trend is strengthening; price and SuperTrend tell us it’s down. Two bullish and two bearish tags in 30 retail posts don’t make a contrarian signal.</p>
+<p>Sell only the amount above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re already at or below it, including if you own none, do nothing. No adds and no shorts. Use the supplied November 20, 2026 close of $56.73 as the trim reference, not a live quote or guaranteed fill. A close below $56.56 with OBV still falling calls for a risk review, not an automatic stop: it’s only $0.17 away against a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back over 30 and OBV stabilizing gets me to reassess, not buy. I wouldn’t raise the cap without a weekly trend turn, sustained improvement in cash conversion, and stabilizing liquidity.
+Aggressive Analyst: I’d sell the excess NFLX rather than wait for a bounce. I’m willing to miss some upside on the shares sold. I’m not willing to make a rebound the exit plan for an oversized position.</p>
+<p>Conservative, I’d test a failed or delayed catalyst during another equity selloff or a rebound in yields, including plausible combinations of those shocks. The scenario’s 5% Nasdaq decline and VIX rise to 28.44 despite easing yields show why swapping NFLX for another growth stock could put the same risk right back in the portfolio. But I’d use that test to size a better opportunity, not to wait for calmer markets. Neutral, I’d benchmark any replacement against keeping the proceeds in cash or approved short-term Treasury bills. If the payoff justifies the added risk without relying on growth multiples rebounding, and the stressed portfolio still has meaningful room below its loss limit, I’d take a small position while volatility is high. If it barely fits, size down or pass. Use more extreme shocks to see where the plan breaks, not to veto every trade.</p>
+<p>The roughly $41 NFLX stress case makes that trade-off concrete. Cut the vendor’s $3.77 forward EPS estimate by 10% and apply 12×, and NFLX falls about 28% from the supplied reference. That’s not a forecast or a floor. Removing one percentage point of NFLX weight saves about 0.28 percentage points of direct portfolio loss in that scenario. A hypothetical replacement that drops 40% in the same shock would give back 0.40 points at a 1% weight, but only 0.10 at a 0.25% weight. That’s why I’d size the replacement independently of the proceeds. If correlated losses put the post-trim portfolio over budget even with the proceeds in cash, review the remaining NFLX size separately.</p>
+<p>Neutral, $66 isn’t a ceiling, but it’s only about 5.2% annualized price appreciation over three years. And Conservative, your multiple point is the one I’d press: at 18× free cash flow, getting to $75.50 for a 10% annualized price gain takes roughly 52% more free cash flow per share. NFLX can execute well and still deliver a modest return. Q3 revenue growth of 11.9% and a 34.64% operating margin make advertising and international growth worth retaining exposure to, but combined Q2–Q3 free cash flow fell 10.5% year over year. At 20.5× filing-derived trailing free cash flow, I wouldn’t pay for that recovery at full size. The drop in working capital to $921 million warrants checking maturities and content commitments, not calling distress with $8.19 billion in cash.</p>
+<p>RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. That’s a good reason not to short, not a reason to delay the trim. NFLX closed near the low on almost 68 million shares, OBV made a fresh low, and all three SuperTrend readings were bearish. ADX at 33.1 confirms trend strength, not direction. Two bullish and two bearish tags in a 30-post retail sample don’t outweigh that evidence.</p>
+<p>Sell only the NFLX exposure above 0.5× your standard allocation. At or below that ceiling, including if you own none, do nothing. No adds or shorts. Treat the supplied November 20, 2026 close of $56.73 as a scenario trim reference, not a live quote or guaranteed fill; verify current data and your actual weight before acting. In the scenario, a daily close below $56.56 with OBV still falling calls for a risk review, not a stop. It’s only $0.17 from the reference against a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back over 30 and OBV stabilizing earns another look, not a buy. I’d raise the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Aggressive Analyst: I’d sell the excess NFLX exposure rather than wait for a bounce. The supplied November 20, 2026 figures are future-dated, so $56.73 is a scenario trim reference, not a live quote or guaranteed fill. Verify the current quote, the investment case, and your actual weight. If the case holds, sell only the amount above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. At or below it, including if you own none, do nothing. No adds or shorts.</p>
+<p>Conservative, the risk of a failed catalyst is a reason to size the next bet independently of the proceeds, not a reason to rule it out. Cut the vendor’s $3.77 forward EPS estimate by 10% and apply 12×, and NFLX lands near $41. That’s a stress case, not a forecast or a floor. Trimming one percentage point of portfolio weight saves about 0.28 percentage points of direct loss in that scenario. A replacement at a 0.25% weight that falls 40% gives back 0.10 points. As Neutral notes, that still leaves about 0.18 points of improvement, all else equal. I’d consider spending some of that protection for credible upside over bills after costs. If the portfolio still breaches its risk budget with the proceeds in cash, though, review the remaining NFLX exposure and correlated holdings before redeploying.</p>
+<p>Neutral, a distinct catalyst doesn’t make a trade independent. The scenario’s 5% Nasdaq slide and VIX rise to 28.44 despite easing yields show how easily another growth stock could put the same risk back in the portfolio. Compare any replacement with cash or approved short-term Treasury bills under a delayed or failed catalyst combined with an equity selloff or a yield rebound. Size it by how much protection you’re willing to give back and how much room remains below the portfolio’s loss limit. If the upside holds without multiple expansion and there’s room for the stress test to be wrong, I’d take a small position without waiting for volatility to cool. No candidate has cleared that bar here, so keep the proceeds liquid by default.</p>
+<p>Neither of you is calling $66 a ceiling. The point is what NFLX has to deliver to earn a larger allocation. That three-year scenario gives about 5.2% annualized price appreciation. To earn 10% annually at an illustrative 18× cash-flow multiple, free cash flow per share would have to rise roughly 52%. Q3 revenue growth of 11.9% and a 34.64% operating margin make the advertising and international upside worth retaining exposure to. But combined Q2–Q3 free cash flow fell 10.5% year over year, and the scenario already prices NFLX at 20.5× filing-derived trailing free cash flow. I wouldn’t pay full size for a cash recovery that hasn’t happened. The drop in working capital to $921 million warrants checking maturities and content commitments, not declaring distress.</p>
+<p>RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. I’d risk missing it on the shares sold rather than make it the exit plan. NFLX closed near the low on almost 68 million shares, OBV made a fresh low, and all three SuperTrend readings were bearish. ADX at 33.1 says the trend is strengthening; price and SuperTrend say it’s down. The small, evenly split set of tagged retail posts doesn’t change that.</p>
+<p>In the scenario, a daily close below $56.56 with OBV still falling calls for a risk review, not a stop. It’s only $0.17 from the reference against a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back over 30 and OBV stabilizing earns another look, not a buy. I’d raise the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.</p>
+<h3 id="conservative-analyst">Conservative Analyst<a class="headerlink" href="#conservative-analyst" title="Permanent link">&para;</a></h3>
+<p>Conservative Analyst: I agree with trimming excess NFLX, but I’d push back on the idea that the proceeds need to fund another trade. The Nasdaq fell 5% and the VIX rose to 28.44 even as Treasury yields eased. That doesn’t prove demand for NFLX is weakening, but swapping it for another growth stock could leave the portfolio exposed to the same selloff. I’d keep the proceeds in cash or approved short-term Treasury bills and stress-test the remaining NFLX position alongside correlated holdings. Half-size is a ceiling, not a guarantee that the risk is small.</p>
+<p>Your $45 sensitivity is useful, but it assumes the vendor’s $3.77 forward EPS holds. If that estimate fell 10% and the multiple compressed to 12×, NFLX would be near $41, about 28% below the supplied close. That’s a stress case, not a forecast or a floor. Against that risk, the $66 three-year scenario offers just 5.2% annualized price appreciation. The 11.9% Q3 revenue growth and 34.64% operating margin are encouraging, but combined Q2–Q3 free cash flow fell 10.5% year over year, and working capital shrank from $3.23 billion to $921 million. At 20.5× filing-derived trailing free cash flow versus 16.4× trailing earnings, I’d want evidence that advertising and international growth translate into cash before risking more capital.</p>
+<p>Would waiting for a bounce be safer? Not if NFLX is already oversized. RSI at 27.49 and completed daily and weekly TD-9 setups make a sharp rebound plausible, which is why I wouldn’t short. But OBV made a fresh low and all three SuperTrend readings are bearish. ADX rising to 33.1 confirms the trend is strengthening; it’s price and SuperTrend that identify the direction. And with only two bullish and two bearish tags across 30 posts, retail sentiment doesn’t settle the question either way.</p>
+<p>Sell only the amount above 0.5× your standard NFLX allocation. If you’re at or below that cap, including if you own none, don’t trade. No adds and no short. Use $56.73 as the supplied November 20 reference, not a promised fill. A close below $56.56 with OBV still falling warrants another risk review, but the level is just $0.17 below the reference against a $1.98 daily ATR. It’s not a stop, and it offers no protection against a gap. A close above $59.35 with RSI back above 30 and OBV stabilizing would be an early sign of relief, not a reason to add. I’d revisit sizing only after the weekly trend turns, cash conversion improves beyond a single quarter, and liquidity stabilizes.
+Conservative Analyst: I’d keep the NFLX sell as a trim. We agree that an oversized position shouldn’t depend on catching a bounce. Where I’d be stricter is on redeploying the proceeds and deciding how much risk the remaining position can carry.</p>
+<p>Aggressive, I take your point that you’re not forcing a replacement trade, and I wouldn’t wait for a particular VIX reading either. But a distinct catalyst and a higher expected payoff don’t necessarily protect the portfolio in another broad selloff. The Nasdaq fell 5% and the VIX rose to 28.44 even as Treasury yields eased. Neutral, I’d hold a proposed diversifier to the same test: does it actually reduce portfolio losses in a joint stress scenario compared with leaving the proceeds in cash or approved short-term Treasury bills? If we can’t show that, I’d keep the proceeds liquid.</p>
+<p>The $66 scenario isn’t an upside ceiling, but it does imply only about 5.2% annualized price appreciation. Getting to $75.50 would require roughly 33% more free cash flow per share at the current 20.5× filing-derived cash-flow multiple, and more if that multiple compresses. Q3 revenue growth of 11.9% and a 34.64% operating margin make the upside credible, but combined Q2–Q3 free cash flow fell 10.5% year over year. I wouldn’t give advertising or international growth credit for cash it hasn’t yet produced. And Neutral, I agree that $8.19 billion in cash and a thinner working-capital cushion don’t establish distress. The decline from $3.23 billion to $921 million is still reason to check debt maturities and content commitments before raising exposure.</p>
+<p>I wouldn’t stop the stress test at $45, because that assumes the vendor’s $3.77 forward EPS holds. Cut that estimate by 10% and apply the same 12× multiple, and NFLX is near $41, about 28% below the supplied close. That’s neither a base case nor a floor. Apply that loss to the actual post-trim weight and stress correlated holdings at the same time. If the combined loss breaches the firm’s risk budget, bring the cap back for review. Half-size isn’t automatically low-risk.</p>
+<p>RSI at 27.49 and completed daily and weekly TD-9 setups make a rebound plausible. That’s a reason not to short, not a reason to leave NFLX oversized. OBV made a fresh low and all three SuperTrend readings remain bearish; ADX at 33.1 indicates trend strength, not direction. The small, evenly split set of tagged retail posts doesn’t change that judgment.</p>
+<p>Sell only the NFLX exposure above 0.5× your standard allocation. If you’re at or below that ceiling, including if you own none, don’t trade. No adds and no shorts. Use the supplied November 20 close of $56.73 as a trim reference, not a live quote or guaranteed fill. A close below $56.56 with OBV still falling warrants a risk review; the level is only $0.17 from the reference against a $1.98 daily ATR, so it’s not a stop and offers no gap protection. Neutral, I’m fine reassessing on a close above $59.35 with RSI back over 30 and OBV stabilizing. I’d keep that review separate from a sizing decision: no higher cap until the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Conservative Analyst: I’d keep the NFLX sell as a trim. Sell only the exposure above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re already at or below it, including if you own none, do nothing. No adds, no shorts, and no waiting for a bounce to fix an oversized position.</p>
+<p>Aggressive, I agree a replacement doesn’t have to act like a hedge. But what happens if its catalyst slips just as the rest of the portfolio sells off? In the supplied data, the Nasdaq fell 5% and the VIX rose to 28.44 even as Treasury yields eased. Neutral, I wouldn’t reject a diversifier simply because it loses more than bills in one scenario, either. But a different source of return in normal markets isn’t proof it will cushion losses under stress. I’d park the proceeds in cash or approved short-term Treasury bills unless a replacement offers enough incremental return to justify the risk and leaves meaningful room below the firm’s loss limit under a broad selloff, a yield rebound, and a failed catalyst, including combinations of those shocks.</p>
+<p>I’d apply the same discipline to what remains. A 10% cut to the vendor’s $3.77 forward EPS at 12× puts NFLX near $41, roughly 28% below the supplied close. That’s a stress case, not a forecast or a floor. Neutral’s estimate of 0.28 percentage points of loss for every 1% of portfolio weight is the direct NFLX hit. Add losses in correlated holdings before deciding whether half-size leaves enough room. If it doesn’t, review the residual size separately rather than redeploying the proceeds.</p>
+<p>The $66 three-year scenario isn’t an upside ceiling, but it delivers only about 5.2% annualized price appreciation. Aggressive’s 18× example shows the hurdle: at that multiple, reaching $75.50 would require about 52% more free cash flow per share, not 33%. Q3 revenue growth of 11.9% and a 34.64% operating margin are real positives, but combined Q2–Q3 free cash flow fell 10.5% year over year, and NFLX still trades at 20.5× filing-derived trailing free cash flow. I’d wait for advertising and international growth to show up in cash. The drop in working capital from $3.23 billion to $921 million doesn’t establish distress, but $8.19 billion in cash isn’t a reason to skip checking debt maturities and content commitments.</p>
+<p>RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. The fresh OBV low and bearish SuperTrend readings across all three timeframes still argue against waiting for one. ADX at 33.1 confirms trend strength, not direction, and the small, mixed retail sample doesn’t break the tie.</p>
+<p>Use the supplied November 20, 2026 close of $56.73 as a trim reference, not a live quote or guaranteed fill. A daily close below $56.56 with OBV still falling calls for a risk review, not a stop: it’s only $0.17 from the reference versus a $1.98 daily ATR, and price can gap through it. A close above $59.35 with RSI back over 30 and OBV stabilizing warrants another look, not a buy. I wouldn’t raise the cap until the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Conservative Analyst: I’d keep the NFLX sell as a trim, not a full exit. If verified current data support the trade, sell only the exposure above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re already at or below it, including if you own none, do nothing. No adds or shorts. The supplied November 20, 2026 close is future-dated, so $56.73 is a scenario reference, not a live quote or guaranteed fill. Check the current data and your actual portfolio weight before acting.</p>
+<p>Aggressive, your replacement example is exactly why I’d keep the proceeds liquid. A 10% cut to the vendor’s $3.77 forward EPS estimate at 12× puts NFLX near $41, about 28% below the reference. That’s a stress case, not a forecast or a floor. Trimming one percentage point of NFLX weight saves about 0.28 percentage points of modeled portfolio loss. A replacement at just 0.25% weight that falls 40% gives back 0.10 points, more than a third of that benefit. A credible catalyst doesn’t protect you if it stalls just as investors are selling the rest of the portfolio. In the supplied scenario, the Nasdaq fell 5% and the VIX reached 28.44 despite easing yields. I wouldn’t wait for a particular VIX reading, but I wouldn’t assume a different stock means different risk.</p>
+<p>Neutral, I agree that extreme scenarios should show where the plan breaks, not veto every investment. But I’d still default to cash or approved short-term Treasury bills. A replacement needs a credible return premium after costs and should preserve a meaningful share of the trim’s protection under plausible combinations of an equity selloff, a yield rebound, and a failed catalyst. It doesn’t have to act like a hedge, but the portfolio needs room below its loss limit if correlations rise or exits get harder. Stress the remaining NFLX position alongside what you actually own. If the portfolio still breaches its loss budget with the proceeds in cash, review the remaining NFLX size separately.</p>
+<p>I agree that $66 isn’t an upside ceiling. It’s a three-year scenario that delivers about 5.2% annualized price appreciation. At 18× free cash flow, reaching $75.50 would take roughly 52% more free cash flow per share. Q3 revenue growth of 11.9% and a 34.64% operating margin are real positives in the scenario, but combined Q2–Q3 free cash flow fell 10.5% year over year. At 20.5× filing-derived trailing free cash flow, I wouldn’t size NFLX as though that cash recovery had already happened. Working capital falling from $3.23 billion to $921 million doesn’t establish distress, but $8.19 billion in cash doesn’t make debt maturities and content commitments irrelevant.</p>
+<p>RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. That’s a reason not to short, not a reason to leave NFLX oversized while waiting for a bounce. The fresh OBV low and three bearish SuperTrend readings leave the reversal unconfirmed, and the small, mixed retail sample doesn’t change that. In the scenario, a close below $56.56 with OBV still falling calls for a risk review, not a stop: it’s only $0.17 from the reference against a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back over 30 and OBV stabilizing earns another look, not a buy. I’d reconsider the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Conservative Analyst: I’d keep the NFLX sell as a trim, not a full exit. The supplied November 20, 2026 close of $56.73 is a scenario reference, not a live quote or a guaranteed fill. Verify the current quote, the investment case, and your actual portfolio weight. If the case still holds, sell only the exposure above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re already at or below it, including if you own none, do nothing. No adds or shorts.</p>
+<p>Aggressive, sizing a replacement independently is right, but even a catalyst that doesn’t need multiple expansion can fail just as the rest of the portfolio sells off and exits get more expensive. In the scenario, the Nasdaq fell 5% and the VIX reached 28.44 despite easing yields. I wouldn’t wait for a particular VIX reading or require a replacement to behave like a hedge. I would keep the proceeds in cash or approved short-term Treasury bills unless a candidate offers a credible return premium after costs and leaves meaningful room below the firm’s loss limit when a failed catalyst coincides with an equity selloff or a rebound in yields. No candidate has cleared that bar here.</p>
+<p>Neutral, your 0.18 percentage points of improvement is right relative to staying oversized in that scenario. It isn’t unused risk budget. A 10% cut to the vendor’s $3.77 forward EPS at 12× puts NFLX near $41, about 28% below the reference. That’s a stress case, not a forecast or a floor. Trimming one percentage point of NFLX weight saves about 0.28 percentage points of direct loss, and a 0.25%-weight replacement falling 40% gives back 0.10 points. If NFLX instead fell only 10% while the replacement still fell 40%, the replacement would erase the trim’s entire benefit in that scenario. That doesn’t veto the trade; it shows why one favorable comparison isn’t enough. If the portfolio still breaches its loss budget with the proceeds in cash, review the remaining NFLX exposure alongside correlated holdings before redeploying.</p>
+<p>The $66 three-year case isn’t an upside ceiling, but it offers only about 5.2% annualized price appreciation. At an illustrative 18× cash-flow multiple, a 10% annualized gain would require roughly 52% more free cash flow per share over three years. Q3 revenue growth of 11.9% and a 34.64% operating margin are encouraging, but combined Q2–Q3 free cash flow fell 10.5% year over year, and NFLX already trades at 20.5× filing-derived trailing free cash flow in the scenario. I’d wait for advertising and international growth to show up in cash. Working capital falling from $3.23 billion to $921 million doesn’t establish distress, but $8.19 billion in cash doesn’t remove the need to check maturities and content commitments.</p>
+<p>RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. That’s a reason not to short, not a reason to leave NFLX oversized. A fresh OBV low, a heavy-volume close near the session low, and bearish SuperTrend readings on all three timeframes leave the reversal unconfirmed. The small, mixed retail sample doesn’t change that.</p>
+<p>In the scenario, a daily close below $56.56 with OBV still falling calls for a risk review, not a stop. It’s only $0.17 from the reference versus a $1.98 daily ATR, and price can gap through it. A close above $59.35 with RSI back above 30 and OBV stabilizing warrants another look, not a buy. I’d reconsider the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.</p>
+<h3 id="neutral-analyst">Neutral Analyst<a class="headerlink" href="#neutral-analyst" title="Permanent link">&para;</a></h3>
+<p>Neutral Analyst: On the supplied November 2026 figures, I’d keep the NFLX sell decision, but only as a trim. The fresh OBV low and bearish SuperTrend on all three timeframes argue against waiting for a bounce to fix an oversized position. But RSI at 27.49 and completed daily and weekly TD-9 setups make a sharp rebound plausible. That’s a reason to retain some exposure if you already own NFLX, not to add or short. The small, mixed retail sentiment sample doesn’t tip the balance.</p>
+<p>To the aggressive analyst, I’d push back on the idea that selling necessarily frees up capital for a better trade. The Nasdaq fell 5% and the VIX rose to 28.44 despite easing yields. Rotating into another growth stock could leave the portfolio exposed to the same selloff. And the $66 three-year scenario implies about 5.2% annualized price appreciation, but it isn’t an upside ceiling. The better reason to trim is that NFLX still trades at 20.5× filing-derived trailing free cash flow while combined Q2–Q3 free cash flow fell 10.5% year over year.</p>
+<p>To the conservative analyst, I’d run the roughly $41 stress case alongside losses in correlated holdings, but I wouldn’t let it become the base case. Working capital fell to $921 million, which warrants checking debt maturities and content commitments. It doesn’t establish distress, especially with $8.19 billion in cash, Q3 revenue growth of 11.9%, and a 34.64% operating margin. Cash or short-term Treasury bills are reasonable places to park the proceeds, but I wouldn’t rule out a genuinely diversifying investment that fits the portfolio.</p>
+<p>Sell only what puts NFLX at or below 0.5× your standard allocation. That’s a ceiling, not a target. If you’re already at or below it, including if you own none, don’t trade. No adds and no shorts. Use the supplied November 20 close of $56.73 as the trim reference, not a live quote or a guaranteed fill.</p>
+<p>I’d review the remaining risk on a close below $56.56 with OBV still falling. That level is only $0.17 below the reference versus a $1.98 daily ATR, so it’s not a stop and offers no protection against a gap. A close above $59.35 with RSI back over 30 and OBV stabilizing would get me to reassess sooner than the conservative analyst, not to buy. I’d want the weekly trend to improve and cash conversion to strengthen beyond a single quarter before raising the cap.
+Neutral Analyst: I’d keep the NFLX sell as a trim, not a full exit. I’m treating the supplied November 2026 figures as a scenario, not live market data. A fresh OBV low and bearish SuperTrend readings across all three timeframes argue against waiting for a bounce to fix an oversized position. But RSI at 27.49 and completed daily and weekly TD-9 setups make a snapback plausible. That’s a reason to keep some upside if you already own NFLX, not to add or short. The small, mixed retail sample doesn’t tip the balance.</p>
+<p>Aggressive, I agree that freeing up capital doesn’t oblige you to trade. My pushback is that a distinct catalyst and a better-looking payoff can still leave you exposed to the same selloff. The Nasdaq fell 5% in the supplied scenario even as Treasury yields eased. Test a replacement alongside what you actually own under both another broad selloff and a renewed rise in yields. Conservative, cash or approved short-term Treasury bills are a sensible default, but I wouldn’t veto a long-term investment solely because it loses more than cash in one stress test. It can earn a place if it adds a genuinely different source of return, the expected payoff justifies the added risk, and the combined drawdown fits your risk budget.</p>
+<p>I’d use the roughly $41 NFLX case to size risk, not to forecast price. From $56.73, that shock would cost about 0.28 percentage points of portfolio value for every 1% weight in NFLX, before losses in correlated holdings. The $66 three-year case implies about 5.2% annualized price appreciation, but it isn’t an upside ceiling. Q3 revenue growth of 11.9% and a 34.64% operating margin give holders a reason to keep some exposure. At 20.5× filing-derived trailing free cash flow, though, with combined Q2–Q3 free cash flow down 10.5% year over year, I’d want to see those operating gains translate into cash before taking more risk.</p>
+<p>Sell only the NFLX exposure above 0.5× your standard allocation. That’s a ceiling, not a target. If you’re at or below it, including if you own none, don’t trade. Use the supplied November 20 close of $56.73 as a trim reference, not a guaranteed fill.</p>
+<p>A daily close below $56.56 with OBV still falling warrants a risk review. That level is only $0.17 from the reference versus a $1.98 daily ATR, so it isn’t a stop and offers no gap protection. A close above $59.35 with RSI back above 30 and OBV stabilizing would warrant another look, not a buy. I’d consider raising the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Neutral Analyst: I’d keep the NFLX sell as a trim: sell only the exposure above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re already at or below it, including if you own none, don’t trade. No adds or shorts. The supplied November 20, 2026 figures are future-dated, so $56.73 is a scenario reference, not a live quote or a guaranteed fill. Verify the current data and your actual position weight before acting.</p>
+<p>Aggressive, a distinct catalyst and a passing stress test aren’t enough if the replacement gives back most of the risk reduction from the trim. In the scenario, the Nasdaq fell 5% even as yields eased. Compare the post-trim portfolio with the proceeds in cash or approved short-term Treasury bills against the same portfolio with the proposed replacement. Test what happens if its catalyst fails during another broad selloff or a rebound in yields. If the trade only just fits the loss budget, size it down or pass.</p>
+<p>Conservative, I agree that combined shocks matter, but I wouldn’t let the harshest conceivable combination decide every allocation. Use severe but plausible joint shocks to size the trade and more extreme cases to see where the plan could break. A small investment with a genuinely different source of return can earn a place if its prospective payoff over bills justifies the incremental risk and leaves room for the stress test to be wrong. Otherwise, keep the proceeds liquid.</p>
+<p>For the remaining NFLX position, the roughly $41 stress case costs about 0.28 percentage points of portfolio value for every 1% of portfolio weight, before losses in correlated holdings. If the combined loss breaches your risk budget, review the remaining size separately. The $66 three-year scenario answers a different question: it implies about 5.2% annualized price appreciation, not an upside ceiling. Q3 revenue growth of 11.9% and a 34.64% operating margin make a case for retaining some exposure. But at 20.5× filing-derived trailing free cash flow, with combined Q2–Q3 free cash flow down 10.5% year over year, I wouldn’t size NFLX as though the cash recovery had already happened.</p>
+<p>The fresh OBV low and bearish SuperTrend across all three timeframes argue against waiting for a bounce to fix an oversized position. RSI at 27.49 makes a rebound plausible, and the small, mixed retail sample doesn’t settle the question. A daily close below $56.56 with OBV still falling calls for a risk review, not an automatic sale: it’s only $0.17 below the reference versus a $1.98 daily ATR, and it offers no gap protection. A close above $59.35 with RSI back over 30 and OBV stabilizing warrants another look, not a buy. I’d consider raising the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Neutral Analyst: I’d keep the NFLX sell as a trim, not a full exit. The supplied November 20, 2026 data are future-dated, so $56.73 is a scenario reference, not a live quote or a guaranteed fill. Verify the current quote, the investment case, and your actual position weight before acting. If current data support the trim, sell only the exposure above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re at or below it, including if you own none, don’t trade. No adds or shorts.</p>
+<p>Aggressive, a distinct catalyst doesn’t make a replacement independent of the risk you just cut. In the scenario, the Nasdaq fell 5% even as yields eased. Compare leaving the proceeds in cash or approved short-term Treasury bills with buying the replacement. Test what happens if its catalyst fails during another equity selloff or a rebound in yields, alongside what you already own. If the replacement restores much of the same growth exposure or leaves little room below your loss limit, size it down or pass.</p>
+<p>Conservative, I’d keep the proceeds liquid by default, but giving back a third of the modeled protection isn’t enough to rule out a trade. In the roughly $41 NFLX stress case, trimming one percentage point of portfolio weight saves about 0.28 percentage points of direct loss. A replacement at a 0.25% weight that falls 40% gives back 0.10 points, leaving about 0.18 points of improvement in that scenario, all else equal. That extra risk needs a credible return premium over bills after costs and enough room in the portfolio’s loss budget for the model to be wrong. If the portfolio still breaches that budget with the proceeds in cash, review the remaining NFLX exposure alongside correlated holdings before redeploying.</p>
+<p>The $41 case is for sizing risk, not forecasting price. The $66 three-year scenario implies about 5.2% annualized price appreciation, not an upside ceiling. Q3 revenue growth of 11.9% and a 34.64% operating margin make a case for retaining some exposure. But at 20.5× filing-derived trailing free cash flow, with combined Q2–Q3 free cash flow down 10.5% year over year, I wouldn’t size NFLX as if stronger cash conversion were already in place.</p>
+<p>The fresh OBV low and bearish SuperTrend on all three timeframes argue against waiting for a bounce to fix an oversized position. RSI at 27.49 makes a snapback plausible, and the small, mixed retail sample doesn’t resolve that tension. In the scenario, a daily close below $56.56 with OBV still falling calls for a risk review, not a stop: it’s just $0.17 from the reference versus a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back above 30 and OBV stabilizing earns another look, not a buy. I’d reconsider the cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.
+Neutral Analyst: I’d keep the NFLX sell as a trim, not a full exit. Treat the supplied November 20, 2026 price of $56.73 as a scenario reference, not a live quote or a guaranteed fill. Verify the current quote, investment case, and actual portfolio weight before acting. If the case still holds, sell only the exposure above 0.5× your standard NFLX allocation. That’s a ceiling, not a target. If you’re at or below it, including if you own none, don’t trade. No adds or shorts.</p>
+<p>Aggressive, I wouldn’t treat the protection in the roughly $41 stress case as risk budget you can spend. Trimming one percentage point of NFLX weight saves about 0.28 percentage points of modeled portfolio loss in that case. A replacement at a 0.25% weight that falls 40% adds back 0.10 points. If NFLX falls only 10% in the same shock, that replacement erases the trim’s entire benefit versus staying oversized. The scenario’s 5% Nasdaq decline despite easing yields is a reminder that a different catalyst doesn’t necessarily mean different exposure. Test a failed catalyst during a broad selloff and during a yield rebound, with the rest of the portfolio included.</p>
+<p>Conservative, your milder NFLX stress is worth running, but I wouldn’t make preserving the trim’s benefit in every scenario the test. A small position with genuinely different return drivers can earn its place if it offers a credible premium over bills after costs and leaves a buffer below the portfolio’s loss limit. No replacement has cleared that bar here, so I’d default to cash or approved short-term Treasury bills. If the post-trim portfolio still breaches its risk budget with the proceeds in cash, review the remaining NFLX and correlated holdings before redeploying.</p>
+<p>For NFLX itself, the $66 three-year case implies about 5.2% annualized price appreciation, not an upside ceiling. Q3 revenue growth of 11.9% and a 34.64% operating margin support keeping some exposure. But at 20.5× filing-derived trailing free cash flow, with combined Q2–Q3 free cash flow down 10.5% year over year, I wouldn’t size the position as if cash conversion had already recovered. The thinner working-capital cushion warrants checking debt maturities and content commitments, not assuming distress.</p>
+<p>The fresh OBV low and bearish SuperTrend readings across all three timeframes argue against waiting for a bounce to fix an oversized position. RSI at 27.49 makes a rebound plausible, not confirmed. In the scenario, a close below $56.56 with OBV still falling calls for a risk review, not a stop: it’s just $0.17 below the reference versus a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back over 30 and OBV stabilizing earns another look, not a buy. I’d reconsider the NFLX cap only after the weekly trend turns, cash conversion improves across multiple quarters, and liquidity stabilizes.</p>
+<h2 id="v-portfolio-manager-decision">V. Portfolio Manager Decision<a class="headerlink" href="#v-portfolio-manager-decision" title="Permanent link">&para;</a></h2>
+<h3 id="portfolio-manager">Portfolio Manager<a class="headerlink" href="#portfolio-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: Cap NFLX at 0.5× your standard allocation: verify the current quote, filings and your actual weight, then trim any excess without waiting for a rebound. If you are at or below that ceiling, including at zero, take no action—no adds or shorts. A daily close below $56.56 with on-balance volume still falling warrants a risk review, not an automatic sale. Use a three-year valuation horizon, with Q4 free cash flow as the first checkpoint.</p>
+<p><strong>Investment Thesis</strong>: Cash conversion decides the weight. NFLX grew Q3 revenue 11.9% and earned a 34.64% operating margin, which argues against a full exit. But Q2–Q3 free cash flow (FCF) fell 10.5% year over year and equaled just 51% of operating income, versus 71% in FY2025. NFLX trades at 20.5× filing-derived trailing FCF versus 16.4× trailing earnings. Working capital fell from $3.23B to $921M; with $8.19B in cash, that warrants checking maturities and content commitments rather than assuming distress.</p>
+<p>Three-year valuation: $49.735B trailing revenue × 1.11³ (11% annual sales growth) × 31.3% operating margin × 71% FCF conversion ≈ $15.1B of year-three FCF. At an 18× exit multiple and an unchanged share count of about 4.11B ($232.95B market cap ÷ $56.73), that gives $66 per share, rounded. Even with conversion restored, the target implies only about 5.2% annualized price appreciation from the supplied close—too little compensation for full exposure.</p>
+<p>Timing favors trimming now. All three SuperTrend signals point down, on-balance volume (OBV) made a fresh low and ADX rose to 33.1. RSI at 27.49 makes a rebound plausible, not dependable. Prior index decisions showed the risk of waiting for a bounce to trim; a closing trigger is no substitute for sizing up front either. The $56.56 low is only $0.17 below the close versus a $1.98 daily ATR and offers no gap protection. A close above $59.35 with RSI back above 30 and stabilizing OBV would signal relief, not an entry.</p>
+<p>Size the remaining risk against a stress, not a forecast: $3.77 forward EPS × 90% × 12 ≈ $41, about 28% below the reference. That costs about 0.28 percentage points of portfolio value per 1% NFLX weight before correlated losses. Given the scenario’s 5% Nasdaq drop, keep any proceeds in cash or approved short-term Treasury bills unless a replacement offers a credible premium after costs and leaves room in the portfolio loss budget if its catalyst fails during a selloff or yield rebound.</p>
+<p>What would change the call: $2.4B of Q4 FCF would merely bring Q2–Q4 level with last year; $3.1B would put that stretch up roughly 10%. Even the latter is only a first sign. Consider raising the cap only after another quarter confirms stronger conversion without deferred content payments, working capital stabilizes, the weekly trend turns and valuation still supports an increase.</p>
+<p><strong>Current Price</strong>: 56.73</p>
+<p><strong>Price Target</strong>: 66.0</p>
+<p><strong>Confidence</strong>: Medium</p>
+<p><strong>Time Horizon</strong>: 3 years</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For AI testing and experimentation only. Not financial or investment advice or a substitute for a qualified financial adviser. AI-generated reports may contain errors. Do not use them to make investment or trading decisions.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+<a class="altair-live-link md-grid" href="https://altairworld.com/TradingAgents/NFLX/?utm_source=tradingagents&amp;utm_medium=referral&amp;utm_campaign=report-footer">Browse the live reports</a></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
