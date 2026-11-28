@@ -173,12 +173,13 @@ def build_site(
         merged = tmp_root / "merged"
         commit = snapshot_published_site(merged, base_ref)
         old_paths = history.report_paths(merged)
+        published_folders = history.published_run_folders(merged, old_paths)
         runs = [
             run
             for ticker_runs in workflow.discover_runs(DOCS).values()
             for run in ticker_runs
             if run.analysis_date in selected
-            and f"{run.ticker}/{run.folder_name}/complete_report/index.html" not in old_paths
+            and f"{run.ticker}/{run.folder_name}" not in published_folders
         ]
         if not runs:
             print(f"No unpublished report folders in baseline {commit[:12]}.")
