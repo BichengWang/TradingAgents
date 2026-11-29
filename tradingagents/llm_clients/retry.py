@@ -43,6 +43,8 @@ from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from typing import TypeVar
 
+from google.genai.errors import ClientError as GoogleClientError
+
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T")
@@ -69,8 +71,18 @@ def _env_number(name: str, default: float, cast) -> float:
         return default
 
 
+def _sdk_error(exc: BaseException) -> BaseException:
+    # LangChain's Gemini wrapper keeps the HTTP response on the original error.
+    if isinstance(exc.__cause__, GoogleClientError):
+        return exc.__cause__
+    return exc
+
+
 def _status_code(exc: BaseException) -> int | None:
     """HTTP status of an SDK error, from the exception or its response."""
+    exc = _sdk_error(exc)
+    if isinstance(exc, GoogleClientError):
+        return exc.code
     status = getattr(exc, "status_code", None)
     if isinstance(status, int):
         return status
@@ -115,7 +127,7 @@ def _retry_after_seconds(exc: BaseException) -> float | None:
     headers are case-insensitive, so the lowercase lookup matches however
     the server spelled it.
     """
-    headers = getattr(getattr(exc, "response", None), "headers", None)
+    headers = getattr(getattr(_sdk_error(exc), "response", None), "headers", None)
     if headers is None:
         return None
     value = headers.get("retry-after")

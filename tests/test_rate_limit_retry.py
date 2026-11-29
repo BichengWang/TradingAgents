@@ -55,8 +55,8 @@ class _FakeStatusError(Exception):
 def sleeps(monkeypatch):
     """Neutralise time.sleep/jitter and record requested waits."""
     recorded = []
-    monkeypatch.setattr(retry.time, "sleep", recorded.append)
-    monkeypatch.setattr(retry.random, "uniform", lambda a, b: 0.0)
+    monkeypatch.setattr(retry, "time", SimpleNamespace(sleep=recorded.append))
+    monkeypatch.setattr(retry, "random", SimpleNamespace(uniform=lambda a, b: 0.0))
     for knob in _ENV_KNOBS:
         monkeypatch.delenv(knob, raising=False)
     return recorded
@@ -312,3 +312,44 @@ class TestClientWiring:
         assert state["calls"] == 2
         assert sleeps == [20.0]
         assert result.content == "ok"
+
+    @pytest.mark.parametrize("retry_after", [9, 604800])
+    def test_google_structured_output_handles_proxy_cooldown(self, sleeps, retry_after):
+        import httpx
+        from langchain_google_genai.chat_models import ChatGoogleGenerativeAIError
+        from pydantic import BaseModel
+
+        from tradingagents.llm_clients.google_client import NormalizedChatGoogleGenerativeAI
+
+        class Reply(BaseModel):
+            answer: str
+
+        requests = []
+
+        def respond(request):
+            requests.append(request)
+            if len(requests) == 1:
+                return httpx.Response(
+                    429, headers={"Retry-After": str(retry_after)},
+                    json={"error": {"code": "model_cooldown", "message": "Model cooling down"}},
+                )
+            return httpx.Response(200, json={"candidates": [{
+                "content": {"role": "model", "parts": [{"text": '{"answer": "ok"}'}]},
+                "finishReason": "STOP",
+            }]})
+
+        llm = NormalizedChatGoogleGenerativeAI(
+            model="gemini-4-hydrogen-xhigh", api_key="test", vertexai=False, max_retries=1,
+            client_args={"transport": httpx.MockTransport(respond)},
+        ).with_structured_output(Reply)
+
+        if retry_after == 9:
+            assert llm.invoke("hello") == Reply(answer="ok")
+            assert sleeps == [9.0]
+            assert len(requests) == 2
+        else:
+            with pytest.raises(ChatGoogleGenerativeAIError) as caught:
+                llm.invoke("hello")
+            assert is_rate_limit_error(caught.value)
+            assert sleeps == []
+            assert len(requests) == 1
