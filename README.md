@@ -1,3 +1,5 @@
+> This fork also includes the upstream 1.0 TypeScript application. See [UPSTREAM.md](UPSTREAM.md) for its setup and usage. The Python reporting application and its workflows remain available below. Both applications use the `tradingagents` command when installed globally; to run the TypeScript application from a checkout without replacing the Python command, use `npm run build` followed by `node dist/cli/main.js`.
+
 <p align="center">
   <img src="tradingagents/assets/tauric-logo.svg" width="60%" alt="Tauric Research">
 </p>
