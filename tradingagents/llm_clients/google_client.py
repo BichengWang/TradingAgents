@@ -4,6 +4,7 @@ from typing import Any
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 from .base_client import BaseLLMClient, normalize_content
+from .retry import call_with_rate_limit_retry
 from .validators import validate_model
 
 _GEMINI_VERSION = re.compile(r"^gemini-(\d+)\.(\d+)")
@@ -28,7 +29,13 @@ class NormalizedChatGoogleGenerativeAI(ChatGoogleGenerativeAI):
     """
 
     def invoke(self, input, config=None, **kwargs):
-        return normalize_content(super().invoke(input, config, **kwargs))
+        parent_invoke = super().invoke
+        return normalize_content(
+            call_with_rate_limit_retry(
+                lambda: parent_invoke(input, config, **kwargs),
+                description=self.model,
+            )
+        )
 
 
 # The read timeout the OpenAI and Anthropic SDKs use by default.
