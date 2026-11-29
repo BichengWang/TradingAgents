@@ -216,6 +216,21 @@ def test_same_date_reruns_models_and_backfills_keep_latest_summary(publication):
     history.validate_indexes(output, history.report_paths(output))
 
 
+def test_publication_date_merge_keeps_original_report_url(publication):
+    repo, docs, base = publication
+    (base / "publication-date-merges.json").write_text('{"2026-09-09":"2026-09-23"}')
+    commit_site(repo, base)
+    moved = OLD_RUN.replace("20260909_", "20260923_", 1)
+    make_run(docs, "AAPL", moved)
+    assert build(repo, analysis_date="20260923") == []
+    make_run(docs, "AAPL", NEW_RUN)
+    assert build(repo, analysis_date="20260923") == ["2026-09-23"]
+    published = history.report_paths(repo / "_site")
+    assert f"AAPL/{OLD_RUN}/complete_report/index.html" in published
+    assert f"AAPL/{NEW_RUN}/complete_report/index.html" in published
+    assert f"AAPL/{moved}/complete_report/index.html" not in published
+
+
 def test_date_filter_leaves_other_unpublished_dates_for_next_release(publication):
     repo, docs, base = publication
     make_run(docs, "AAPL", NEW_RUN)

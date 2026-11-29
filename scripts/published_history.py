@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import json
 import re
 from collections import Counter
 from copy import deepcopy
@@ -64,6 +65,27 @@ def report_paths(site_dir: Path) -> set[str]:
         path.relative_to(site_dir).as_posix()
         for path in site_dir.glob("*/*/complete_report/index.html")
     }
+
+
+def published_run_folders(site_dir: Path, paths: set[str]) -> set[str]:
+    """Recognize a locally redated run while keeping its published URL stable."""
+    manifest = site_dir / "publication-date-merges.json"
+    merges = json.loads(manifest.read_text()) if manifest.is_file() else {}
+    folders = {p.removesuffix("/complete_report/index.html") for p in paths}
+    for folder in tuple(folders):
+        ticker, name = folder.split("/")
+        date, separator, suffix = name.partition("_")
+        if not separator or not re.fullmatch(r"\d{8}", date):
+            continue
+        date = f"{date[:4]}-{date[4:6]}-{date[6:]}"
+        seen = set()
+        while date in merges:
+            if date in seen:
+                raise WorkflowError(f"Cycle in publication date merges at {date}")
+            seen.add(date)
+            date = merges[date]
+            folders.add(f"{ticker}/{date.replace('-', '')}_{suffix}")
+    return folders
 
 
 def daily_sections(page: BeautifulSoup) -> dict[str, list[Tag]]:
