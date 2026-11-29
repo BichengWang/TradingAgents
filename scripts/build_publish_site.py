@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -23,6 +24,25 @@ from scripts import (  # noqa: E402
 
 DOCS = ROOT / "docs"
 MAX_SITE_BYTES = 1_000_000_000
+
+# Keep tags, quoted attributes, comments and icons verbatim. Only whitespace
+# from multiline text nodes in the Material navigation template is collapsed.
+NAV_FORMATTING = re.compile(
+    rb"""<!--.*?-->|<svg\b.*?</svg>|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[ \t]*\n[ \t\r\n]*""",
+    re.DOTALL,
+)
+
+
+def compact_report_navigation(page: bytes) -> bytes:
+    start = page.find(b'<nav class="md-tabs"')
+    end = page.find(b'<article class="md-content__inner md-typeset">')
+    if start < 0 or end < start:
+        return page
+    nav = page[start:end]
+    if re.search(rb"<(?:script|style|textarea|pre|code|template|math)\b", nav, re.I):
+        return page
+    compact = NAV_FORMATTING.sub(lambda m: m[0] if m[0].startswith(b"<") else b" ", nav)
+    return page[:start] + compact + page[end:]
 
 
 def available_dates() -> list[str]:
@@ -240,6 +260,16 @@ def build_site(
         history.refresh_live_links(merged)
         history.validate_indexes(merged, all_paths)
         size = sum(p.stat().st_size for p in merged.rglob("*") if p.is_file())
+        if size > MAX_SITE_BYTES:
+            original_size = size
+            for relative in sorted(all_paths):
+                path = merged / relative
+                page = path.read_bytes()
+                compact = compact_report_navigation(page)
+                if compact != page:
+                    path.write_bytes(compact)
+                    size -= len(page) - len(compact)
+            print(f"Saved {original_size - size:,} bytes of report navigation whitespace.")
         if size > MAX_SITE_BYTES:
             raise workflow.WorkflowError(
                 f"Merged site is {size:,} bytes, above the {MAX_SITE_BYTES:,}-byte budget. "
