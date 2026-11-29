@@ -80,8 +80,9 @@ The normal push extends the prior deployment commit. If another release lands
 while building, the push fails safely; rerun to rebuild against that deployment.
 Running again after a successful release creates no additional release commit.
 `PUBLISH_RETAIN_DATES` only limits which **local** dates to consider; it never
-deletes published dates. The build refuses to exceed a 1,000,000,000-byte site
-budget instead of pruning historical reports.
+deletes published dates. If a release exceeds 1,000,000,000 bytes, the publisher
+compacts formatting whitespace in report navigation, preserving article bytes
+and URLs. It refuses the release if the compacted site still exceeds the budget.
 
 Builds use temporary directories before installing `_site/`. Previous local
 previews are kept in `.tradingagents/site-backups/`; these backups accumulate

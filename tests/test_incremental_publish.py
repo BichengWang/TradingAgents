@@ -229,6 +229,43 @@ def test_date_filter_leaves_other_unpublished_dates_for_next_release(publication
     assert len(history.report_paths(output)) == 4
 
 
+def test_over_budget_release_compacts_navigation_and_preserves_articles(publication, monkeypatch):
+    def nav_links(html):
+        return [
+            (a["href"], a.get_text(strip=True))
+            for a in BeautifulSoup(html, "html.parser").select("nav a[href]")
+        ]
+
+    repo, docs, _ = publication
+    make_run(docs, "AAPL", NEW_RUN)
+    build(repo)
+    output = repo / "_site"
+    reports = {path: (output / path).read_bytes() for path in history.report_paths(output)}
+    limit = sum(p.stat().st_size for p in output.rglob("*") if p.is_file()) - 1024
+    monkeypatch.setattr(publisher, "MAX_SITE_BYTES", limit)
+    build(repo)
+    assert sum(p.stat().st_size for p in output.rglob("*") if p.is_file()) <= limit
+    for path, before in reports.items():
+        after = (output / path).read_bytes()
+        assert len(after) < len(before)
+        assert after.split(b"<article ", 1)[1] == before.split(b"<article ", 1)[1]
+        assert publisher.compact_report_navigation(after) == after
+        assert nav_links(before) == nav_links(after)
+    history.validate_indexes(output, set(reports))
+
+
+def test_nav_compaction_preserves_markup_and_skips_preformatted_text():
+    tabs = b'<nav class="md-tabs" title="two\n  lines">'
+    icon = b'<svg><text>a\n b</text></svg><!-- keep\n formatting -->'
+    article = b'<article class="md-content__inner md-typeset"><pre>  a\n  b</pre></article>'
+    before = tabs + b'\n   <a href="#one">\n   One\n  </a>' + icon + b'</nav>' + article
+    assert publisher.compact_report_navigation(before) == (
+        tabs + b' <a href="#one"> One </a>' + icon + b'</nav>' + article
+    )
+    preformatted = before.replace(icon, b'<pre>  a\n  b</pre>')
+    assert publisher.compact_report_navigation(preformatted) == preformatted
+
+
 @pytest.mark.parametrize("failure", ["compile", "size", "index"])
 def test_failed_release_preserves_local_site_and_sources(publication, monkeypatch, failure):
     repo, docs, base = publication
