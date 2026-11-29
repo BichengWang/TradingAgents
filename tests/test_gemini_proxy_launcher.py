@@ -96,13 +96,12 @@ done
                      ["brew services start cliproxyapi"] +
                      ([] if brew_status == "1" else ["python", "python", "python"]))
     assert (root / "docs").exists() is (not check_only and expected_status == 0)
+    if not check_only and expected_status == 0:
+        assert f"concurrency={2 if mode == 'proxy' else 10}\n" in result.stdout
 
 
-@pytest.mark.parametrize("mode,default_model", [
-    ("proxy", "gemini-3.8-flash-high"),
-    ("direct", "gemini-3.8-flash"),
-])
-def test_mode_default_model(tmp_path, mode, default_model):
+@pytest.mark.parametrize("mode", ["proxy", "direct"])
+def test_mode_default_model(tmp_path, mode):
     root = tmp_path / "repo"
     (root / "scripts").mkdir(parents=True)
     (root / "bin").mkdir()
@@ -129,7 +128,7 @@ def test_mode_default_model(tmp_path, mode, default_model):
         env=env, capture_output=True, text=True, timeout=10,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert capture.read_text().splitlines()[-1] == default_model
+    assert capture.read_text().splitlines()[-1] == "gemini-4-argon"
 
 
 def test_probe_reports_exhausted_quota(monkeypatch):
