@@ -34,6 +34,35 @@ def test_probe_expired_login_hint(monkeypatch):
         claude_proxy.probe_models("http://localhost:8317", ["claude-test"], "claude")
 
 
+def test_probe_reports_upstream_message_and_outdated_proxy_fingerprint(monkeypatch):
+    # Anthropic-style error body as CLIProxyAPI relays it for a new model.
+    monkeypatch.setenv("CLIPROXY_API_KEY", "fixture-key")
+    body = io.BytesIO(
+        b'{"type":"error","error":{"type":"invalid_request_error","message":"Claude Code 2.1.280 '
+        b'does not support this model; version 2.1.290 or newer is required. Run \'claude update\'.",'
+        b'"details":{"error_code":"claude_code_version_too_old"}}}'
+    )
+    error = claude_proxy.urllib.error.HTTPError("http://x", 400, "bad request", {}, body)
+    with patch.object(claude_proxy.urllib.request, "urlopen", side_effect=error), \
+            pytest.raises(ValueError) as caught:
+        claude_proxy.probe_models("http://localhost:8317", ["claude-test"], "claude")
+    text = str(caught.value)
+    assert "HTTP 400 (claude_code_version_too_old)" in text
+    assert "2.1.290 or newer is required" in text
+    assert "brew upgrade cliproxyapi" in text
+
+
+def test_probe_message_never_echoes_the_client_key(monkeypatch):
+    monkeypatch.setenv("CLIPROXY_API_KEY", "fixture-key")
+    body = io.BytesIO(b'{"error":{"type":"authentication_error","message":"bad key fixture-key"}}')
+    error = claude_proxy.urllib.error.HTTPError("http://x", 401, "unauthorized", {}, body)
+    with patch.object(claude_proxy.urllib.request, "urlopen", side_effect=error), \
+            pytest.raises(ValueError) as caught:
+        claude_proxy.probe_models("http://localhost:8317", ["claude-test"], "claude")
+    assert "fixture-key" not in str(caught.value)
+    assert "(authentication_error): bad key <redacted>" in str(caught.value)
+
+
 @pytest.mark.parametrize("mode,brew_status,check_only,probe_status", [
     ("proxy", "0", True, "0"), ("proxy", "1", True, "0"),
     ("direct", "0", True, "0"), ("direct", "0", True, "1"),

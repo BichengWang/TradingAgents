@@ -93,6 +93,19 @@ def test_openai_and_google_clients_accept_the_kwarg():
     assert getattr(llm, "max_output_tokens", None) == 8192
 
 
+@pytest.mark.unit
+def test_claude_model_without_a_langchain_profile_gets_its_output_ceiling():
+    # langchain-anthropic has no profile for claude-fable-5-2 and would fall back
+    # to max_tokens=4096, which xhigh thinking can exhaust before the answer.
+    from tradingagents.llm_clients.anthropic_client import AnthropicClient
+
+    assert AnthropicClient("claude-fable-5-2", api_key="x").get_llm().max_tokens == 128000
+    capped = AnthropicClient("claude-fable-5-2", api_key="x", max_tokens=8192).get_llm()
+    assert capped.max_tokens == 8192
+    # Profiled models keep langchain-anthropic's own default.
+    assert AnthropicClient("claude-fable-5-1", api_key="x").get_llm().max_tokens == 128000
+
+
 # --- env overlay -----------------------------------------------------------
 
 def _config_with_env(monkeypatch, **overrides):

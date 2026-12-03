@@ -6,12 +6,12 @@ from typing import Any
 from langchain_anthropic import ChatAnthropic
 
 try:  # private helper; keep working if a langchain-anthropic release drops it
-    from langchain_anthropic.chat_models import _supports_forced_tool_choice
+    from langchain_anthropic.chat_models import (
+        _supports_forced_tool_choice as _langchain_supports_forced_tool_choice,
+    )
 except ImportError:  # pragma: no cover - depends on installed version
-    def _supports_forced_tool_choice(model: str) -> bool:
-        return not model.startswith(
-            ("claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5")
-        )
+    def _langchain_supports_forced_tool_choice(model: str) -> bool:
+        return True
 
 from .api_key_env import is_anthropic_setup_token
 from .base_client import BaseLLMClient, normalize_content
@@ -25,6 +25,19 @@ _PASSTHROUGH_KWARGS = (
     "default_headers", "rate_limiter",
 )
 
+# Models that answer a forced ``tool_choice`` (type "tool" or "any") with HTTP
+# 400. langchain-anthropic 1.7.6 lists all but claude-fable-5-2, which rejects
+# it the same way.
+_UNFORCEABLE_TOOL_CHOICE = (
+    "claude-fable-5-1", "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5",
+)
+
+
+def _supports_forced_tool_choice(model: str) -> bool:
+    return (not model.startswith(_UNFORCEABLE_TOOL_CHOICE)
+            and _langchain_supports_forced_tool_choice(model))
+
+
 # Anthropic's extended-thinking ``effort`` parameter is accepted by Opus 4.5+,
 # Sonnet 4.6+, and the Claude 5 family (Sonnet 5, Opus 5.5, Fable 5). Sonnet 4.5 and any
 # Haiku version 400 with ``"This model does not support the effort parameter"``
@@ -37,6 +50,11 @@ _EFFORT_EXACT = {
 }
 _EFFORT_MODEL = re.compile(r"^claude-(opus|sonnet|fable)-(\d+)(?:-(\d{1,2}))?(?:-\d{8})?$")
 _EFFORT_MIN_VERSION = {"opus": (4, 5), "sonnet": (4, 6), "fable": (5, 0)}
+
+# Output ceilings for models the installed langchain-anthropic has no profile
+# for: without one ChatAnthropic falls back to max_tokens=4096, which xhigh/max
+# effort thinking can exhaust before the answer. An explicit max_tokens wins.
+_DEFAULT_MAX_TOKENS = {"claude-fable-5-2": 128_000}
 
 
 def _supports_effort(model: str) -> bool:
@@ -210,6 +228,9 @@ class AnthropicClient(BaseLLMClient):
             if key == "effort" and not _supports_effort(self.model):
                 continue
             llm_kwargs[key] = self.kwargs[key]
+
+        if "max_tokens" not in llm_kwargs and self.model in _DEFAULT_MAX_TOKENS:
+            llm_kwargs["max_tokens"] = _DEFAULT_MAX_TOKENS[self.model]
 
         return NormalizedChatAnthropic(**llm_kwargs)
 

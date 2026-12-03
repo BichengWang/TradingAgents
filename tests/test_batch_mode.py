@@ -230,6 +230,7 @@ def test_anthropic_adapter_extracts_structured_tool_use(tmp_path):
 
 @pytest.mark.parametrize("model, forced", [
     ("claude-fable-5-1", False),
+    ("claude-fable-5-2", False),
     ("claude-opus-5-5", False),
     ("claude-sonnet-5-5", False),
     ("claude-opus-4-8", True),

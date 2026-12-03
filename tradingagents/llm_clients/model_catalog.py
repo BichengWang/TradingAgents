@@ -117,7 +117,7 @@ MODEL_OPTIONS: ProviderModeOptions = {
         ],
         "deep": [
             ("Claude Opus 5.5 - Frontier agentic and enterprise work", "claude-opus-5-5"),
-            ("Claude Fable 5.1 - Most capable, demanding long-horizon reasoning", "claude-fable-5-1"),
+            ("Claude Fable 5.2 - Most capable, demanding long-horizon reasoning", "claude-fable-5-2"),
             ("Claude Sonnet 5 - Near-frontier intelligence at Sonnet cost", "claude-sonnet-5"),
             ("Custom model ID", "custom"),
         ],
@@ -240,7 +240,8 @@ LEGACY_MODELS: dict[str, list[str]] = {
             "grok-4.20-multi-agent-0309"],
     "deepseek": ["deepseek-v4-flash"],
     "qwen": ["qwen3.7-max", "qwen3.7-plus", "qwen3.6-max", "qwen3.6-plus"],
-    "anthropic": ["claude-opus-5", "claude-fable-5", "claude-opus-4-8", "claude-opus-4-7"],
+    "anthropic": ["claude-opus-5", "claude-fable-5", "claude-fable-5-1", "claude-opus-4-8",
+                  "claude-opus-4-7"],
 }
 
 

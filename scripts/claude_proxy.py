@@ -85,11 +85,12 @@ def probe_models(base_url, models, provider="claude"):
     url = base_url.rstrip("/")
     if not url.endswith("/v1"):
         url += "/v1"
+    key = client_key()
     for model in models:
         request = urllib.request.Request(
             url + "/chat/completions",
             data=json.dumps({"model": model, "messages": [{"role": "user", "content": "Reply OK."}]}).encode(),
-            headers={"Authorization": "Bearer " + client_key(), "Content-Type": "application/json"},
+            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         )
         try:
             with urllib.request.urlopen(request, timeout=120):
@@ -101,14 +102,27 @@ def probe_models(base_url, models, provider="claude"):
                 error = {}
             if not isinstance(error, dict):
                 error = {}
+            details = error.get("details") if isinstance(error.get("details"), dict) else {}
+            # OpenAI-style errors carry "code"; Anthropic-style ones carry "type"
+            # and, through the proxy, details.error_code.
+            code = error.get("code") or details.get("error_code") or error.get("type") or "error"
+            raw = str(error.get("message") or "")
+            message = " ".join(raw.replace(key, "<redacted>").split())[:300]
             reset = error.get("reset_time") or exc.headers.get("Retry-After")
             # An expired upstream OAuth login surfaces as 503 auth_unavailable.
-            relogin = "auth_unavailable" in str(error.get("message", "")) and provider != "gemini"
+            relogin = "auth_unavailable" in raw and provider != "gemini"
+            # New Claude models are gated on the Claude Code version the proxy
+            # presents upstream, not on the locally installed Claude Code.
+            outdated = code == "claude_code_version_too_old"
             raise ValueError(
-                f"{model} probe returned HTTP {exc.code} ({error.get('code') or 'error'})"
+                f"{model} probe returned HTTP {exc.code} ({code})"
+                + (f": {message}" if message else "")
                 + (f"; resets in {reset}" if reset else "")
                 + (f"; the proxy's {provider} login expired, run: cliproxyapi --{provider}-login"
                    if relogin else "")
+                + ("; CLIProxyAPI's built-in Claude Code fingerprint is too old for this model"
+                   " (updating the local Claude Code does not help), run: brew upgrade cliproxyapi"
+                   " && brew services restart cliproxyapi" if outdated else "")
             ) from None
         except (urllib.error.URLError, TimeoutError, OSError):
             raise ValueError(f"{model} probe could not reach CLIProxyAPI.") from None
