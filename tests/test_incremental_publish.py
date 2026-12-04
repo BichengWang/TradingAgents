@@ -198,6 +198,24 @@ def test_no_new_runs_adds_footer_to_html_only_history(publication):
     assert hashes(output) == before
 
 
+def test_footer_refresh_preserves_quoted_link_and_crlf_in_report(tmp_path):
+    report = tmp_path / "AAPL" / OLD_RUN / "complete_report/index.html"
+    report.parent.mkdir(parents=True)
+    article = (
+        b'<article>\r\n<a class="altair-live-link md-grid" href="other">'
+        b'Browse the live reports</a>\r\n</article>'
+    )
+    original = article + b"<footer></footer>\r\n"
+    for path in (report, tmp_path / "AAPL/index.html", tmp_path / "index.html"):
+        path.write_bytes(original)
+    history.refresh_live_links(tmp_path)
+    updated = report.read_bytes()
+    assert updated.startswith(article + b'<footer><a class="altair-live-link')
+    assert updated.endswith(b"</a></footer>\r\n")
+    history.refresh_live_links(tmp_path)
+    assert report.read_bytes() == updated
+
+
 def test_same_date_reruns_models_and_backfills_keep_latest_summary(publication):
     repo, docs, base = publication
     newer = "20260909_test-model_20260909_130000"
@@ -266,7 +284,31 @@ def test_over_budget_release_compacts_navigation_and_preserves_articles(publicat
         assert after.split(b"<article ", 1)[1] == before.split(b"<article ", 1)[1]
         assert publisher.compact_report_navigation(after) == after
         assert nav_links(before) == nav_links(after)
+        nested = "nav.md-nav--primary > ul > li.md-nav__item--nested"
+        assert BeautifulSoup(before, "html.parser").select(nested)
+        assert not BeautifulSoup(after, "html.parser").select(nested)
     history.validate_indexes(output, set(reports))
+
+
+def test_stylesheet_only_release_enforces_the_same_budget(publication, monkeypatch):
+    repo, docs, base = publication
+    output = repo / "_site"
+    limit = publisher.site_bytes(base)
+    monkeypatch.setattr(publisher, "MAX_SITE_BYTES", limit)
+    style = docs / "stylesheets/extra.css"
+    style.write_bytes(style.read_bytes() + b"\n/* update */\n")
+    assert build(repo) == []
+    assert publisher.site_bytes(output) <= limit
+    assert (output / "stylesheets/extra.css").read_bytes() == style.read_bytes()
+    commit_site(repo, output)
+    before = hashes(output)
+    assert build(repo) == []
+    assert hashes(output) == before
+
+    style.write_bytes(b" " * (limit + 1))
+    with pytest.raises(workflow.WorkflowError, match="above the .* budget"):
+        build(repo)
+    assert hashes(output) == before
 
 
 def test_nav_compaction_preserves_markup_and_skips_preformatted_text():
@@ -281,7 +323,33 @@ def test_nav_compaction_preserves_markup_and_skips_preformatted_text():
     assert publisher.compact_report_navigation(preformatted) == preformatted
 
 
-@pytest.mark.parametrize("failure", ["compile", "size", "index"])
+def test_compaction_keeps_submenus_with_children_or_other_controls(publication):
+    _, _, base = publication
+    page = (base / "AAPL" / OLD_RUN / "complete_report/index.html").read_bytes()
+    # Limit each example to one known Material group from the actual fixture.
+    start = page.index(b'<li class="md-nav__item md-nav__item--nested">')
+    end = page.index(b"</li>", start) + len(b"</li>")
+    item = page[start:end]
+    tabs = b'<nav class="md-tabs">'
+    article = publisher.ARTICLE_START + b"</article>"
+    for group in (
+        item.replace(b"</ul>", b'<li><a href="child/">A child</a></li></ul>'),
+        item.replace(b'type="checkbox"', b'type="checkbox" checked'),
+        item.replace(b"</div>", b"<button>More</button></div>"),
+    ):
+        compact = publisher.compact_report_navigation(tabs + group + b"</nav>" + article)
+        expected = BeautifulSoup(group, "html.parser")
+        actual = BeautifulSoup(compact, "html.parser")
+        assert actual.select_one("li.md-nav__item--nested")
+        assert [(a.name, a.attrs) for a in expected.li.find_all()] == [
+            (a.name, a.attrs) for a in actual.li.find_all()
+        ]
+    comment = b"<!--" + item + b"-->"
+    assert comment in publisher.compact_report_navigation(tabs + comment + b"</nav>" + article)
+    assert publisher.compact_report_navigation(tabs + b"</nav>" + article + item).endswith(item)
+
+
+@pytest.mark.parametrize("failure", ["compile", "size", "index", "article"])
 def test_failed_release_preserves_local_site_and_sources(publication, monkeypatch, failure):
     repo, docs, base = publication
     shutil.copytree(base, repo / "_site")
@@ -295,6 +363,16 @@ def test_failed_release_preserves_local_site_and_sources(publication, monkeypatc
         monkeypatch.setattr(workflow, "build_static_site", fail)
     elif failure == "size":
         monkeypatch.setattr(publisher, "MAX_SITE_BYTES", 1)
+    elif failure == "article":
+        refresh = history.refresh_live_links
+
+        def change_article(site_dir):
+            refresh(site_dir)
+            old = site_dir / "MSFT" / OLD_RUN / "complete_report/index.html"
+            if old.is_file():
+                old.write_bytes(old.read_bytes().replace(b"</article>", b"changed</article>"))
+
+        monkeypatch.setattr(history, "refresh_live_links", change_article)
     else:
         (base / "index.html").write_text("<html>unexpected page</html>", encoding="utf-8")
         commit_site(repo, base)

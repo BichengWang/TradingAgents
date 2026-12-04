@@ -24,24 +24,52 @@ from scripts import (  # noqa: E402
 
 DOCS = ROOT / "docs"
 MAX_SITE_BYTES = 1_000_000_000
+ARTICLE_START = b'<article class="md-content__inner md-typeset">'
 
-# Keep tags, quoted attributes, comments and icons verbatim. Only whitespace
-# from multiline text nodes in the Material navigation template is collapsed.
+# Material renders a ticker with just an index as a link plus an unchecked
+# toggle and an empty submenu. Match only that template. A nonempty list,
+# active toggle, extra control or unknown theme version keeps its own markup.
+EMPTY_TICKER_ITEM = rb"""<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle " type="checkbox" id="(?P<toggle>__nav_[0-9]+)" >
+<div class="md-nav__link md-nav__container">
+<a href="(?P<href>[^"<>\s]+)" class="md-nav__link ">
+<span class="md-ellipsis">\s*(?P<ticker>[A-Za-z0-9.-]+)\s*</span>
+</a>
+</div>
+<nav class="md-nav" data-md-level="1" aria-labelledby="(?P=toggle)_label" aria-expanded="false">
+<label class="md-nav__title" for="(?P=toggle)">
+<span class="md-nav__icon md-icon"></span>\s*(?P=ticker)\s*</label>
+<ul class="md-nav__list" data-md-scrollfix>\s*</ul>
+</nav>
+</li>""".replace(b"\n", rb"\s*")
+
+# Consume comments, icons and other complete tags (including their attributes)
+# intact so that markup-looking text inside them cannot match a ticker item.
 NAV_FORMATTING = re.compile(
-    rb"""<!--.*?-->|<svg\b.*?</svg>|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[ \t]*\n[ \t\r\n]*""",
+    rb"<!--.*?-->|<svg\b.*?</svg>|" + EMPTY_TICKER_ITEM
+    + rb"""|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[ \t]*\n[ \t\r\n]*""",
     re.DOTALL,
 )
 
 
+def compact_nav_token(match: re.Match[bytes]) -> bytes:
+    if match["ticker"] is not None:
+        return (
+            b'<li class="md-nav__item"><a href="%s" class="md-nav__link">'
+            b'<span class="md-ellipsis">%s</span></a></li>'
+        ) % (match["href"], match["ticker"])
+    return match[0] if match[0].startswith(b"<") else b" "
+
+
 def compact_report_navigation(page: bytes) -> bytes:
     start = page.find(b'<nav class="md-tabs"')
-    end = page.find(b'<article class="md-content__inner md-typeset">')
+    end = page.find(ARTICLE_START)
     if start < 0 or end < start:
         return page
     nav = page[start:end]
     if re.search(rb"<(?:script|style|textarea|pre|code|template|math)\b", nav, re.I):
         return page
-    compact = NAV_FORMATTING.sub(lambda m: m[0] if m[0].startswith(b"<") else b" ", nav)
+    compact = NAV_FORMATTING.sub(compact_nav_token, nav)
     return page[:start] + compact + page[end:]
 
 
@@ -112,6 +140,52 @@ def snapshot_published_site(destination: Path, base_ref: str) -> str:
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def article_digest(path: Path) -> bytes:
+    page = path.read_bytes()
+    start = page.find(b"<article")
+    end = page.rfind(b"</article>")
+    if start >= 0 and end > start:
+        return hashlib.sha256(memoryview(page)[start : end + len(b"</article>")]).digest()
+    # For a legacy layout, protect the entire body up to the site footer.
+    footer = page.rfind(b"<footer")
+    return hashlib.sha256(memoryview(page)[:footer if footer >= 0 else None]).digest()
+
+
+def site_bytes(directory: Path) -> int:
+    return sum(p.stat().st_size for p in directory.rglob("*") if p.is_file())
+
+
+def finalize_site(merged: Path, paths: set[str], baseline_size: int) -> None:
+    articles = {path: article_digest(merged / path) for path in paths}
+    refresh_stylesheets(merged)
+    history.refresh_live_links(merged)
+    history.validate_indexes(merged, paths)
+    original_size = size = site_bytes(merged)
+    changed = 0
+    if size > MAX_SITE_BYTES:
+        for relative in sorted(paths):
+            path = merged / relative
+            page = path.read_bytes()
+            compact = compact_report_navigation(page)
+            if len(compact) < len(page):
+                path.write_bytes(compact)
+                size -= len(page) - len(compact)
+                changed += 1
+    print(
+        f"Baseline {baseline_size:,} bytes, staged change {original_size - baseline_size:+,} bytes, "
+        f"navigation saved {original_size - size:,} bytes across {changed:,} reports."
+    )
+    if size > MAX_SITE_BYTES:
+        raise workflow.WorkflowError(
+            f"Merged site is {size:,} bytes, above the {MAX_SITE_BYTES:,}-byte budget. "
+            "No historical reports were removed; move to a larger host or archive explicitly."
+        )
+    for path, checksum in articles.items():
+        if article_digest(merged / path) != checksum:
+            raise workflow.WorkflowError(f"Report article changed during publication: {path}")
+    print(f"Final site {size:,} bytes with {MAX_SITE_BYTES - size:,} bytes available.")
 
 
 def identical_sites(left: Path, right: Path) -> bool:
@@ -192,6 +266,7 @@ def build_site(
         tmp_root = Path(tmp)
         merged = tmp_root / "merged"
         commit = snapshot_published_site(merged, base_ref)
+        baseline_size = site_bytes(merged)
         old_paths = history.report_paths(merged)
         published_folders = history.published_run_folders(merged, old_paths)
         runs = [
@@ -203,9 +278,7 @@ def build_site(
         ]
         if not runs:
             print(f"No unpublished report folders in baseline {commit[:12]}.")
-            refresh_stylesheets(merged)
-            history.refresh_live_links(merged)
-            history.validate_indexes(merged, old_paths)
+            finalize_site(merged, old_paths, baseline_size)
             if not identical_sites(merged, site_dir):
                 install_preview(merged, site_dir)
             return []
@@ -252,31 +325,13 @@ def build_site(
                 new_hub.write_text(str(page), encoding="utf-8")
         history.merge_sitemap(merged / "sitemap.xml", new_site / "sitemap.xml")
         shutil.copytree(new_site, merged, dirs_exist_ok=True)
-        refresh_stylesheets(merged)
         (merged / ".nojekyll").touch()
         for path, checksum in old_hashes.items():
             if not (merged / path).is_file() or digest(merged / path) != checksum:
                 raise workflow.WorkflowError(f"Published report changed during merge: {path}")
-        history.refresh_live_links(merged)
-        history.validate_indexes(merged, all_paths)
-        size = sum(p.stat().st_size for p in merged.rglob("*") if p.is_file())
-        if size > MAX_SITE_BYTES:
-            original_size = size
-            for relative in sorted(all_paths):
-                path = merged / relative
-                page = path.read_bytes()
-                compact = compact_report_navigation(page)
-                if compact != page:
-                    path.write_bytes(compact)
-                    size -= len(page) - len(compact)
-            print(f"Saved {original_size - size:,} bytes of report navigation whitespace.")
-        if size > MAX_SITE_BYTES:
-            raise workflow.WorkflowError(
-                f"Merged site is {size:,} bytes, above the {MAX_SITE_BYTES:,}-byte budget. "
-                "No historical reports were removed; move to a larger host or archive explicitly."
-            )
+        finalize_site(merged, all_paths, baseline_size)
         install_preview(merged, site_dir)
-        print(f"Preserved {len(old_paths)} reports; added {len(new_paths)}; total {size:,} bytes.")
+        print(f"Preserved {len(old_paths)} reports; added {len(new_paths)}.")
 
     return sorted({run.analysis_date for run in runs})
 
