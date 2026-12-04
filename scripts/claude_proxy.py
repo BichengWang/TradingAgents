@@ -36,7 +36,7 @@ def client_key():
     raise ValueError("Set CLIPROXY_API_KEY or CLIPROXY_CONFIG (YAML with api-keys).")
 
 
-def check_models(base_url, models, provider="claude"):
+def check_models(base_url, models, provider="claude", *, probe=False):
     # Anthropic's SDK accepts the server root; tolerate callers including /v1.
     url = base_url.rstrip("/")
     if not url.endswith("/v1"):
@@ -69,7 +69,9 @@ def check_models(base_url, models, provider="claude"):
         else f"If {label} is not authenticated, run: cliproxyapi --{provider}-login. "
     )
     missing = [model for model in models if model not in available]
-    if missing:
+    # Codex routes can disappear from the catalog during a cooldown. When a
+    # completion probe was requested, its result settles whether the route works.
+    if missing and not (probe and provider == "codex"):
         raise ValueError(
             "Proxy does not advertise: " + ", ".join(missing)
             + f". Available {label} models: " + (", ".join(matching) or "none")
@@ -77,6 +79,8 @@ def check_models(base_url, models, provider="claude"):
             + "Otherwise set TRADINGAGENTS_DEEP_MODEL / TRADINGAGENTS_QUICK_MODEL "
             "to advertised model IDs."
         )
+    if probe:
+        probe_models(base_url, models, provider)
     print("Proxy preflight OK: " + ", ".join(models))
 
 
@@ -92,8 +96,13 @@ def probe_models(base_url, models, provider="claude"):
             headers={"Authorization": "Bearer " + client_key(), "Content-Type": "application/json"},
         )
         try:
-            with urllib.request.urlopen(request, timeout=120):
-                pass
+            with urllib.request.urlopen(request, timeout=120) as response:
+                try:
+                    answer = json.load(response)["choices"][0]["message"]["content"]
+                except (ValueError, KeyError, IndexError, TypeError):
+                    raise ValueError(f"{model} probe returned an invalid completion.") from None
+            if not isinstance(answer, str) or not answer.strip():
+                raise ValueError(f"{model} probe returned no answer text.")
         except urllib.error.HTTPError as exc:
             try:
                 error = json.load(exc).get("error", {})
@@ -101,11 +110,17 @@ def probe_models(base_url, models, provider="claude"):
                 error = {}
             if not isinstance(error, dict):
                 error = {}
+            upstream = error.get("headers")
             reset = error.get("reset_time") or exc.headers.get("Retry-After")
-            # An expired upstream OAuth login surfaces as 503 auth_unavailable.
-            relogin = "auth_unavailable" in str(error.get("message", "")) and provider != "gemini"
+            if not reset and isinstance(upstream, dict):
+                reset = next((v for k, v in upstream.items() if k.lower() == "retry-after"), None)
+            message = str(error.get("message", ""))
+            overloaded = (error.get("code") == "server_is_overloaded"
+                          or "last upstream error: server_is_overloaded" in message)
+            relogin = "auth_unavailable" in message and provider != "gemini" and not overloaded
             raise ValueError(
                 f"{model} probe returned HTTP {exc.code} ({error.get('code') or 'error'})"
+                + ("; upstream server is overloaded" if overloaded else "")
                 + (f"; resets in {reset}" if reset else "")
                 + (f"; the proxy's {provider} login expired, run: cliproxyapi --{provider}-login"
                    if relogin else "")
@@ -128,9 +143,7 @@ def main():
         if args.key:
             print(client_key())
         else:
-            check_models(args.base_url, models, args.provider)
-            if args.probe:
-                probe_models(args.base_url, models, args.provider)
+            check_models(args.base_url, models, args.provider, probe=args.probe)
     except ValueError as exc:
         print(f"CLIProxyAPI: {exc}", file=sys.stderr)
         return 1

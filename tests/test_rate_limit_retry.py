@@ -160,6 +160,26 @@ class TestCallWithRateLimitRetry:
         assert call_with_rate_limit_retry(fn) == "ok"
         assert len(sleeps) == 1 and 50.0 <= sleeps[0] <= 70.0
 
+    @pytest.mark.parametrize("status,body,headers,seconds", [
+        (502, {"error": {"code": "server_is_overloaded", "headers": {"retry-after": "356"}}}, {}, 356),
+        (502, {"code": "server_is_overloaded", "headers": {"Retry-After": "84"}}, {}, 84),
+        (503, {"message": "auth_unavailable; last upstream error: server_is_overloaded"},
+         {"retry-after": "83"}, 83),
+    ])
+    def test_proxy_overload_retries(self, sleeps, monkeypatch, status, body, headers, seconds):
+        monkeypatch.setenv("TRADINGAGENTS_RATE_LIMIT_MAX_WAIT", "600")
+        error = _FakeStatusError(status_code=status, body=body, headers=headers)
+        fn = MagicMock(side_effect=[error, "ok"])
+        assert call_with_rate_limit_retry(fn) == "ok"
+        assert sleeps == [seconds]
+
+    @pytest.mark.parametrize("status,message", [(502, "bad gateway"), (503, "auth_unavailable: no auth")])
+    def test_other_gateway_failures_propagate(self, sleeps, status, message):
+        error = _FakeStatusError(status_code=status, body={"message": message})
+        with pytest.raises(_FakeStatusError):
+            call_with_rate_limit_retry(MagicMock(side_effect=error))
+        assert sleeps == []
+
     def test_retry_after_capped_at_max_wait(self, sleeps, monkeypatch):
         monkeypatch.setenv("TRADINGAGENTS_RATE_LIMIT_MAX_WAIT", "30")
         calls = []
@@ -279,6 +299,63 @@ def _flaky_parent_invoke(returned_message):
 
 @pytest.mark.unit
 class TestClientWiring:
+    @pytest.mark.parametrize("finish_reason,second_answer,expected_calls", [
+        (None, "ok", 2), (None, "", 2), ("length", "", 1), ("content_filter", "", 1),
+    ])
+    def test_incomplete_completion(self, monkeypatch, finish_reason, second_answer, expected_calls):
+        from langchain_core.messages import AIMessage
+        from langchain_openai import ChatOpenAI
+
+        from tradingagents.llm_clients.base_client import EmptyModelResponseError
+        from tradingagents.llm_clients.openai_client import NormalizedChatOpenAI
+
+        parent = MagicMock(side_effect=[
+            AIMessage(content="", response_metadata={"finish_reason": finish_reason}),
+            AIMessage(content=second_answer),
+        ])
+        monkeypatch.setattr(ChatOpenAI, "invoke", parent)
+        llm = NormalizedChatOpenAI(model="gpt-test", api_key="test", use_responses_api=False)
+        if second_answer:
+            assert llm.invoke("hello").content == second_answer
+        else:
+            with pytest.raises(EmptyModelResponseError):
+                llm.invoke("hello")
+        assert parent.call_count == expected_calls
+
+    @pytest.mark.parametrize("responses,fields", [
+        (True, {}),
+        (False, {"additional_kwargs": {"refusal": "denied"}}),
+        (False, {"invalid_tool_calls": [{"name": "quote", "args": "{"}]}),
+    ])
+    def test_other_empty_messages_raise_without_replay(self, monkeypatch, responses, fields):
+        from langchain_core.messages import AIMessage
+        from langchain_openai import ChatOpenAI
+
+        from tradingagents.llm_clients.base_client import EmptyModelResponseError
+        from tradingagents.llm_clients.openai_client import NormalizedChatOpenAI
+
+        parent = MagicMock(return_value=AIMessage(content="", **fields))
+        monkeypatch.setattr(ChatOpenAI, "invoke", parent)
+        llm = NormalizedChatOpenAI(model="gpt-test", api_key="test", use_responses_api=responses)
+        with pytest.raises(EmptyModelResponseError):
+            llm.invoke("hello")
+        parent.assert_called_once()
+
+    def test_empty_replay_shares_rate_limit_budget(self, sleeps, monkeypatch):
+        from langchain_core.messages import AIMessage
+        from langchain_openai import ChatOpenAI
+
+        from tradingagents.llm_clients.openai_client import NormalizedChatOpenAI
+
+        monkeypatch.setenv("TRADINGAGENTS_RATE_LIMIT_RETRIES", "1")
+        parent = MagicMock(side_effect=[_FakeStatusError(), AIMessage(content=""), _FakeStatusError()])
+        monkeypatch.setattr(ChatOpenAI, "invoke", parent)
+        llm = NormalizedChatOpenAI(model="gpt-test", api_key="test", use_responses_api=False)
+        with pytest.raises(_FakeStatusError):
+            llm.invoke("hello")
+        assert parent.call_count == 3
+        assert sleeps == [20.0]
+
     def test_anthropic_invoke_retries_and_normalizes(self, sleeps, monkeypatch):
         from langchain_anthropic import ChatAnthropic
         from langchain_core.messages import AIMessage

@@ -41,12 +41,30 @@ class NormalizedChatOpenAI(ChatOpenAI):
         # Single funnel for plain, tool-bound, and structured calls alike;
         # the long-horizon rate-limit retry therefore lives here.
         parent_invoke = super().invoke
-        return normalize_content(
-            call_with_rate_limit_retry(
-                lambda: parent_invoke(input, config, **kwargs),
-                description=self.model_name,
-            )
-        )
+        replayed_empty = False
+
+        def request():
+            nonlocal replayed_empty
+            reply = parent_invoke(input, config, **kwargs)
+            # Replay a truncated Chat Completions turn once, within the same
+            # rate-limit retry budget. A terminal or tool turn is already final.
+            if (
+                self.use_responses_api is False
+                and not replayed_empty
+                and not reply.content
+                and not reply.tool_calls
+                and not reply.invalid_tool_calls
+                and not reply.response_metadata.get("finish_reason")
+                and not reply.response_metadata.get("stop_reason")
+                and not reply.additional_kwargs.get("refusal")
+                and not reply.additional_kwargs.get("function_call")
+            ):
+                replayed_empty = True
+                logger.warning("%s: empty completion with no finish reason; retrying once", self.model_name)
+                return parent_invoke(input, config, **kwargs)
+            return reply
+
+        return normalize_content(call_with_rate_limit_retry(request, description=self.model_name))
 
     def with_structured_output(self, schema, *, method=None, **kwargs):
         caps = get_capabilities(self.model_name)
@@ -412,11 +430,10 @@ class OpenAIClient(BaseLLMClient):
                     f"(e.g. add {api_key_env}=your_key to your .env file)."
                 )
 
-            # The Responses API only exists on native OpenAI; if the user points
-            # the openai provider at a custom base_url (proxy/gateway/local), it
-            # only speaks Chat Completions, so keep Responses off there (#1024).
-            if spec.use_responses_api and _is_native_openai_base_url(base_url):
-                llm_kwargs["use_responses_api"] = True
+            # LangChain auto-selects /responses for GPT-6 tool calls. Set the
+            # protocol explicitly, including when the SDK gets its URL from env.
+            sdk_url = base_url or os.getenv("OPENAI_API_BASE") or os.getenv("OPENAI_BASE_URL")
+            llm_kwargs["use_responses_api"] = spec.use_responses_api and _is_native_openai_base_url(sdk_url)
         elif self.base_url:
             if self.provider == "openai":
                 llm_kwargs["base_url"] = _normalize_native_openai_base_url(self.base_url)

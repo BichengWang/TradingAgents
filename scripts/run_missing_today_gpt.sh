@@ -8,12 +8,13 @@
 # CLIPROXY_API_KEY overrides the client key read from CLIPROXY_CONFIG
 # (default: /opt/homebrew/etc/cliproxyapi.conf). This is the proxy client key,
 # not the upstream OAuth token. TRADINGAGENTS_LLM_BACKEND_URL overrides
-# http://127.0.0.1:8317/v1. Model overrides must be advertised by the proxy.
-# --check-only checks access and model IDs without launching reports or locking.
+# http://127.0.0.1:8317/v1. --check-only probes the selected models without
+# launching reports or locking.
 # For the public OpenAI API, set TRADINGAGENTS_MODE=direct and
 # OPENAI_API_KEY (which may also come from the project's .env).
 # TRADINGAGENTS_MODE defaults to proxy; TRADINGAGENTS_GPT_MODE overrides it.
 # TRADINGAGENTS_LLM_RPM controls per-worker request pacing.
+# Proxy runs default to two concurrent tickers sharing the same quota.
 # Logs default to /tmp/ta_runlogs/gpt/<DATE>/<MODEL>/; TA_LOGDIR overrides this.
 
 # Parse the complete body before running; edits during a batch must not shift
@@ -67,7 +68,7 @@ proxy_preflight() {
     CLIPROXY_API_KEY="$("$PYTHON" scripts/claude_proxy.py --key)" || return 1
     export CLIPROXY_API_KEY
     export OPENAI_API_KEY="$CLIPROXY_API_KEY"
-    # --probe catches a Codex usage-limit cooldown before 50 workers hit it.
+    # Check for a usage-limit cooldown before starting workers.
     "$PYTHON" scripts/claude_proxy.py --provider codex --probe --base-url "$BACKEND_URL" "$DEEP_MODEL" "$QUICK_MODEL" || return 1
   else
     echo "Direct OpenAI API selected; proxy preflight does not apply."
@@ -87,7 +88,13 @@ model_slug() {
 }
 MODEL_SLUG="$(model_slug "$DEEP_MODEL")"
 REPORT_GLOB="${DATE_SLUG}_${MODEL_SLUG}_*"
-CONCURRENCY="${CONCURRENCY:-20}"
+if [ "$MODE" = proxy ]; then
+  CONCURRENCY="${CONCURRENCY:-2}"
+  # The proxy can forward a Retry-After longer than the usual five-minute cap.
+  export TRADINGAGENTS_RATE_LIMIT_MAX_WAIT="${TRADINGAGENTS_RATE_LIMIT_MAX_WAIT:-600}"
+else
+  CONCURRENCY="${CONCURRENCY:-20}"
+fi
 case "$CONCURRENCY" in
   ''|*[!0-9]*) echo "CONCURRENCY must be a positive integer" >&2; exit 1 ;;
 esac
