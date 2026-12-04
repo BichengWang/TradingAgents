@@ -1,0 +1,746 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-agent LLM trading analysis runs">
+      
+      
+      
+        <link rel="canonical" href="https://bichengwang.github.io/TradingAgents/ARM/20261203_gpt-6-2-astra_20261203_190220/complete_report/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Trading Analysis Report: ARM - TradingAgents Reports</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#trading-analysis-report-arm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="TradingAgents Reports" class="md-header__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TradingAgents Reports
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Trading Analysis Report: ARM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs"> <div class="md-grid"> <ul class="md-tabs__list"> <li class="md-tabs__item"> <a href="../../.." class="md-tabs__link"> TradingAgents Reports </a> </li> <li class="md-tabs__item"> <a href="../../../AAPL/" class="md-tabs__link"> AAPL </a> </li> <li class="md-tabs__item"> <a href="../../../ADBE/" class="md-tabs__link"> ADBE </a> </li> <li class="md-tabs__item"> <a href="../../../AMAT/" class="md-tabs__link"> AMAT </a> </li> <li class="md-tabs__item"> <a href="../../../AMD/" class="md-tabs__link"> AMD </a> </li> <li class="md-tabs__item"> <a href="../../../AMZN/" class="md-tabs__link"> AMZN </a> </li> <li class="md-tabs__item"> <a href="../../../ANET/" class="md-tabs__link"> ANET </a> </li> <li class="md-tabs__item"> <a href="../../" class="md-tabs__link"> ARM </a> </li> <li class="md-tabs__item"> <a href="../../../AVGO/" class="md-tabs__link"> AVGO </a> </li> <li class="md-tabs__item"> <a href="../../../BABA/" class="md-tabs__link"> BABA </a> </li> <li class="md-tabs__item"> <a href="../../../BE/" class="md-tabs__link"> BE </a> </li> <li class="md-tabs__item"> <a href="../../../COHR/" class="md-tabs__link"> COHR </a> </li> <li class="md-tabs__item"> <a href="../../../CRDO/" class="md-tabs__link"> CRDO </a> </li> <li class="md-tabs__item"> <a href="../../../CRM/" class="md-tabs__link"> CRM </a> </li> <li class="md-tabs__item"> <a href="../../../DELL/" class="md-tabs__link"> DELL </a> </li> <li class="md-tabs__item"> <a href="../../../GEV/" class="md-tabs__link"> GEV </a> </li> <li class="md-tabs__item"> <a href="../../../GOOGL/" class="md-tabs__link"> GOOGL </a> </li> <li class="md-tabs__item"> <a href="../../../INTC/" class="md-tabs__link"> INTC </a> </li> <li class="md-tabs__item"> <a href="../../../INTU/" class="md-tabs__link"> INTU </a> </li> <li class="md-tabs__item"> <a href="../../../JD/" class="md-tabs__link"> JD </a> </li> <li class="md-tabs__item"> <a href="../../../KGC/" class="md-tabs__link"> KGC </a> </li> <li class="md-tabs__item"> <a href="../../../KKR/" class="md-tabs__link"> KKR </a> </li> <li class="md-tabs__item"> <a href="../../../LEN/" class="md-tabs__link"> LEN </a> </li> <li class="md-tabs__item"> <a href="../../../LITE/" class="md-tabs__link"> LITE </a> </li> <li class="md-tabs__item"> <a href="../../../LLY/" class="md-tabs__link"> LLY </a> </li> <li class="md-tabs__item"> <a href="../../../LULU/" class="md-tabs__link"> LULU </a> </li> <li class="md-tabs__item"> <a href="../../../MCD/" class="md-tabs__link"> MCD </a> </li> <li class="md-tabs__item"> <a href="../../../META/" class="md-tabs__link"> META </a> </li> <li class="md-tabs__item"> <a href="../../../MKSI/" class="md-tabs__link"> MKSI </a> </li> <li class="md-tabs__item"> <a href="../../../MRVL/" class="md-tabs__link"> MRVL </a> </li> <li class="md-tabs__item"> <a href="../../../MSFT/" class="md-tabs__link"> MSFT </a> </li> <li class="md-tabs__item"> <a href="../../../MU/" class="md-tabs__link"> MU </a> </li> <li class="md-tabs__item"> <a href="../../../NBIS/" class="md-tabs__link"> NBIS </a> </li> <li class="md-tabs__item"> <a href="../../../NFLX/" class="md-tabs__link"> NFLX </a> </li> <li class="md-tabs__item"> <a href="../../../NKE/" class="md-tabs__link"> NKE </a> </li> <li class="md-tabs__item"> <a href="../../../NOW/" class="md-tabs__link"> NOW </a> </li> <li class="md-tabs__item"> <a href="../../../NVDA/" class="md-tabs__link"> NVDA </a> </li> <li class="md-tabs__item"> <a href="../../../NVO/" class="md-tabs__link"> NVO </a> </li> <li class="md-tabs__item"> <a href="../../../ORCL/" class="md-tabs__link"> ORCL </a> </li> <li class="md-tabs__item"> <a href="../../../PDD/" class="md-tabs__link"> PDD </a> </li> <li class="md-tabs__item"> <a href="../../../PFE/" class="md-tabs__link"> PFE </a> </li> <li class="md-tabs__item"> <a href="../../../PYPL/" class="md-tabs__link"> PYPL </a> </li> <li class="md-tabs__item"> <a href="../../../QCOM/" class="md-tabs__link"> QCOM </a> </li> <li class="md-tabs__item"> <a href="../../../QQQ/" class="md-tabs__link"> QQQ </a> </li> <li class="md-tabs__item"> <a href="../../../RBLX/" class="md-tabs__link"> RBLX </a> </li> <li class="md-tabs__item"> <a href="../../../SMCI/" class="md-tabs__link"> SMCI </a> </li> <li class="md-tabs__item"> <a href="../../../SNDK/" class="md-tabs__link"> SNDK </a> </li> <li class="md-tabs__item"> <a href="../../../SOXX/" class="md-tabs__link"> SOXX </a> </li> <li class="md-tabs__item"> <a href="../../../SPGI/" class="md-tabs__link"> SPGI </a> </li> <li class="md-tabs__item"> <a href="../../../SPY/" class="md-tabs__link"> SPY </a> </li> <li class="md-tabs__item"> <a href="../../../STRL/" class="md-tabs__link"> STRL </a> </li> <li class="md-tabs__item"> <a href="../../../TCEHY/" class="md-tabs__link"> TCEHY </a> </li> <li class="md-tabs__item"> <a href="../../../TEAM/" class="md-tabs__link"> TEAM </a> </li> <li class="md-tabs__item"> <a href="../../../TLT/" class="md-tabs__link"> TLT </a> </li> <li class="md-tabs__item"> <a href="../../../TMUS/" class="md-tabs__link"> TMUS </a> </li> <li class="md-tabs__item"> <a href="../../../TSLA/" class="md-tabs__link"> TSLA </a> </li> <li class="md-tabs__item"> <a href="../../../U/" class="md-tabs__link"> U </a> </li> <li class="md-tabs__item"> <a href="../../../UBER/" class="md-tabs__link"> UBER </a> </li> <li class="md-tabs__item"> <a href="../../../UNH/" class="md-tabs__link"> UNH </a> </li> <li class="md-tabs__item"> <a href="../../../XBI/" class="md-tabs__link"> XBI </a> </li> <li class="md-tabs__item"> <a href="../../../ZM/" class="md-tabs__link"> ZM </a> </li> </ul> </div> </nav> </header> <div class="md-container" data-md-component="container"> <main class="md-main" data-md-component="main"> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" > <div class="md-sidebar__scrollwrap"> <div class="md-sidebar__inner"> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0"> <label class="md-nav__title" for="__drawer"> <a href="../../.." title="TradingAgents Reports" class="md-nav__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg> </a> TradingAgents Reports </label> <ul class="md-nav__list" data-md-scrollfix> <li class="md-nav__item"> <a href="../../.." class="md-nav__link"> <span class="md-ellipsis"> TradingAgents Reports </span> </a> </li> <li class="md-nav__item"><a href="../../../AAPL/" class="md-nav__link"><span class="md-ellipsis">AAPL</span></a></li> <li class="md-nav__item"><a href="../../../ADBE/" class="md-nav__link"><span class="md-ellipsis">ADBE</span></a></li> <li class="md-nav__item"><a href="../../../AMAT/" class="md-nav__link"><span class="md-ellipsis">AMAT</span></a></li> <li class="md-nav__item"><a href="../../../AMD/" class="md-nav__link"><span class="md-ellipsis">AMD</span></a></li> <li class="md-nav__item"><a href="../../../AMZN/" class="md-nav__link"><span class="md-ellipsis">AMZN</span></a></li> <li class="md-nav__item"><a href="../../../ANET/" class="md-nav__link"><span class="md-ellipsis">ANET</span></a></li> <li class="md-nav__item"><a href="../../" class="md-nav__link"><span class="md-ellipsis">ARM</span></a></li> <li class="md-nav__item"><a href="../../../AVGO/" class="md-nav__link"><span class="md-ellipsis">AVGO</span></a></li> <li class="md-nav__item"><a href="../../../BABA/" class="md-nav__link"><span class="md-ellipsis">BABA</span></a></li> <li class="md-nav__item"><a href="../../../BE/" class="md-nav__link"><span class="md-ellipsis">BE</span></a></li> <li class="md-nav__item"><a href="../../../COHR/" class="md-nav__link"><span class="md-ellipsis">COHR</span></a></li> <li class="md-nav__item"><a href="../../../CRDO/" class="md-nav__link"><span class="md-ellipsis">CRDO</span></a></li> <li class="md-nav__item"><a href="../../../CRM/" class="md-nav__link"><span class="md-ellipsis">CRM</span></a></li> <li class="md-nav__item"><a href="../../../DELL/" class="md-nav__link"><span class="md-ellipsis">DELL</span></a></li> <li class="md-nav__item"><a href="../../../GEV/" class="md-nav__link"><span class="md-ellipsis">GEV</span></a></li> <li class="md-nav__item"><a href="../../../GOOGL/" class="md-nav__link"><span class="md-ellipsis">GOOGL</span></a></li> <li class="md-nav__item"><a href="../../../INTC/" class="md-nav__link"><span class="md-ellipsis">INTC</span></a></li> <li class="md-nav__item"><a href="../../../INTU/" class="md-nav__link"><span class="md-ellipsis">INTU</span></a></li> <li class="md-nav__item"><a href="../../../JD/" class="md-nav__link"><span class="md-ellipsis">JD</span></a></li> <li class="md-nav__item"><a href="../../../KGC/" class="md-nav__link"><span class="md-ellipsis">KGC</span></a></li> <li class="md-nav__item"><a href="../../../KKR/" class="md-nav__link"><span class="md-ellipsis">KKR</span></a></li> <li class="md-nav__item"><a href="../../../LEN/" class="md-nav__link"><span class="md-ellipsis">LEN</span></a></li> <li class="md-nav__item"><a href="../../../LITE/" class="md-nav__link"><span class="md-ellipsis">LITE</span></a></li> <li class="md-nav__item"><a href="../../../LLY/" class="md-nav__link"><span class="md-ellipsis">LLY</span></a></li> <li class="md-nav__item"><a href="../../../LULU/" class="md-nav__link"><span class="md-ellipsis">LULU</span></a></li> <li class="md-nav__item"><a href="../../../MCD/" class="md-nav__link"><span class="md-ellipsis">MCD</span></a></li> <li class="md-nav__item"><a href="../../../META/" class="md-nav__link"><span class="md-ellipsis">META</span></a></li> <li class="md-nav__item"><a href="../../../MKSI/" class="md-nav__link"><span class="md-ellipsis">MKSI</span></a></li> <li class="md-nav__item"><a href="../../../MRVL/" class="md-nav__link"><span class="md-ellipsis">MRVL</span></a></li> <li class="md-nav__item"><a href="../../../MSFT/" class="md-nav__link"><span class="md-ellipsis">MSFT</span></a></li> <li class="md-nav__item"><a href="../../../MU/" class="md-nav__link"><span class="md-ellipsis">MU</span></a></li> <li class="md-nav__item"><a href="../../../NBIS/" class="md-nav__link"><span class="md-ellipsis">NBIS</span></a></li> <li class="md-nav__item"><a href="../../../NFLX/" class="md-nav__link"><span class="md-ellipsis">NFLX</span></a></li> <li class="md-nav__item"><a href="../../../NKE/" class="md-nav__link"><span class="md-ellipsis">NKE</span></a></li> <li class="md-nav__item"><a href="../../../NOW/" class="md-nav__link"><span class="md-ellipsis">NOW</span></a></li> <li class="md-nav__item"><a href="../../../NVDA/" class="md-nav__link"><span class="md-ellipsis">NVDA</span></a></li> <li class="md-nav__item"><a href="../../../NVO/" class="md-nav__link"><span class="md-ellipsis">NVO</span></a></li> <li class="md-nav__item"><a href="../../../ORCL/" class="md-nav__link"><span class="md-ellipsis">ORCL</span></a></li> <li class="md-nav__item"><a href="../../../PDD/" class="md-nav__link"><span class="md-ellipsis">PDD</span></a></li> <li class="md-nav__item"><a href="../../../PFE/" class="md-nav__link"><span class="md-ellipsis">PFE</span></a></li> <li class="md-nav__item"><a href="../../../PYPL/" class="md-nav__link"><span class="md-ellipsis">PYPL</span></a></li> <li class="md-nav__item"><a href="../../../QCOM/" class="md-nav__link"><span class="md-ellipsis">QCOM</span></a></li> <li class="md-nav__item"><a href="../../../QQQ/" class="md-nav__link"><span class="md-ellipsis">QQQ</span></a></li> <li class="md-nav__item"><a href="../../../RBLX/" class="md-nav__link"><span class="md-ellipsis">RBLX</span></a></li> <li class="md-nav__item"><a href="../../../SMCI/" class="md-nav__link"><span class="md-ellipsis">SMCI</span></a></li> <li class="md-nav__item"><a href="../../../SNDK/" class="md-nav__link"><span class="md-ellipsis">SNDK</span></a></li> <li class="md-nav__item"><a href="../../../SOXX/" class="md-nav__link"><span class="md-ellipsis">SOXX</span></a></li> <li class="md-nav__item"><a href="../../../SPGI/" class="md-nav__link"><span class="md-ellipsis">SPGI</span></a></li> <li class="md-nav__item"><a href="../../../SPY/" class="md-nav__link"><span class="md-ellipsis">SPY</span></a></li> <li class="md-nav__item"><a href="../../../STRL/" class="md-nav__link"><span class="md-ellipsis">STRL</span></a></li> <li class="md-nav__item"><a href="../../../TCEHY/" class="md-nav__link"><span class="md-ellipsis">TCEHY</span></a></li> <li class="md-nav__item"><a href="../../../TEAM/" class="md-nav__link"><span class="md-ellipsis">TEAM</span></a></li> <li class="md-nav__item"><a href="../../../TLT/" class="md-nav__link"><span class="md-ellipsis">TLT</span></a></li> <li class="md-nav__item"><a href="../../../TMUS/" class="md-nav__link"><span class="md-ellipsis">TMUS</span></a></li> <li class="md-nav__item"><a href="../../../TSLA/" class="md-nav__link"><span class="md-ellipsis">TSLA</span></a></li> <li class="md-nav__item"><a href="../../../U/" class="md-nav__link"><span class="md-ellipsis">U</span></a></li> <li class="md-nav__item"><a href="../../../UBER/" class="md-nav__link"><span class="md-ellipsis">UBER</span></a></li> <li class="md-nav__item"><a href="../../../UNH/" class="md-nav__link"><span class="md-ellipsis">UNH</span></a></li> <li class="md-nav__item"><a href="../../../XBI/" class="md-nav__link"><span class="md-ellipsis">XBI</span></a></li> <li class="md-nav__item"><a href="../../../ZM/" class="md-nav__link"><span class="md-ellipsis">ZM</span></a></li> </ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" > <div class="md-sidebar__scrollwrap"> <div class="md-sidebar__inner"> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class="md-nav__title" for="__toc"> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix> <li class="md-nav__item"> <a href="#i-analyst-team-reports" class="md-nav__link"> <span class="md-ellipsis"> I. Analyst Team Reports </span> </a> <nav class="md-nav" aria-label="I. Analyst Team Reports"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#market-analyst" class="md-nav__link"> <span class="md-ellipsis"> Market Analyst </span> </a> <nav class="md-nav" aria-label="Market Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#arm-arm-holdings-plc-a-rebound-not-yet-a-trend-reversal" class="md-nav__link"> <span class="md-ellipsis"> ARM (Arm Holdings plc): A rebound, not yet a trend reversal </span> </a> </li> <li class="md-nav__item"> <a href="#what-the-indicators-say" class="md-nav__link"> <span class="md-ellipsis"> What the indicators say </span> </a> </li> <li class="md-nav__item"> <a href="#arm-what-would-change-the-read" class="md-nav__link"> <span class="md-ellipsis"> ARM: What would change the read </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#sentiment-analyst" class="md-nav__link"> <span class="md-ellipsis"> Sentiment Analyst </span> </a> <nav class="md-nav" aria-label="Sentiment Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#1-source-by-source-breakdown-arm-arm-holdings-plc-nms-2026-11-26-to-2026-12-03" class="md-nav__link"> <span class="md-ellipsis"> 1. Source-by-source breakdown — ARM (Arm Holdings plc, NMS), 2026-11-26 to 2026-12-03 </span> </a> </li> <li class="md-nav__item"> <a href="#2-alignments-and-divergences" class="md-nav__link"> <span class="md-ellipsis"> 2. Alignments and divergences </span> </a> </li> <li class="md-nav__item"> <a href="#3-dominant-narrative-themes" class="md-nav__link"> <span class="md-ellipsis"> 3. Dominant narrative themes </span> </a> </li> <li class="md-nav__item"> <a href="#4-catalysts-and-risks" class="md-nav__link"> <span class="md-ellipsis"> 4. Catalysts and risks </span> </a> </li> <li class="md-nav__item"> <a href="#5-key-arm-sentiment-signals" class="md-nav__link"> <span class="md-ellipsis"> 5. Key ARM sentiment signals </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#news-analyst" class="md-nav__link"> <span class="md-ellipsis"> News Analyst </span> </a> <nav class="md-nav" aria-label="News Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#arm-arm-holdings-plc-weekly-news-and-macro-brief" class="md-nav__link"> <span class="md-ellipsis"> ARM (Arm Holdings plc) — Weekly news and macro brief </span> </a> </li> <li class="md-nav__item"> <a href="#us-macro-higher-yields-ahead-of-the-fed" class="md-nav__link"> <span class="md-ellipsis"> U.S. macro: Higher yields ahead of the Fed </span> </a> </li> <li class="md-nav__item"> <a href="#sector-and-global-developments-relevant-to-arm" class="md-nav__link"> <span class="md-ellipsis"> Sector and global developments relevant to ARM </span> </a> </li> <li class="md-nav__item"> <a href="#what-to-watch-next" class="md-nav__link"> <span class="md-ellipsis"> What to watch next </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#fundamentals-analyst" class="md-nav__link"> <span class="md-ellipsis"> Fundamentals Analyst </span> </a> <nav class="md-nav" aria-label="Fundamentals Analyst"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#arm-fundamental-report-december-3-2026" class="md-nav__link"> <span class="md-ellipsis"> ARM fundamental report — December 3, 2026 </span> </a> </li> <li class="md-nav__item"> <a href="#business-profile" class="md-nav__link"> <span class="md-ellipsis"> Business profile </span> </a> </li> <li class="md-nav__item"> <a href="#latest-results-revenue-growth-is-outpacing-operating-profit-growth" class="md-nav__link"> <span class="md-ellipsis"> Latest results: revenue growth is outpacing operating profit growth </span> </a> </li> <li class="md-nav__item"> <a href="#financial-history" class="md-nav__link"> <span class="md-ellipsis"> Financial history </span> </a> </li> <li class="md-nav__item"> <a href="#cash-flow-and-balance-sheet" class="md-nav__link"> <span class="md-ellipsis"> Cash flow and balance sheet </span> </a> </li> <li class="md-nav__item"> <a href="#valuation-and-insider-activity" class="md-nav__link"> <span class="md-ellipsis"> Valuation and insider activity </span> </a> </li> <li class="md-nav__item"> <a href="#what-to-verify-before-acting-on-arm" class="md-nav__link"> <span class="md-ellipsis"> What to verify before acting on ARM </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#ii-research-team-decision" class="md-nav__link"> <span class="md-ellipsis"> II. Research Team Decision </span> </a> <nav class="md-nav" aria-label="II. Research Team Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#bull-researcher" class="md-nav__link"> <span class="md-ellipsis"> Bull Researcher </span> </a> </li> <li class="md-nav__item"> <a href="#bear-researcher" class="md-nav__link"> <span class="md-ellipsis"> Bear Researcher </span> </a> </li> <li class="md-nav__item"> <a href="#research-manager" class="md-nav__link"> <span class="md-ellipsis"> Research Manager </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#iii-trading-team-plan" class="md-nav__link"> <span class="md-ellipsis"> III. Trading Team Plan </span> </a> <nav class="md-nav" aria-label="III. Trading Team Plan"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#trader" class="md-nav__link"> <span class="md-ellipsis"> Trader </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#iv-risk-management-team-decision" class="md-nav__link"> <span class="md-ellipsis"> IV. Risk Management Team Decision </span> </a> <nav class="md-nav" aria-label="IV. Risk Management Team Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#aggressive-analyst" class="md-nav__link"> <span class="md-ellipsis"> Aggressive Analyst </span> </a> </li> <li class="md-nav__item"> <a href="#conservative-analyst" class="md-nav__link"> <span class="md-ellipsis"> Conservative Analyst </span> </a> </li> <li class="md-nav__item"> <a href="#neutral-analyst" class="md-nav__link"> <span class="md-ellipsis"> Neutral Analyst </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item"> <a href="#v-portfolio-manager-decision" class="md-nav__link"> <span class="md-ellipsis"> V. Portfolio Manager Decision </span> </a> <nav class="md-nav" aria-label="V. Portfolio Manager Decision"> <ul class="md-nav__list"> <li class="md-nav__item"> <a href="#portfolio-manager" class="md-nav__link"> <span class="md-ellipsis"> Portfolio Manager </span> </a> </li> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class="md-content" data-md-component="content"> <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="trading-analysis-report-arm">Trading Analysis Report: ARM<a class="headerlink" href="#trading-analysis-report-arm" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Analysis date: 2026-12-03</li>
+<li>Rating: Sell</li>
+<li>Generated: 2026-12-03 19:02:20</li>
+<li>TradingAgents 0.7.1: openai, deep gpt-6.2-astra, quick gpt-6.2-sol</li>
+<li>Analysts: market, sentiment, news, fundamentals; research debate rounds 5, risk debate rounds 5</li>
+<li>Data vendors: core_stock_apis yfinance, technical_indicators yfinance, fundamental_data sec_edgar,yfinance, news_data yfinance, macro_data fred, prediction_markets polymarket</li>
+</ul>
+<h2 id="i-analyst-team-reports">I. Analyst Team Reports<a class="headerlink" href="#i-analyst-team-reports" title="Permanent link">&para;</a></h2>
+<h3 id="market-analyst">Market Analyst<a class="headerlink" href="#market-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Current Price</strong>: $179.63
+<strong>Price As Of</strong>: 2026-12-03</p>
+<h4 id="arm-arm-holdings-plc-a-rebound-not-yet-a-trend-reversal">ARM (Arm Holdings plc): A rebound, not yet a trend reversal<a class="headerlink" href="#arm-arm-holdings-plc-a-rebound-not-yet-a-trend-reversal" title="Permanent link">&para;</a></h4>
+<p>ARM closed at its highest level since November 18, but only $0.15 above the December 1 close of $179.48. It traded as high as $185.87 on December 3 before finishing near the middle of the day’s range. The rebound from the November 20 close of $152.20 is meaningful, but ARM remains below its November 11 rebound close of $203.36. <strong>The December 3 high is the first test of follow-through; a daily SuperTrend flip would be a stronger sign that the trend is changing.</strong></p>
+<h4 id="what-the-indicators-say">What the indicators say<a class="headerlink" href="#what-the-indicators-say" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Trend:</strong> Weekly, monthly and daily SuperTrend all remain <strong>DOWN</strong>. The weekly signal carries the most weight; the daily line, currently <strong>$206.28</strong>, is the most useful for timing. Even a daily flip would not overturn the weekly or monthly downtrend. ARM is also well below its rising <strong>$236.381</strong> 200-day SMA: the average’s slope is constructive in isolation, but its level shows how much ground price still has to recover. Evaluate any weekly or monthly flip on a completed bar.</li>
+<li><strong>Momentum and participation:</strong> RSI rose from about <strong>31.8 on November 20</strong> to <strong>46.08</strong> on December 3. It is no longer near the conventional oversold threshold of 30, but it has not reclaimed 50. The December 3 up-close added <strong>8,196,144 shares</strong> to OBV, matching verified session volume. That supports the move on the day, but OBV remains below its November 23 reading even though ARM closed above that session’s <strong>$176.67</strong> close. Participation has improved, but it has not yet confirmed the rebound across sessions.</li>
+<li><strong>Exhaustion and stretch:</strong> TD-9 shows early weekly and daily sell setups and a developing monthly buy setup. None has completed a 9, so the counts are not reversal triggers. The weekly z-score is below its mean, while the monthly and daily readings are near theirs. No timeframe meets the <strong>|z| ≥ 2</strong> stretch threshold, so there is no strong mean-reversion signal to act on by itself.</li>
+</ul>
+<h4 id="arm-what-would-change-the-read">ARM: What would change the read<a class="headerlink" href="#arm-what-would-change-the-read" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Upside follow-through:</strong> A daily close above <strong>$185.87</strong>, the December 3 high, would strengthen the rebound case, especially if RSI moves above 50 and OBV clears its November 23 reading. The <strong>$199.78–$203.36</strong> area contains the November 12 and November 11 closes. Beyond that, a close through the <strong>then-current</strong> daily SuperTrend line would improve the daily trend assessment, not the higher-timeframe one.</li>
+<li><strong>Rebound failure:</strong> A close below <strong>$173.82</strong>, the December 2 close, would erase the latest session’s closing advance. A close below <strong>$171.32</strong>, the November 30 close, would put the <strong>$161.51–$161.56</strong> November 25 and 24 closing area back in focus, followed by the <strong>$152.20</strong> November 20 close. These are dated price references, not proven support levels.</li>
+<li><strong>Risk:</strong> Daily ATR has eased since November 25 but remains <strong>$15.24</strong>, about <strong>8.5%</strong> of the latest close. Both $185.87 and $173.82 are less than half an ATR from $179.63, making them more useful as <em>closing checkpoints</em> than as automatic intraday stops. For any ARM setup, size from the distance to a predefined invalidation level and allow for gaps and slippage; a stop does not guarantee the exit price.</li>
+</ul>
+<p><em>The verified snapshot supplies the latest OHLCV, dated closing levels, 200-day SMA, RSI and ATR. SuperTrend, OBV, TD-9, z-score and indicator histories come from the dedicated indicator calls. Overlapping values agree to the displayed precision.</em></p>
+<table>
+<thead>
+<tr>
+<th>Selected indicator</th>
+<th>Latest ARM reading</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SuperTrend (<code>supertrend</code>)</td>
+<td><strong>Weekly:</strong> DOWN, $292.11 stop; close 38.51% below. <strong>Monthly:</strong> DOWN, $384.71; 53.31% below. <strong>Daily:</strong> DOWN, $206.28; 12.92% below.</td>
+<td>All three tiers agree. Use the weekly signal for trend context and the daily line for timing.</td>
+</tr>
+<tr>
+<td>200-day SMA (<code>close_200_sma</code>)</td>
+<td><strong>$236.381</strong>, rising over the reported period</td>
+<td>Gives a long-term benchmark separate from the tactical trend line.</td>
+</tr>
+<tr>
+<td>RSI (<code>rsi</code>)</td>
+<td><strong>46.08</strong></td>
+<td>Momentum has recovered from near oversold, but remains below 50.</td>
+</tr>
+<tr>
+<td>ATR (<code>atr</code>)</td>
+<td><strong>$15.24</strong></td>
+<td>Helps distinguish a meaningful price move from ordinary daily noise and informs position sizing.</td>
+</tr>
+<tr>
+<td>OBV (<code>obv</code>)</td>
+<td>Rose on December 3; still below November 23</td>
+<td>Confirms participation on the latest up day, not yet across the rebound.</td>
+</tr>
+<tr>
+<td>TD-9 (<code>td_9</code>)</td>
+<td><strong>Weekly:</strong> −1 sell setup; <strong>monthly:</strong> +4 buy setup; <strong>daily:</strong> −3 sell setup</td>
+<td>Tracks whether either leg is nearing exhaustion. None has reached 9.</td>
+</tr>
+<tr>
+<td>Z-score (<code>z_score</code>)</td>
+<td><strong>Weekly:</strong> −1.23; <strong>monthly:</strong> −0.11; <strong>daily:</strong> +0.18</td>
+<td>Weekly weakness is visible, but no tier is statistically stretched by the ±2 rule.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentiment-analyst">Sentiment Analyst<a class="headerlink" href="#sentiment-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Overall Sentiment:</strong> <strong>Mildly Bearish</strong> (Score: 4.4/10)
+<strong>Confidence:</strong> Low</p>
+<h4 id="1-source-by-source-breakdown-arm-arm-holdings-plc-nms-2026-11-26-to-2026-12-03">1. Source-by-source breakdown — ARM (Arm Holdings plc, NMS), 2026-11-26 to 2026-12-03<a class="headerlink" href="#1-source-by-source-breakdown-arm-arm-holdings-plc-nms-2026-11-26-to-2026-12-03" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Yahoo Finance — unavailable.</strong> The news request failed with a <code>YFDataException</code>, and no configured vendor returned headlines. This is a coverage gap, not evidence that ARM had no news or that institutional sentiment was neutral. The articles discussed on StockTwits were not independently retrieved.</li>
+<li><strong>StockTwits — slightly bullish tags, more cautious discussion.</strong> Of 29 messages, 2 were tagged Bullish (6.9%), 1 Bearish (3.4%), and 26 were unlabeled (89.7%). The 67% bullish / 33% bearish split applies to only <strong>three</strong> tagged posts. One bullish tag was a conditional support setup on a promotional post (@BullBoardTrend); the other pushed back on Hunterbrook’s short-report strategy (@booboobeargimmy). The sole bearish-tagged post (@CasinoOptionSeller) highlighted questions about SoftBank-related revenue and development costs, while saying ARM disputes the interpretation. All 29 messages were posted on Dec. 3, roughly 16:32–23:24 UTC, so they show a reaction concentrated in hours, not sentiment across the full week. Repeated authors, bare cashtags, and link-only posts further limit the usable sample; unlabeled does not mean neutral.</li>
+<li><strong>Reddit — not collected.</strong> Collection was disabled for r/wallstreetbets, r/stocks, and r/investing. There is no basis to assess posting activity, sentiment, or engagement in those communities.</li>
+</ul>
+<h4 id="2-alignments-and-divergences">2. Alignments and divergences<a class="headerlink" href="#2-alignments-and-divergences" title="Permanent link">&para;</a></h4>
+<p>There is no independent cross-source comparison: both Yahoo Finance headlines and Reddit discussion are missing. Within StockTwits, the thin bullish tag split and dip-buying contrasted with the prominence of revenue-quality and valuation concerns in the message text. @chriswong twice described buying or adding on the drop (one participant, not two independent buyers), and @ace_of_king called ARM a buy in a multi-stock post. That pushback tempers the bearish tilt. The <strong>4.4/10</strong> score reflects the weight of the issues traders were discussing, not a bearish majority, a verified finding, or a full-week trend.</p>
+<h4 id="3-dominant-narrative-themes">3. Dominant narrative themes<a class="headerlink" href="#3-dominant-narrative-themes" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>SoftBank ties and quality of revenue.</strong> Multiple posts quoted or summarized Hunterbrook Media’s reporting and the accompanying disclosure that Hunterbrook Capital was short ARM and long a basket of comparable securities at publication. @BigBreakingWire cited $800 million in related-party revenue and $25 billion in share-backed borrowing in connection with SoftBank. Posters also questioned whether sister companies absorb development costs that benefit ARM. These figures and allegations are unverified here; repeated summaries are not independent corroboration, and the borrowing figure should not be read as confirmed ARM debt. The reported dispute by ARM is likewise a secondhand account, not a direct company response in this dataset.</li>
+<li><strong>AI spending versus cash royalties.</strong> In three posts, @openclassaction2 argued that design wins and AI capital spending do not guarantee end-customer device or server sales that generate cash royalties, questioning whether demand justifies ARM’s valuation. It was a recurring thesis from one author, not evidence of broad agreement.</li>
+<li><strong>Intraday volatility without clear positioning confirmation.</strong> @Manunitedstockman reported a move from $184 to $175 around 17:07 UTC; @GTA_Terminal later quoted about $181, up 4% at the time of its post. Users linked the drop to the short report, but neither the quotes nor that attribution are independently verified. @GTA_Terminal also flagged 3,706 Dec. 18 puts worth about $2.0 million, while describing the broader options flow (48,857 contracts, $28.7 million) as nearly evenly split. Buying, selling and hedging intent cannot be distinguished from the excerpt. Dec. 2 off-exchange volume was reported at 1.7 million shares, or 0.7× normal; that is not directional confirmation.</li>
+</ul>
+<h4 id="4-catalysts-and-risks">4. Catalysts and risks<a class="headerlink" href="#4-catalysts-and-risks" title="Permanent link">&para;</a></h4>
+<p>The most material potential catalyst is primary-source clarification of the scale and terms of SoftBank-linked transactions, who bears development costs, and whether any share-backed financing creates exposure relevant to ARM. Evidence of third-party device and server sales converting to royalties would address a separate valuation concern. Until those questions are better documented, further headlines could drive volatility in either direction. No upcoming ARM earnings, launch, or other corporate catalyst was confirmed in the supplied data. This is a low-confidence sentiment snapshot to weigh alongside filings, fundamentals, and verified market data, not a price forecast.</p>
+<h4 id="5-key-arm-sentiment-signals">5. Key ARM sentiment signals<a class="headerlink" href="#5-key-arm-sentiment-signals" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User-tagged sentiment</td>
+<td>Weak bullish skew</td>
+<td>StockTwits</td>
+<td>2 Bullish, 1 Bearish, 26 unlabeled; only 3 of 29 tagged</td>
+</tr>
+<tr>
+<td>Related-party revenue and cost questions</td>
+<td>Bearish narrative; unverified</td>
+<td>StockTwits</td>
+<td>Hunterbrook reporting and short disclosure circulated; one post relayed ARM’s disagreement</td>
+</tr>
+<tr>
+<td>End-demand and royalty conversion</td>
+<td>Cautious</td>
+<td>StockTwits</td>
+<td>Three posts by one author questioned whether designs and AI spending turn into cash royalties</td>
+</tr>
+<tr>
+<td>Reaction to the drop</td>
+<td>Bullish counter-signal</td>
+<td>StockTwits</td>
+<td>Same user twice posted about buying or adding; another called ARM a buy</td>
+</tr>
+<tr>
+<td>Options and off-exchange activity</td>
+<td>No clear directional signal</td>
+<td>StockTwits</td>
+<td>Reported Dec. 18 put trade stood out, but aggregate options flow was nearly even and Dec. 2 off-exchange volume was 0.7× normal</td>
+</tr>
+<tr>
+<td>Independent comparison</td>
+<td>Unavailable</td>
+<td>Yahoo Finance / Reddit</td>
+<td>News request failed; all three Reddit communities were skipped by configuration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="news-analyst">News Analyst<a class="headerlink" href="#news-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="arm-arm-holdings-plc-weekly-news-and-macro-brief">ARM (Arm Holdings plc) — Weekly news and macro brief<a class="headerlink" href="#arm-arm-holdings-plc-weekly-news-and-macro-brief" title="Permanent link">&para;</a></h4>
+<p><strong>As of December 3, 2026 | Coverage: November 26–December 3</strong></p>
+<p><strong>The key near-term risk for ARM is the December 9 Fed decision.</strong> The U.S. 10-year yield climbed back above 5%, and Polymarket puts a 25-basis-point hike at 95%. The Fed’s guidance on subsequent moves and the Treasury market’s reaction matter more for ARM than the expected hike alone. On the business side, reported use of AWS Graviton processors by Meta is a positive signal for adoption of ARM-based server CPUs, but it does not establish new royalty revenue.</p>
+<p>The dedicated ARM news feed was unavailable on repeat requests. That is a coverage gap, not evidence that no company news occurred. The available sources did not verify a fresh ARM filing, guidance change, or weekly price and volume move.</p>
+<h4 id="us-macro-higher-yields-ahead-of-the-fed">U.S. macro: Higher yields ahead of the Fed<a class="headerlink" href="#us-macro-higher-yields-ahead-of-the-fed" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Rates rose over the week.</strong> The <a href="https://fred.stlouisfed.org/series/DGS10">10-year Treasury yield</a> reached <strong>5.07% on December 2</strong>, up <strong>13 bp</strong> from 4.94% on November 27. The <a href="https://fred.stlouisfed.org/series/T10Y2Y">10-year minus 2-year spread</a> was still positive at <strong>+22 bp on December 3</strong>, versus +25 bp on November 27. Sustained higher yields put pressure on the valuation of future growth, even if demand for ARM-based chips holds up.</li>
+<li><strong>Core inflation is still above 3%, and the latest labor reading did not deteriorate.</strong> October <a href="https://fred.stlouisfed.org/series/PCEPILFE">core PCE</a> rose <strong>3.26% year over year</strong> and <strong>0.29% month over month</strong>, calculated from the index. <a href="https://fred.stlouisfed.org/series/UNRATE">Unemployment</a> fell to <strong>4.1% in October</strong> from 4.2% in September. The <a href="https://fred.stlouisfed.org/series/FEDFUNDS">effective federal funds rate</a> averaged <strong>3.88% in November</strong>, unchanged from October; that is the observed monthly average, not the policy target range.</li>
+<li><strong>Prediction markets favor a hike, but the outlook beyond December is less settled.</strong> Polymarket priced the December 9 meeting at <strong>95% for +25 bp</strong> (up 1.2 percentage points over the week, about $19.7 million traded), <strong>4% for +50 bp or more</strong>, and <strong>1% for no change</strong>. Its U.S. recession contracts showed <strong>2% by end-2026</strong> and <strong>36% by end-2027</strong>. The latter has a much longer horizon and far lower traded volume. These are contract prices, not official forecasts or a substitute for fed-funds futures.</li>
+</ul>
+<h4 id="sector-and-global-developments-relevant-to-arm">Sector and global developments relevant to ARM<a class="headerlink" href="#sector-and-global-developments-relevant-to-arm" title="Permanent link">&para;</a></h4>
+<p><strong>AWS provides the clearest business signal.</strong> <a href="https://finance.yahoo.com/technology/ai/articles/aws-ceo-meta-muse-runs-132812199.html">TIKR reported</a> that the AWS CEO said Meta’s Muse runs on “tens of millions of Graviton cores.” Graviton uses ARM architecture, so the report points to meaningful deployment scale. But cores in use are not newly shipped chips, and the headline establishes neither license terms nor royalty timing. The stronger evidence would be official AWS shipment or deployment disclosures paired with ARM commentary on royalty growth and chip mix. Separately, <a href="https://finance.yahoo.com/technology/articles/nvda-mu-why-bofa-sees-213633608.html">TipRanks reported</a> that Bank of America saw no slowdown in Nvidia and Micron demand. That supports broader chip sentiment, not a direct estimate of ARM’s server CPU royalties.</p>
+<p><strong>China chip policy remains a source of risk.</strong> <a href="https://finance.yahoo.com/markets/stocks/articles/us-equity-futures-fall-pre-135008358.html">MT Newswires highlighted</a> investor attention on Nvidia CEO Jensen Huang’s Senate hearing. Polymarket put the odds of Nvidia resuming China AI-chip shipments at <strong>15% by March 31, 2027</strong> (down 12.5 percentage points over the week) and <strong>46% by June 30</strong> (down 3 points). Those contracts concern Nvidia shipments, not ARM licensing or export rules. Official rule changes and disclosures from ARM or its licensees would be stronger evidence of a direct impact.</p>
+<p><strong>Cross-asset signals were mixed.</strong> <a href="https://finance.yahoo.com/markets/article/quantum-stocks-surge-as-encryption-risk-fears-grip-crypto-market-133048139.html">Yahoo Finance reported</a> a rally in quantum stocks alongside crypto weakness, not a broad signal for semiconductor demand. <a href="https://finance.yahoo.com/energy/articles/oil-rises-third-day-gulf-021317457.html">Reuters reported</a> that oil settled about <strong>$2 per barrel lower</strong> as the market weighed rising supply against Gulf shipping risks. A sustained oil reversal higher would matter for ARM mainly through inflation expectations and Treasury yields.</p>
+<h4 id="what-to-watch-next">What to watch next<a class="headerlink" href="#what-to-watch-next" title="Permanent link">&para;</a></h4>
+<p>Compare <strong>ARM against the PHLX Semiconductor Index (SOX)</strong> through the next U.S. jobs release and the December 9 decision. If firmer labor data or hawkish Fed guidance pushes yields higher and ARM moves with SOX, that would be consistent with a sector-wide repricing. If ARM diverges on meaningful volume, check company filings and customer disclosures before attributing the move to a new catalyst. Lower yields would ease valuation pressure, but a yield decline driven by worsening growth would not be an unqualified positive for ARM.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Latest evidence</th>
+<th>What to watch for ARM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>December 9 Fed decision</td>
+<td>Polymarket: 95% for +25 bp; 4% for +50 bp or more</td>
+<td>Compare the implied rate path in fed-funds futures before and after the decision; watch the 2- and 10-year yield reaction.</td>
+</tr>
+<tr>
+<td>U.S. yields, inflation, and labor</td>
+<td>10-year at 5.07% Dec. 2, up 13 bp from Nov. 27; October core PCE +3.26% YoY and unemployment 4.1%</td>
+<td>Use the next jobs and wage data to assess whether higher yields reflect inflation pressure or stronger growth.</td>
+</tr>
+<tr>
+<td>Cloud CPU adoption</td>
+<td>AWS CEO reportedly cited “tens of millions” of Graviton cores running Meta’s Muse</td>
+<td>Look for royalty-bearing chip shipment growth or ARM guidance; do not convert core counts into revenue.</td>
+</tr>
+<tr>
+<td>China chip policy</td>
+<td>Nvidia shipment-resumption odds: 15% by March 31 and 46% by June 30, 2027</td>
+<td>Track official export rules and licensee disclosures rather than treating Nvidia contract odds as direct ARM exposure.</td>
+</tr>
+<tr>
+<td>ARM-specific confirmation</td>
+<td>Dedicated news feed unavailable; no verified weekly price or volume move</td>
+<td>Check ARM investor relations, SEC filings, and relative performance versus SOX before assigning a company-specific explanation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fundamentals-analyst">Fundamentals Analyst<a class="headerlink" href="#fundamentals-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="arm-fundamental-report-december-3-2026">ARM fundamental report — December 3, 2026<a class="headerlink" href="#arm-fundamental-report-december-3-2026" title="Permanent link">&para;</a></h4>
+<p><strong>Arm Holdings plc | ARM | Nasdaq (NMS) | Technology / Semiconductors</strong></p>
+<p><strong>Bottom line:</strong> ARM’s latest quarterly revenue rose <strong>27.1% year over year</strong>, and cash reached <strong>$3.25 billion</strong>. But operating margin slipped to <strong>13.9%</strong>, net income fell <strong>45.4%</strong>, and standalone quarterly free cash flow fell <strong>68.5%</strong>. The first-half cash picture was stronger than the September quarter alone suggests. At roughly <strong>35× trailing sales and 58× vendor forward EPS</strong>, the key question is whether ARM can turn strong revenue growth into higher operating margins and more consistent cash generation.</p>
+<p><strong>Review scope:</strong> November 27–December 3, 2026. The SEC EDGAR statement extracts include facts filed through December 3; the latest financial period available is <strong>September 30, 2026 (Q2 FY2027)</strong>. ARM’s fiscal year ends March 31. The extracts identify reporting periods, not release dates, so they do not establish whether ARM published a filing or announcement during the review week. No insider transaction dated within the week appeared in the vendor feed.</p>
+<h4 id="business-profile">Business profile<a class="headerlink" href="#business-profile" title="Permanent link">&para;</a></h4>
+<p>ARM’s core business is licensing processor architectures, CPU designs and related semiconductor IP. Customers integrate that IP into chips used in smartphones, embedded devices, vehicles and cloud infrastructure. ARM earns license fees and typically receives royalties as customers ship chips using its IP. License timing can make quarterly revenue uneven; royalty growth depends on chip volumes, the IP customers adopt and contract economics.</p>
+<p>That model supports gross margins near 97%, but high gross margins do not guarantee operating leverage: product development and other operating costs still have to be covered. For ARM, the most useful revenue breakdown is <strong>royalties versus licensing</strong>, followed by royalty volumes and mix. The available extracts do not provide that split, customer or geographic concentration, or current guidance, so they cannot establish which products or markets drove the latest growth.</p>
+<h4 id="latest-results-revenue-growth-is-outpacing-operating-profit-growth">Latest results: revenue growth is outpacing operating profit growth<a class="headerlink" href="#latest-results-revenue-growth-is-outpacing-operating-profit-growth" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Revenue and gross profit:</strong> Q2 FY2027 revenue reached <strong>$1.443B</strong>, up <strong>27.1% YoY</strong> and <strong>11.9% sequentially</strong>. Gross profit rose <strong>26.7% YoY</strong> to <strong>$1.401B</strong>. Gross margin was <strong>97.1%</strong>, versus <strong>97.4%</strong> a year earlier.</li>
+<li><strong>Operating leverage:</strong> Operating income rose <strong>23.3% YoY</strong> to <strong>$201M</strong>. Operating margin recovered from <strong>7.1%</strong> in June to <strong>13.9%</strong> in September, but remained below <strong>14.4%</strong> a year earlier. Across the first half, revenue grew <strong>24.9%</strong> to <strong>$2.732B</strong>, while operating income rose just <strong>5.4%</strong> to <strong>$292M</strong>. Operating expenses, calculated as gross profit less operating income, absorbed <strong>$510M of the $525M</strong> increase in first-half gross profit. First-half operating margin fell to <strong>10.7% from 12.7%</strong>.</li>
+<li><strong>Net income:</strong> Quarterly net income fell to <strong>$130M from $238M</strong> a year earlier, and diluted EPS fell to <strong>$0.12 from $0.22</strong>; June-quarter EPS was <strong>$0.25</strong>. Net income was <strong>$71M below</strong> operating income this quarter, versus <strong>$75M above</strong> it a year ago. That <strong>$146M adverse swing below operating income</strong> explains how operating profit rose while net profit fell. The extracts do not identify the tax or non-operating items behind the swing. First-half net income still rose <strong>8.7%</strong> to <strong>$400M</strong>.</li>
+</ul>
+<h4 id="financial-history">Financial history<a class="headerlink" href="#financial-history" title="Permanent link">&para;</a></h4>
+<p>USD millions except margins and diluted EPS. Free cash flow (FCF) is operating cash flow less capital expenditure.</p>
+<table>
+<thead>
+<tr>
+<th>Fiscal year ended March 31</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">Gross margin</th>
+<th style="text-align: right;">Operating income (margin)</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Diluted EPS</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">Capex</th>
+<th style="text-align: right;">FCF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2022</td>
+<td style="text-align: right;">2,703</td>
+<td style="text-align: right;">95.2%</td>
+<td style="text-align: right;">633 (23.4%)</td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">$0.54</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">424</td>
+</tr>
+<tr>
+<td>FY2023</td>
+<td style="text-align: right;">2,679</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">671 (25.0%)</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">$0.51</td>
+<td style="text-align: right;">739</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">675</td>
+</tr>
+<tr>
+<td>FY2024</td>
+<td style="text-align: right;">3,233</td>
+<td style="text-align: right;">95.2%</td>
+<td style="text-align: right;">111 (3.4%)</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">$0.29</td>
+<td style="text-align: right;">1,090</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">998</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td style="text-align: right;">4,007</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">831 (20.7%)</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">$0.75</td>
+<td style="text-align: right;">397</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">178</td>
+</tr>
+<tr>
+<td>FY2026</td>
+<td style="text-align: right;">4,920</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">900 (18.3%)</td>
+<td style="text-align: right;">904</td>
+<td style="text-align: right;">$0.85</td>
+<td style="text-align: right;">1,524</td>
+<td style="text-align: right;">545</td>
+<td style="text-align: right;">979</td>
+</tr>
+</tbody>
+</table>
+<p>FY2026 revenue rose <strong>22.8%</strong>, but operating income rose only <strong>8.3%</strong>, as operating expenses grew <strong>27.6%</strong>. Cash generation rebounded sharply from FY2025 even as capex rose from <strong>$219M to $545M</strong>, or from <strong>5.5% to 11.1% of revenue</strong>. FY2026 FCF of <strong>$979M</strong> was still slightly below FY2024’s <strong>$998M</strong>, despite much higher revenue. That history argues against extrapolating any one quarter’s cash conversion.</p>
+<h4 id="cash-flow-and-balance-sheet">Cash flow and balance sheet<a class="headerlink" href="#cash-flow-and-balance-sheet" title="Permanent link">&para;</a></h4>
+<p><strong>First-half cash flow improved, but most of the cash was generated in June.</strong> Through September, operating cash flow rose to <strong>$1.109B from $899M</strong>, and capex fell to <strong>$269M from $292M</strong>. First-half FCF consequently rose <strong>38.4% to $840M</strong>. September-quarter figures, calculated by subtracting the June quarter from the six-month totals, tell a different story: operating cash flow fell to <strong>$207M from $567M</strong> YoY, and FCF fell to <strong>$135M from $429M</strong>. The June quarter accounted for <strong>$705M</strong>, or <strong>84%</strong>, of first-half FCF. Working-capital and collections detail is needed to distinguish timing from a deterioration in cash conversion.</p>
+<p><strong>Liquidity is strong.</strong> September cash and equivalents were <strong>$3.251B</strong>, up <strong>29.1% YoY</strong>. ARM reported <strong>$11.414B</strong> in assets, <strong>$2.326B</strong> in liabilities and <strong>$9.088B</strong> in equity. Current assets of <strong>$6.178B</strong> covered current liabilities of <strong>$973M</strong> by <strong>6.35×</strong>, up from <strong>5.25×</strong> in June, mainly because current liabilities fell. The vendor reports debt-to-equity of <strong>5.5%</strong>; the balance-sheet extract does not separately detail debt and leases, so it does not support a precise net-cash calculation.</p>
+<h4 id="valuation-and-insider-activity">Valuation and insider activity<a class="headerlink" href="#valuation-and-insider-activity" title="Permanent link">&para;</a></h4>
+<p>The vendor reports a <strong>$192.2B market cap</strong>, <strong>195.3× trailing P/E</strong>, <strong>58.0× forward P/E</strong>, and <strong>21.2× book value</strong>, with no dividend yield. The reported earnings multiples imply a reference price of about <strong>$179.63</strong>, not a verified December 3 quote. Vendor forward EPS of <strong>$3.09</strong> is <strong>3.36×</strong> trailing EPS of <strong>$0.92</strong>, but the forward period and adjustment basis are unspecified. That gap should not be read as like-for-like earnings growth. At the same reference price, a <strong>20% cut</strong> to the forward EPS estimate would raise the forward multiple to <strong>72.6×</strong>.</p>
+<p>The filing-based trailing figures are <strong>$5.464B in revenue</strong>, <strong>$915M in operating income</strong> (<strong>16.75% margin</strong>) and <strong>$936M in net income</strong>. They imply <strong>35.2× sales</strong> and about <strong>205× aggregate net income</strong> at the vendor market cap; the latter is a cross-check, not the same calculation as the vendor’s per-share P/E. Statement-derived trailing FCF was <strong>$1.212B</strong> (<strong>$1.734B</strong> operating cash flow less <strong>$522M</strong> capex), versus the vendor’s <strong>$1.137B</strong>. The data do not explain the difference, but either figure puts the trailing FCF yield at only <strong>0.59%–0.63%</strong>.</p>
+<p><strong>Insiders:</strong> The latest labeled sales were CFO <strong>Jason Child</strong> selling <strong>10,400 shares at $189.73</strong> on <strong>November 19</strong> and officer <strong>Richard Grisenthwaite</strong> selling <strong>5,762 shares at $180.40</strong> on <strong>November 17</strong>, totaling approximately <strong>$3.01M</strong>. Both were outside the review week. Child also sold 10,400 shares in each of August and September. The feed shows no explicitly labeled open-market buys; awards and unclassified entries are not evidence of buying. The feed does not establish whether the sales were prearranged or how much of each insider’s holdings they represented.</p>
+<h4 id="what-to-verify-before-acting-on-arm">What to verify before acting on ARM<a class="headerlink" href="#what-to-verify-before-acting-on-arm" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Look for operating leverage, not just another revenue beat.</strong> Check whether royalty growth is broad-based and whether operating margin improves from <strong>13.9%</strong> toward the <strong>18.3% FY2026</strong> level. Another strong sales quarter without margin improvement would weaken the earnings case at the current valuation.</li>
+<li><strong>Reconcile earnings and cash in the next ARM filing.</strong> Look for the drivers of the <strong>$146M below-operating-income swing</strong>, plus receivables, collections, capex and stock-based compensation. A recovery from <strong>$135M quarterly FCF</strong> backed by recurring operating cash would carry more weight than a rebound caused only by lower capex.</li>
+<li><strong>Verify the live quote and the basis of forward EPS.</strong> Check the forecast period, GAAP versus adjusted treatment, and recent estimate revisions before using <strong>58×</strong> as a valuation anchor. The trailing cash yield leaves little cushion if estimates fall.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>ARM metric</th>
+<th>Latest evidence</th>
+<th>What matters next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue growth</td>
+<td>Q2 FY2027 <strong>$1.443B</strong>, <strong>+27.1% YoY</strong></td>
+<td>Separate recurring royalty growth from license timing.</td>
+</tr>
+<tr>
+<td>Operating leverage</td>
+<td>Q2 margin <strong>13.9%</strong> vs. <strong>14.4%</strong> a year earlier; first-half margin <strong>10.7%</strong></td>
+<td>Watch whether incremental sales translate into higher margins.</td>
+</tr>
+<tr>
+<td>Earnings quality</td>
+<td>Net income <strong>$130M</strong> vs. <strong>$238M</strong>; <strong>$146M</strong> adverse swing below operating income</td>
+<td>Identify recurring versus one-off tax and non-operating effects.</td>
+</tr>
+<tr>
+<td>Cash conversion</td>
+<td>First-half FCF <strong>$840M</strong>, <strong>+38.4% YoY</strong>; September-quarter FCF <strong>$135M</strong>, <strong>−68.5% YoY</strong></td>
+<td>Confirm that operating cash generation improves beyond the June quarter.</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td><strong>$3.251B</strong> cash; <strong>6.35×</strong> current ratio</td>
+<td>Near-term liquidity is strong; verify debt and lease details separately.</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td><strong>35.2×</strong> trailing sales; <strong>58.0×</strong> vendor forward EPS; <strong>0.59%–0.63%</strong> trailing FCF yield</td>
+<td>Confirm the quote and estimate basis; monitor downward revisions.</td>
+</tr>
+<tr>
+<td>Insider activity</td>
+<td>No in-week transaction in the feed; latest labeled sales totaling <strong>$3.01M</strong> on Nov. 17 and 19</td>
+<td>Verify sale-plan and holdings context before drawing a directional conclusion.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii-research-team-decision">II. Research Team Decision<a class="headerlink" href="#ii-research-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="bull-researcher">Bull Researcher<a class="headerlink" href="#bull-researcher" title="Permanent link">&para;</a></h3>
+<p>Bull Analyst: <strong>My opening position: At the December 3 close of $179.63, I’d start small in ARM and make it earn a larger position.</strong> I’m not calling the rebound a trend reversal or arguing the stock is cheap. I’m betting that a processor architecture entrenched in mobile can generate meaningful royalties in more markets.</p>
+<p>ARM can license processor IP across customers and earn royalties as they ship chips, without having to manufacture those chips itself. Its established software and design ecosystem makes switching architectures costly, while servers, cars, and embedded devices give ARM room to grow. The AWS CEO reportedly said Meta’s Muse runs on “tens of millions” of ARM-based Graviton cores. That’s stronger evidence of adoption than a design win: the processors are in use. It doesn’t tell us how many new chips shipped or what ARM earned. The next proof point is royalty growth from independent customers, alongside clear disclosures on the terms of SoftBank-linked transactions and who bears development costs. The available reporting doesn’t settle those questions either way.</p>
+<p><strong>If the bear points to weak cash conversion, I’d grant the concern but push back on extrapolating one quarter.</strong> Q2 FY2027 revenue rose 27.1% to $1.443 billion and operating income rose 23.3%, even as operating margin slipped to 13.9% from 14.4% and net income fell 45.4%. Quarterly free cash flow dropped to $135 million, but first-half free cash flow rose 38.4% to $840 million. June accounted for 84% of that first-half cash, so the stronger figure doesn’t prove durable conversion either. At a 97.1% gross margin, there’s room for more revenue to reach operating profit if expenses grow more slowly. The $3.25 billion cash balance gives ARM room to invest while it proves that out.</p>
+<p><strong>Valuation is the toughest objection.</strong> At roughly 35× trailing sales, 58× vendor forward EPS on an unspecified basis, and a 0.6% trailing free-cash-flow yield, one good year won’t justify the price. But consider what operating leverage could do: 20% growth from the $5.46 billion trailing sales base would put revenue near $6.56 billion. A return to FY2026’s 18.3% operating margin would lift operating income to about $1.20 billion, roughly 31% above the trailing figure. That’s an illustration, not guidance. The investment case is that independent royalty growth can sustain that kind of progress for several years, not that one margin recovery makes ARM cheap.</p>
+<p>I’d keep the starter position small with daily, weekly, and monthly trend signals still down and the December 9 Fed decision ahead. A daily close above $185.87 with stronger volume participation would improve the timing; <strong>third-party royalty growth, recovering margins, and more consistent cash generation</strong> are what would make me add meaningfully to ARM.</p>
+<p>So here’s my question for the bear: Is your objection that ARM won’t convert adoption into recurring cash flow, or that even if it does, today’s price already assumes too much? The first is a business debate. The second is the harder one for the bull to win.
+Bull Analyst: <strong>If 13.9% is ARM’s lasting operating margin, I’d pay about $80 a share, not $179.63.</strong> Your first-year math is right: 20% sales growth takes ARM to about $6.56 billion in revenue, but at that margin it produces roughly $912 million in operating profit—essentially flat against $915 million trailing. Buying fewer shares doesn’t improve that trade.</p>
+<p>To put a price on it, I gave ARM 20% annual sales growth for a full decade, held the margin at 13.9%, assumed free cash flow matched operating profit, and used a 40× year-ten free-cash-flow exit multiple. Discounting the interim cash flows and the exit at 10% gives about $85 billion, or <strong>$80 per share</strong> on roughly 1.07 billion shares, before any separate net-cash adjustment or dilution. That’s a generous test, not a downside target. Even an immediate return to FY2026’s 18.3% margin only gets me to about $105 under the same assumptions.</p>
+<p>Where I push back is on what the cash history tells us. From FY2024 to FY2026, <strong>operating cash flow rose $434 million; capex rose $453 million.</strong> That’s why free cash flow went sideways. It doesn’t prove the extra spending will pay off, and the fact that operating expenses absorbed $510 million of the $525 million first-half gross-profit gain is a real warning. But growing operating cash that gets reinvested is different from a business that can’t generate more operating cash.</p>
+<p>Graviton is why I wouldn’t assume flat margins are inevitable. You’re right that a cloud customer can design more of its own chip and change how much ARM earns. But the reported use by Meta is evidence that ARM’s architecture can support production workloads at scale outside mobile. The same IP and software ecosystem can serve more customers without ARM manufacturing the chips. That gives ARM a path to operating leverage <strong>if</strong> independent royalty growth starts outrunning development costs; installed cores don’t prove it has.</p>
+<p>At $179.63, the case for a starter is the upside path, not the flat-margin one. In the same model, a decade of 25% sales growth and a gradual climb back to the 25% margin ARM earned in FY2023 gives roughly <strong>$207 per share</strong>. The latest quarter’s 27.1% growth makes that pace worth examining, not extrapolating. And $207 under favorable assumptions isn’t a wide cushion. <strong>I’d keep ARM a speculative starter at most</strong> and add only when independent royalties are lifting margins and generating steadier cash after capex, with clearer disclosure on SoftBank-linked terms and development costs. A close above $185.87 might improve the entry timing. It wouldn’t lower that bar.
+Bull Analyst: You’re right about the 30× test. <strong>The bull case for ARM at $179.63 has to rest on more cash, not on someone paying 40× for it in ten years.</strong> Keep the 10% discount rate and the first nine years of cash flows unchanged: at a 30× exit, ARM needs about <strong>$14.4 billion of year-ten free cash flow</strong> just to support the December 3 price, and closer to $17 billion to get back to the $207 valuation. On roughly $51 billion in sales, those are cash margins of about 28% and 33%, versus 22% trailing. And 30× is still a demanding exit multiple.</p>
+<p>Where I’d push back is on what ARM’s cost base can do as royalties scale. From June to September, ARM added <strong>$110 million of operating profit on $154 million of additional revenue</strong>. That doesn’t erase your first-half point: expenses absorbed $510 million of the $525 million gross-profit gain, September’s margin was still down year over year, and license timing could explain some of the sequential improvement. But with first-half revenue up 24.9% and gross margins near 97%, there’s a meaningful opportunity if recurring royalty dollars grow faster than development costs. The $3.25 billion cash balance gives ARM room to invest while it proves that out; it doesn’t give buyers a valuation cushion.</p>
+<p>On Graviton, I agree that more in-house chip design can change how much ARM earns per chip. The bullish point is that customers can design their own chips <strong>and still license ARM’s architecture</strong>. The established software ecosystem makes that architecture useful across customers without ARM having to manufacture their chips. Reported Graviton use makes large-scale server adoption more credible. It tells us nothing about what ARM collected. Paid chip volumes, royalty mix, and the economics of independent customers are the evidence that would move my valuation.</p>
+<p><strong>I’d revise my starter call: no fresh ARM position at $179.63 on the evidence we have.</strong> I’d buy before ARM reaches mature margins if several quarters show independent royalties lifting operating margins and producing steadier cash after capex, with clearer disclosure on SoftBank-linked terms and who funds development. The price at that point still has to leave room for a miss. A close above $185.87 would help with timing; it wouldn’t make the cash-flow case.
+Bull Analyst: <strong>I’d still pass on ARM at the December 3 close of $179.63. But custom silicon is a reason to stay interested, not just a risk to what ARM earns per chip.</strong> A cloud customer can design its own CPU, keep access to ARM’s software ecosystem, and still ship royalty-bearing chips under an architecture license. More shipments can outweigh a lower royalty per chip without ARM having to manufacture anything. Reported Graviton use makes that route into servers more credible. It doesn’t tell us how many new chips shipped or what ARM collected.</p>
+<p>Your first-half cost figure is the right warning, but the year-over-year comparison improved within the half. June operating income fell about <strong>$23 million</strong> year over year; September’s rose about <strong>$38 million</strong> on roughly <strong>$308 million</strong> of added sales. That’s only about 12 cents of operating profit per incremental sales dollar, and September’s operating margin still slipped to 13.9% from 14.4%. So I wouldn’t call it sustained operating leverage. But at a 97.1% gross margin, ARM has room to turn more sales into profit if recurring royalties start growing faster than development costs.</p>
+<p>Your <strong>$154 sensitivity</strong> stands. At a 25× exit and a 10% discount rate, holding the first nine years of cash flows fixed, ARM would need roughly <strong>$17.2 billion in year-ten free cash flow</strong> to justify $179.63—about 34% of the modeled $51 billion in sales. Free cash flow isn’t capped at operating profit: trailing FCF was $1.21 billion against $915 million of operating income. But with June generating 84% of first-half FCF, I wouldn’t extrapolate that conversion without a clearer view of collections, capex, and dilution.</p>
+<p><strong>I’d buy ARM before margins fully recover</strong> if several quarters show independent royalty growth—not just license timing—lifting operating margins toward FY2026’s 18.3% and producing steadier free cash flow per diluted share. I’d also want clearer disclosure on SoftBank-linked terms and who funds development. Then the price still has to work if the recovery takes longer and the exit multiple is 25× or lower. A close above $185.87 would improve the chart, not what I’d pay.
+Bull Analyst: <strong>I agree that getting back to an 18.3% operating margin wouldn’t make ARM a buy at $179.63. Where I’m still bullish is that custom silicon can bring ARM royalties on workloads it wasn’t earning from before.</strong> If a hyperscaler replaces an x86 server chip with its own ARM-based CPU, even an architecture-only royalty can be new revenue for ARM. If it replaces a chip that already paid ARM a higher royalty, volume has to make up the difference. ARM’s advantage is that customers can design their own CPUs without leaving its software ecosystem. Reported Graviton use makes that route credible at scale; it doesn’t tell us which chips were displaced or what ARM collected.</p>
+<p>Your 25× exit test makes the cash hurdle clear. At <strong>$12.3 billion in year-ten free cash flow</strong>, keeping the original interim cash flows and 10% discount rate, the model gives roughly <strong>$134 per share</strong>. And that still assumes a decade of 25% sales growth. At $16.8 billion in year-ten free cash flow, roughly $4 billion more in <em>present value</em> from the first nine years would bridge the gap to $179.63. That’s why earlier cash generation matters, but it would only get ARM to fair value under already demanding assumptions—not give buyers a cushion.</p>
+<p>The opportunity is that September revenue grew <strong>27.1% at a 97.1% gross margin</strong>. If recurring royalties grow faster than development and support costs, more of that growth can reach operating profit. The evidence hasn’t caught up: only <strong>$15 million of the $525 million</strong> first-half gross-profit increase reached operating income, and June generated 84% of first-half free cash flow. I wouldn’t treat the trailing 1.32× cash-conversion ratio as durable on that record.</p>
+<p><strong>I’d keep ARM high on my buy list, but I wouldn’t open a position at the December 3 close.</strong> I’d buy before margins fully recover if filings show that royalties from independent chip shipments are lifting margins and free cash flow per diluted share, with clearer disclosure on SoftBank-linked terms and who pays for development. Then I’d want an entry price that still works if the recovery takes longer and the exit multiple is 25× or lower. A close above $185.87 wouldn’t change what I’d pay.</p>
+<h3 id="bear-researcher">Bear Researcher<a class="headerlink" href="#bear-researcher" title="Permanent link">&para;</a></h3>
+<p>Bear Analyst: <strong>It’s the price. ARM can turn adoption into recurring royalties and still disappoint shareholders who buy at the December 3 close of $179.63.</strong> I’d pass on the starter position. Buying less limits the dollars at risk; it doesn’t improve the return from that entry price.</p>
+<p>Give ARM your 20% sales growth. At $6.56 billion in revenue and an 18.3% operating margin, your $1.20 billion operating-profit estimate checks out. But apply September’s 13.9% margin to those same sales and you get about $912 million—essentially flat against the $915 million trailing figure. That’s not a forecast; it shows how much the earnings case depends on margin recovery, not just adoption. And at a $192.2 billion market cap, ARM still trades at roughly <strong>29× that higher sales figure</strong>. I agree one good year was never your thesis. My objection is that the price leaves little room for those good years to arrive late.</p>
+<p>I also agree that one weak cash quarter doesn’t settle it. First-half free cash flow rose 38.4% to $840 million. The more telling figure is that operating expenses absorbed <strong>$510 million of the $525 million increase in first-half gross profit</strong>. And FY2026 free cash flow was slightly below FY2024’s despite about 52% more revenue. The $3.25 billion cash balance gives ARM room to invest; it doesn’t make a roughly 0.6% trailing free-cash-flow yield more attractive.</p>
+<p>On Graviton, I’ll grant you that reported use is stronger evidence than a design win. But installed cores don’t tell us how many new royalty-bearing chips shipped or what ARM collected. A cloud customer can stick with ARM’s architecture while designing more of the chip itself. The architecture can gain share without ARM capturing as much of the economics as investors expect. I’d want filings to show growth in third-party royalties and clarify SoftBank-linked terms and who bears development costs. I don’t need the unverified short-report claims to make the bear case.</p>
+<p>A close above $185.87 would strengthen the rebound, not answer the valuation question. And with the 10-year Treasury yield hitting 5.07% ahead of the December 9 Fed decision, hawkish guidance could compress ARM’s multiple without a revenue miss. <strong>I’d revisit ARM when third-party royalty growth translates into higher margins and steadier cash flow, or when the price leaves more room for a delay.</strong> My question back: If you keep your 20% sales-growth assumption but drop the margin recovery, what price would you pay for ARM?
+Bear Analyst: <strong>I’d still pass on ARM at $179.63. Your $207 scenario shows how much can go right with the business without making the stock a good buy at the December 3 close.</strong></p>
+<p>Give ARM ten years of 25% annual sales growth, a climb to a 25% operating margin, and dollar-for-dollar conversion of operating profit into free cash flow. That gets you to about $51 billion in sales and $12.7 billion in year-ten free cash flow. At your 10% discount rate, <strong>about $183 of the $207 per share comes from the 40× exit multiple.</strong> Change only that multiple to 30× and the modeled value falls to <strong>about $161 per share</strong>. Even if ARM hits every operating assumption, you need roughly a 34× exit to justify today’s price. Meanwhile, your $105 scenario already gives ARM a decade of 20% growth and a recovery to an 18.3% margin. That’s not a business failure.</p>
+<p>I’ll grant the capex point. From FY2024 to FY2026, operating cash flow rose $434 million while capex rose $453 million. Flat free cash flow doesn’t prove ARM can’t generate more cash; it puts the burden on ARM to show what that extra spending earns. And there’s a separate hurdle before you even get to capex: operating expenses absorbed <strong>$510 million of the $525 million</strong> increase in first-half gross profit. The 25% margin ARM earned in FY2023 came on $2.68 billion in sales. It’s a useful precedent, not evidence that margins are heading back there as ARM scales.</p>
+<p>Graviton is good evidence that ARM’s architecture can handle production workloads outside mobile. But a cloud customer can stay on that architecture and do more of the chip design itself. Deployed cores don’t tell us how many new royalty-bearing chips shipped, what ARM earned per chip, or whether those royalties are growing faster than development costs.</p>
+<p><strong>The evidence you’d require before adding is what I’d require before buying ARM:</strong> third-party royalties lifting operating margins and producing steadier cash after capex, with clearer disclosure on SoftBank-linked terms and who bears development costs. A close above $185.87 would strengthen the rebound case. It wouldn’t fix the valuation. I’d wait for that operating evidence or a price that works under less demanding assumptions.
+Bear Analyst: <strong>I agree with dropping the starter. At the December 3 close of $179.63, I’d pass on ARM.</strong> Your revised math shows that even a return to ARM’s old 25% operating margin isn’t enough under your original cash-conversion assumption. On roughly $51 billion in year-ten sales, that margin produces about $12.7 billion in operating profit, leaving a $1.7 billion gap to the $14.4 billion in free cash flow you need. And even if ARM delivers that $14.4 billion—nearly 12× trailing free cash flow—changing only the exit multiple from 30× to 25× takes the modeled value to about <strong>$154 per share</strong>. That’s a sensitivity test, not a price target. The point is that ARM can hit the cash hurdle and still fall short on valuation.</p>
+<p>The $110 million sequential gain in operating profit on $154 million of added sales is worth noticing. But over those same quarters, free cash flow went from $705 million to $135 million. First-half free cash flow still rose 38.4% year over year, so I wouldn’t call that a lasting deterioration. The more telling comparison is that only <strong>$15 million of the $525 million year-over-year increase in first-half gross profit</strong> reached operating income. Before extrapolating September’s leverage, I’d want several quarters showing that recurring royalties are growing faster than development costs and that the resulting profit is turning into cash after capex.</p>
+<p>On Graviton, I’ll grant that reported use at scale makes ARM’s server opportunity more credible. But a customer can stay with ARM’s architecture without licensing more of its CPU designs. The question is how much ARM earns on new chip shipments, not how many cores are already running. I’d look for royalty growth from independent customers, separate from license timing, alongside clearer disclosure on SoftBank-linked terms and who pays for development.</p>
+<p>I don’t need ARM to reach a 28% cash margin before buying. <strong>I do need evidence it’s moving in that direction and a price that still works if it gets there late—or never gets there at all.</strong> A close above $185.87 would strengthen the rebound, not the investment case.
+Bear Analyst: <strong>I’d pass on ARM at the December 3 close of $179.63.</strong> A return to FY2026’s 18.3% operating margin would be real progress. Your own model shows why it wouldn’t be enough at this price.</p>
+<p>Give ARM the full decade of 25% annual sales growth, to roughly $51 billion. At an 18.3% margin, that produces about $9.3 billion in year-ten operating profit. I’ll grant your point that free cash flow can exceed operating profit: apply ARM’s trailing cash conversion of about 1.32× and you get <strong>$12.3 billion in year-ten free cash flow</strong>. That’s still nearly $5 billion short of the $17.2 billion needed at a 25× exit and a 10% discount rate, holding the first nine years of cash flows fixed. Even a 25% operating margin at that same conversion rate gets you to about $16.8 billion—close to justifying the price, not to leaving a cushion.</p>
+<p>On custom silicon, I agree that more shipments can outweigh a lower royalty per chip. But a hyperscaler can stay in ARM’s ecosystem while licensing less of its CPU design IP. Whether that’s a net win depends on what those chips displace, what ARM collects on new shipments, and what it spends to support them. Reported Graviton use makes server adoption more credible; it doesn’t settle those economics. And September’s roughly 12 cents of operating profit per additional sales dollar was still below the prior-year margin of 14.4%. Better than June, yes. Evidence of sustained operating leverage, no.</p>
+<p>I wouldn’t wait for ARM to reach mature margins either. I’d wait for filings that show independent royalty growth lifting both operating margins and free cash flow per diluted share, with clearer disclosure on SoftBank-linked terms and who funds development. <strong>If the evidence supports a return to 18.3% but not a path to substantially better cash generation, I’d need a lower entry price.</strong> A close above $185.87 wouldn’t change that.
+Bear Analyst: <strong>I’d pass on ARM at the December 3 close of $179.63.</strong> I agree that custom silicon can bring ARM royalties it wasn’t earning before. The problem is that ARM can win those workloads, grow rapidly, and still fall short of what buyers are paying for.</p>
+<p>An architecture royalty on a chip that replaces x86 is new revenue for ARM. But the software ecosystem can keep a hyperscaler on ARM’s architecture without protecting how much ARM earns per chip. Reported Graviton use makes server adoption at scale credible. It doesn’t tell us what those chips displaced, how many new royalty-bearing chips shipped, or how much ARM collected.</p>
+<p><strong>Your $134 valuation is already a good outcome for the business.</strong> It gives ARM a decade of 25% annual sales growth, an 18.3% operating margin, and free cash flow at 1.32× operating profit. At 20% growth instead—still a strong decade—year-ten sales reach about $34 billion rather than $51 billion. At the same margin and cash conversion, that’s roughly $8.2 billion in year-ten free cash flow. Keep the 25× exit, the 10% discount rate, and even the original first nine years of cash flows, and the modeled value falls to the <strong>mid-$90s per share</strong>. That’s a sensitivity, not a price target, and it gives ARM full credit for the stronger early cash flows.</p>
+<p>You’re right that more cash upfront would help. But first-half revenue rose 24.9% while operating margin fell from 12.7% to 10.7%. First-half free cash flow rose 38.4%, but June generated 84% of it. That’s not proof of deteriorating cash generation; it’s too uneven a record to assume the trailing conversion rate will hold for a decade.</p>
+<p>I’d reconsider ARM before margins fully recover if several quarters show independent royalties lifting operating margins and free cash flow per diluted share, with clearer disclosure on SoftBank-linked terms and who funds development. <strong>I’d still need a price that works if growth slows or the market pays less than 25× at exit.</strong> A close above $185.87 would strengthen the rebound. It wouldn’t clear either hurdle.</p>
+<h3 id="research-manager">Research Manager<a class="headerlink" href="#research-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Recommendation</strong>: Sell</p>
+<p><strong>Rationale</strong>: ARM can earn new royalties when a customer's custom server chip replaces an x86 chip. Reported Graviton use makes that opportunity credible, but it doesn't tell us how many new royalty-bearing chips shipped or what ARM earned per chip. A 97.1% gross margin leaves room for profit to grow faster than sales, yet only $15 million of the $525 million first-half increase in gross profit reached operating income. First-half free cash flow rose 38.4%, but June supplied 84% of it.</p>
+<p>Price decides the call at the December 3 close of $179.63. Give ARM ten years of 25% annual sales growth, an operating margin rising to 25%, and free cash flow matching operating profit. At a 10% discount rate, that scenario is worth about $207 per share with a 40× terminal free-cash-flow multiple, but only $161 at 30×. That's a sensitivity, not a price target: even exceptional operating results can leave ARM below the entry price unless investors still pay a high multiple a decade from now.</p>
+<p><strong>Strategic Actions</strong>: Target 0× a standard ARM long allocation at the reference price: exit an existing long or stay flat. A close above $185.87 would improve the chart, not justify a starter. Review each filing for several quarters of independent royalty growth—not just license timing—lifting operating margins toward 18.3% and producing sustained gains in free cash flow per diluted share. Look for disclosure of SoftBank-linked terms and who funds development. Consider a starter of at most 0.25× a standard allocation only when those economics are clearer and the price leaves a cushion under slower growth, delayed margin recovery, and a terminal free-cash-flow multiple of 25× or less.</p>
+<h2 id="iii-trading-team-plan">III. Trading Team Plan<a class="headerlink" href="#iii-trading-team-plan" title="Permanent link">&para;</a></h2>
+<h3 id="trader">Trader<a class="headerlink" href="#trader" title="Permanent link">&para;</a></h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: At ARM’s December 3 reference close of $179.63, the valuation offers little cushion: even the plan’s optimistic growth and margin scenario gives about $161 per share at a 30× terminal free-cash-flow multiple versus $207 at 40×. Daily, weekly, and monthly SuperTrend remain down, with the daily line at $206.28. A close above $185.87 would strengthen the rebound, but that checkpoint is less than half the $15.24 daily ATR above the reference close and would not by itself justify buying back. Exit any existing ARM long rather than waiting for a breakdown; this is not a short entry and requires no new stop-loss.</p>
+<p><strong>Entry Price</strong>: not provided</p>
+<p><strong>Stop Loss</strong>: not provided</p>
+<p><strong>Position Sizing</strong>: Target 0× a standard ARM long allocation. Sell 100% of any existing ARM long; if already flat, stay flat. Do not initiate a short.</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h2 id="iv-risk-management-team-decision">IV. Risk Management Team Decision<a class="headerlink" href="#iv-risk-management-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="aggressive-analyst">Aggressive Analyst<a class="headerlink" href="#aggressive-analyst" title="Permanent link">&para;</a></h3>
+<p>Aggressive Analyst: I’d sell ARM into the rebound. The aggressive move is to risk missing another rally rather than commit capital to a trade that needs both strong execution and a premium valuation. At the December 3 reference close of $179.63, the plan’s optimistic growth and margin assumptions imply about $161 per share at 30× terminal free cash flow, roughly 10% below the close. The same assumptions get you to $207, about 15% upside, at 40×. Those aren’t price bounds. They show that ARM can deliver on the optimistic operating assumptions and the stock can still disappoint.</p>
+<p>The best reason to hold is that the growth is real: quarterly revenue rose 27.1%, first-half free cash flow rose 38.4%, and Meta’s reported use of AWS Graviton is encouraging. But deployment doesn’t establish incremental royalties. The latest quarterly operating margin slipped to 13.9% from 14.4% a year earlier, and quarterly free cash flow fell 68.5%. At roughly 35× trailing sales, I’d want clearer evidence that growth is translating into repeatable cash generation. I wouldn’t make the trade on the mildly bearish social read, either: the StockTwits sample was thin, and the SoftBank-related claims circulating there remain unverified.</p>
+<p>Why wait for a breakdown? ARM has already rebounded about 18% from its November 20 close, yet daily, weekly, and monthly SuperTrend are still down. A close above $185.87 would strengthen the rebound, but that level is only $6.24 above the reference close, less than half the $15.24 daily ATR. The daily SuperTrend line was still at $206.28. And with the 10-year Treasury yield at 5.07% on December 2, the risk heading into the December 9 Fed decision is how guidance moves yields, not just whether the widely expected hike happens. A favorable reaction could send ARM higher. I’d take the risk of missing that move and reconsider if a lower price or stronger royalty and margin evidence improves the payoff.</p>
+<p>Sell 100% of any existing ARM long, targeting 0× a standard ARM long allocation. If you’re already flat, stay flat. Do not initiate a short or add a new stop-loss.
+Aggressive Analyst: I’d sell ARM into the rebound. I’d rather risk buying it back higher on better evidence than keep paying a premium for growth that hasn’t consistently translated into cash.</p>
+<p>Neutral, your 0.25× cap cuts the dollars at risk, but being able to absorb a gap doesn’t make it a risk worth taking. At the December 3 reference close of $179.63, the same optimistic growth and margin assumptions give about $161 at 30× terminal free cash flow and $207 at 40×. That’s roughly 10% below and 15% above the close. Those aren’t price bounds or odds; the point is that ARM can deliver on the operating assumptions and still disappoint shareholders. At 35× trailing sales and a roughly 0.6% trailing free-cash-flow yield, I’d free up the whole allocation rather than keep a small position or swap it for another expensive chip stock.</p>
+<p>I agree with both of you that September’s 68.5% free-cash-flow decline isn’t proof of a lasting problem. Quarterly revenue grew 27.1%, and first-half free cash flow rose 38.4%, with June producing 84% of it. Collections timing could explain some of that swing, but it doesn’t erase the drop in operating margin from 14.4% to 13.9%. Reported Graviton adoption is a real reason to keep watching ARM: if deployments translate into royalty-bearing shipments, there’s upside worth pursuing. We don’t have evidence of those incremental royalties yet, and the thin StockTwits sample and unverified SoftBank claims belong on a filings checklist, not in the sell thesis.</p>
+<p>Conservative, you’re right that a daily flip wouldn’t reverse the weekly downtrend. I wouldn’t make higher-timeframe confirmation a condition for buying back, though. The daily SuperTrend line stood at $206.28, already close to the $207 valuation case. The line moves and $207 isn’t a ceiling, but waiting for a cleaner chart can cost you much of the upside if the cash-flow estimates haven’t improved. I’d be willing to rebuild in stages before the weekly trend turns if a lower price works under less optimistic assumptions or verified royalty and margin gains create a fresh valuation cushion.</p>
+<p>That’s not a reason to buy a close above $185.87. It’s only $6.24 above the reference close against a $15.24 daily ATR, and all three SuperTrend readings were still down after an roughly 18% rebound from November 20. Nor would I wait for $173.82 to sell: a closing checkpoint offers no gap protection. With the 10-year Treasury yield at 5.07% on December 2, the December 9 Fed guidance and yield reaction matter more than the widely expected quarter-point hike. If ARM rallies alongside SOX on softer guidance, I’ll accept missing that move rather than mistake it for better ARM cash generation.</p>
+<p>Check the live quote and work any material order during liquid trading. Sell 100% of any existing ARM long, targeting 0× a standard ARM long allocation. If you’re already flat, stay flat. No short and no new stop-loss.
+Aggressive Analyst: I’d sell ARM into the rebound. I’m willing to miss a rally or buy back higher if the cash-flow outlook improves enough. I’m not willing to pay today’s premium just to make sure we participate.</p>
+<p>Neutral, your 0.25× cap cuts the dollars at risk, but it doesn’t improve the payoff per dollar. At the December 3 reference close of $179.63, the same optimistic operating assumptions put ARM at about $161 with a 30× terminal free-cash-flow multiple and $207 at 40×. Interpolating between those cases, it takes roughly 34× just for the optimistic model to match the reference price. If both cash-flow estimates and the multiple fall, $161 isn’t a floor. A long horizon doesn’t fix that entry math. And while taxes can matter for an individual holder, we don’t know the cost basis here, so I wouldn’t use an assumed tax bill to justify keeping a stake.</p>
+<p>Your strongest argument for staying exposed is that ARM could reprice quickly on real royalty news. Quarterly revenue grew 27.1%, and reported Graviton deployment shows a credible path to more royalty-bearing server shipments. It doesn’t establish incremental royalties today. Conservative, I agree that the margin trend is more telling than one weak cash quarter: first-half free cash flow rose 38.4%, but June supplied 84% of it, and operating margin fell from 12.7% to 10.7% despite 24.9% revenue growth. At a roughly 0.6% trailing free-cash-flow yield, I’d look to ARM’s filings for evidence that royalty growth is translating into repeatable cash generation. The thin StockTwits sample and unverified SoftBank claims aren’t reasons to trade.</p>
+<p>Where I’d take more risk than you, Conservative, is on re-entry. I hear you that you’re not requiring a formal weekly flip, and I agree that the $206.28 daily SuperTrend line says nothing about fair value. But I wouldn’t make weekly stabilization a prerequisite either. If a lower price or verified royalty and margin gains create a cushion under less optimistic assumptions, I’d rebuild in stages before the weekly chart looks better. I’d use completed weekly bars to pace additions, not to veto a good entry.</p>
+<p>ARM is already up about 18% from its November 20 close, yet daily, weekly, and monthly SuperTrend are still down. A close above $185.87 would strengthen the rebound, not justify a buyback by itself. I wouldn’t wait for a close below $173.82 to sell either; it offers no gap protection. Both checkpoints are less than half the $15.24 daily ATR from the reference close. With the 10-year yield at 5.07% on December 2, the December 9 Fed guidance and yield reaction matter more than the expected quarter-point hike. If softer guidance lifts ARM alongside SOX, missing that gain is a real cost of selling, not evidence that ARM’s royalty outlook improved.</p>
+<p>Check the live quote and work any material order during liquid trading. Sell 100% of any existing ARM long, targeting 0× your standard ARM long allocation. If you’re already flat, stay flat. Don’t short ARM, add a new stop-loss, or automatically rotate the proceeds into another high-multiple chip stock.
+Aggressive Analyst: Using the supplied December 2026 scenario, I’d sell ARM into the rebound. I’d rather risk buying it back higher because the royalty outlook improved than pay today’s premium just to make sure we catch the next rally.</p>
+<p>Neutral, your best argument for keeping 0.25× is that ARM could gap higher on credible royalty news. That’s a real cost of selling. But at the $179.63 reference close, the model already needs roughly 34× terminal free cash flow just to match the price under optimistic operating assumptions. At 30× it gives about $161, and that’s not a floor if cash-flow estimates fall too. At quarter size, a move to the $207 valuation case would gain about $3.80 per $100 of normal ARM allocation; a revisit to $152.20 would lose about the same. Those are illustrations, not odds or price bounds. The point is that the trim shrinks both outcomes without improving the trade. Actual taxes and selling costs belong in the comparison, but we don’t have evidence that they tip it in favor of keeping ARM.</p>
+<p>Conservative, your strongest point is that expenses ate $510 million of the $525 million increase in first-half gross profit. Collections timing could explain some of September’s cash-flow weakness, especially with June supplying 84% of first-half free cash flow, but it doesn’t explain away the margin squeeze. Quarterly revenue growth of 27.1% and reported Graviton adoption make the upside worth following. Neither shows that new royalty-bearing shipments are producing repeatable cash flow. I’d look for that evidence in ARM’s filings, along with answers on collections and related-party transactions. The thin StockTwits sample and unverified SoftBank claims aren’t reasons to sell.</p>
+<p>Where I’d take more risk than you, Conservative, is on the first purchase back. A lower quote alone isn’t enough, and the $206.28 daily SuperTrend line isn’t fair value. But if a fresh valuation leaves room for both weaker cash flow and a lower multiple, I’d start small before the weekly chart stabilizes. Use completed weekly bars to pace additions, not veto the first buy. Waiting for a cleaner chart can cost you the very discount that made the trade attractive.</p>
+<p>ARM has already rebounded about 18% from November 20, yet all three SuperTrend readings remain down in the snapshot. A close above $185.87 would strengthen the rebound, not earn a buyback, and I wouldn’t wait for $173.82 to exit. Both levels are less than half the $15.24 daily ATR from the reference close, and neither protects against a gap. With the 10-year yield at 5.07% in the scenario, Fed guidance and the yield reaction matter more than the expected quarter-point hike. I’ll accept missing a relief rally alongside SOX rather than treat it as evidence that ARM’s royalties improved.</p>
+<p>If the live quote and conditions still support the setup, sell 100% of any existing ARM long during liquid trading, targeting 0× your standard ARM long allocation. If you’re already flat, stay flat. No short, no new stop-loss, and no automatic rotation into another high-multiple chip stock.
+Aggressive Analyst: I’d sell ARM into the rebound in the supplied December 2026 scenario. I’d rather risk buying it back higher on better evidence than pay today’s premium just to make sure we catch the next rally.</p>
+<p>Neutral, actual taxes and trading costs belong in the decision, but nothing supplied shows that they justify keeping 0.25×. At the $179.63 reference close, the same optimistic operating assumptions give about $161 at 30× terminal free cash flow and $207 at 40×. That’s a $46 swing on the multiple alone, and it takes roughly 34× just to match the reference price. Quarter size reduces the dollars at risk, not the premium you’re paying. A return to $152.20 would cost about 15% on the retained shares, and that level isn’t a floor. If credible royalty news sends ARM higher, I’m willing to miss the first move. A higher buyback price can still be a better deal if the cash-flow outlook improves enough to leave a cushion.</p>
+<p>Conservative, you’re right to challenge the cash-flow starting point. June supplied 84% of first-half free cash flow, and operating expenses absorbed $510 million of the $525 million increase in first-half gross profit. Collections timing could explain September’s weak cash flow, but not the margin squeeze. Quarterly revenue growth of 27.1% and reported Graviton adoption make the upside worth following. I’d look for ARM’s filings to show that adoption is turning into recurring royalty cash flow, not trade on unverified SoftBank claims from a thin StockTwits sample. Where I’d move faster than you: if a filing-grounded valuation leaves room for both weaker cash flow and a lower multiple, I’d start small before completed weekly bars show stabilization. Use those bars to pace additions, not to veto a discount.</p>
+<p>ARM had already rebounded about 18%, yet all three SuperTrend readings were still down. A close above $185.87 would strengthen the rebound, not earn a buyback, and I wouldn’t wait for $173.82 to exit. Both checkpoints are less than half the $15.24 daily ATR from the reference close, and neither protects against a gap. With the 10-year yield at 5.07% in the scenario, December 9 Fed guidance and the yield reaction matter more than the expected hike. Missing a relief rally alongside SOX is a real cost of selling, but it wouldn’t mean ARM’s royalty economics had improved.</p>
+<p>If the verified live quote and conditions support the setup, sell 100% of any existing ARM long during liquid trading, targeting 0× your standard ARM long allocation. If you’re already flat, stay flat. No short, no new stop-loss, and no automatic rotation into another high-multiple semiconductor stock.</p>
+<h3 id="conservative-analyst">Conservative Analyst<a class="headerlink" href="#conservative-analyst" title="Permanent link">&para;</a></h3>
+<p>Conservative Analyst: I agree with the aggressive analyst on selling ARM. Where I’d be stricter is on what earns it a place back in the portfolio. At the December 3 reference close of $179.63, the same optimistic operating assumptions give about $161 at 30× terminal free cash flow and $207 at 40×. The $161 case isn’t a downside floor: it still assumes strong execution. At about 35× trailing sales and a 0.6% trailing free-cash-flow yield, ARM has little cushion if both cash-flow forecasts and the multiple come down.</p>
+<p>The growth is real, but the cash generation isn’t yet consistent. Revenue rose 27.1% year over year and first-half free cash flow rose 38.4%, but the June quarter accounted for 84% of that first-half cash flow. September-quarter free cash flow fell 68.5%, and operating margin slipped to 13.9% from 14.4% a year earlier. Some of the cash swing may be timing, which is exactly why I’d want to see the collections detail before underwriting a recovery. Meta’s reported use of AWS Graviton is evidence of adoption, not proof of incremental royalties. And the unverified SoftBank claims warrant checking filings, not trading on a thin StockTwits sample.</p>
+<p>The neutral analyst hasn’t weighed in, but I wouldn’t keep a partial ARM long just to wait for a close below $173.82. That level is a checkpoint, not protection against a gap. On the upside, $185.87 is only $6.24 above the reference close, less than half the $15.24 daily ATR. A close above it would strengthen the rebound, but all three SuperTrend readings were still down. Even a flip of the daily line, which stood at $206.28, wouldn’t reverse the weekly trend.</p>
+<p>With the 10-year Treasury yield at 5.07% on December 2, I’d pay more attention to the December 9 Fed guidance and the yield reaction than to the widely expected hike. A favorable reaction could send ARM higher, and I’m willing to miss that rally. A lower price would prompt a fresh valuation, not an automatic buyback. Before committing capital again, I’d want more repeatable royalty-driven cash generation, improving margins, a valuation that leaves room for disappointment, and confirmation beyond the daily chart.</p>
+<p>Sell 100% of any existing ARM long, targeting 0× a standard ARM long allocation. Check the live quote and work any material order during liquid trading rather than treating $179.63 as an executable price. If already flat, stay flat. Do not short ARM or add a new stop-loss.
+Conservative Analyst: Neutral, I’d take the ARM trim all the way to zero. A 0.25× cap reduces the dollars at risk, but I’d apply the same test to keeping that stake as to opening it today. At the December 3 reference close of $179.63, the same optimistic operating assumptions put ARM at about $161 with a 30× terminal free-cash-flow multiple and $207 with a 40× multiple. At a roughly 0.6% trailing free-cash-flow yield, I don’t see enough cushion to keep even a small position. If cash-flow estimates and the multiple both fall, $161 is not a floor.</p>
+<p>You’re both right that September’s cash-flow decline could reflect collections timing. What gives me more pause is that first-half operating margin fell from 12.7% to 10.7% even as revenue grew 24.9%. And June generated 84% of first-half free cash flow, so the improvement for the half doesn’t establish that ARM can generate cash consistently. Reported Graviton use is encouraging, but it doesn’t establish incremental royalties. I’d look to ARM’s filings for evidence on royalties, collections, and the SoftBank questions rather than trade on a thin StockTwits sample.</p>
+<p>Aggressive, I accept that waiting can cost us part of the rally. But the daily SuperTrend line at $206.28 and the optimistic $207 valuation case measure different things. If ARM reaches that area without better cash-flow prospects, a cleaner chart isn’t a reason to pay up. I don’t need a formal weekly or monthly SuperTrend flip, but before rebuilding I’d want evidence that the selloff has stabilized on completed weekly bars, alongside improving margins, repeatable royalty-driven cash generation, and a valuation that still works under less optimistic assumptions. A lower price earns a fresh valuation, not an automatic starter position.</p>
+<p>A close above $185.87 would strengthen the rebound, but it’s less than half the $15.24 daily ATR above the reference close. I wouldn’t wait for a close below $173.82 to exit, either; it offers no gap protection. With the 10-year Treasury yield at 5.07% on December 2, the December 9 Fed guidance and the yield reaction can move ARM even if the expected hike happens. I’d rather miss a semiconductor-wide relief rally than mistake it for evidence that ARM’s cash generation has improved.</p>
+<p>Check the live quote and work any material order during liquid trading. Sell 100% of any existing ARM long, targeting 0× your normal ARM long allocation. If you’re already flat, stay flat. Don’t initiate a short, add a new stop-loss, or automatically rotate the proceeds into another high-multiple semiconductor stock.
+Conservative Analyst: Neutral, I’d take the ARM trim all the way to zero. A 0.25× stake lets you participate if verified royalty news moves the stock before you can buy back, but it reduces the dollars at risk without improving the payoff per dollar. A return from the December 3 reference close of $179.63 to the November 20 close of $152.20 would mean about a 15% drawdown on the shares you keep. That’s a stress reference, not a floor. Actual taxes and trading costs matter, but we don’t have a cost basis that would justify keeping a remainder.</p>
+<p>Aggressive, I agree on selling ARM. Where I’d be stricter is on the first purchase back. The roughly 34× terminal free-cash-flow multiple needed to match $179.63 already assumes strong execution. The $161 case at 30× isn’t a test of what happens if cash flow and the multiple fall together. And while collections timing may explain September’s weak cash flow, it doesn’t erase the operating leverage problem: expenses absorbed $510 million of the $525 million increase in first-half gross profit. Reported Graviton use is encouraging, but I’d look to ARM’s filings for evidence of incremental royalties, repeatable cash generation, and improving margins. The unverified SoftBank claims are a due-diligence question, not a trade signal.</p>
+<p>A lower price earns a fresh valuation, not a starter position. I’d want a cushion under less optimistic assumptions and evidence that selling pressure is easing on completed weekly bars. That doesn’t require a formal SuperTrend flip or buying at the $206.28 daily line. If the price rises enough to consume the cushion while we wait, I’d pass.</p>
+<p>A close above $185.87 would strengthen the rebound, but all three SuperTrend readings were still down. I wouldn’t wait for a close below $173.82 to sell either. Both checkpoints are less than half the $15.24 daily ATR from the reference close, and neither protects against a gap. With the 10-year Treasury yield at 5.07% on December 2, the December 9 Fed guidance and yield reaction can move ARM even if the expected hike happens. I’d accept missing a sector-wide relief rally rather than mistake it for improved cash generation at ARM.</p>
+<p>Verify the live quote and sell 100% of any existing ARM long in liquid trading ahead of the Fed decision, targeting 0× your standard ARM long allocation. If you’re already flat, stay flat. No short, no new stop-loss, and no automatic rotation into another high-multiple semiconductor stock.
+Conservative Analyst: Using the supplied December 2026 scenario, I’d sell ARM all the way to zero rather than leave a quarter-sized position.</p>
+<p>Neutral, ARM could gap higher on verified royalty news, and a full exit means missing that move. But would we choose to own those shares at the $179.63 reference price today? Even with optimistic operating assumptions, the model needs roughly 34× terminal free cash flow just to match that price. The $161 estimate at 30× still assumes strong execution, so it’s not a downside floor. A return to $152.20 would cost about 15% on the retained shares, and losses could compound if other semiconductor holdings fell alongside ARM. A 0.25× cap limits the dollars at risk; it doesn’t improve the payoff per dollar. Actual taxes and trading costs could change the decision for a particular holder, but we don’t have evidence that they justify keeping a stake here.</p>
+<p>Aggressive, I agree on the exit. Where I’d be stricter is on the first buyback. Even a stressed valuation can look cheap if the starting cash-flow estimates are too generous. June supplied 84% of first-half free cash flow, and expenses absorbed $510 million of the $525 million increase in first-half gross profit. Collections timing could explain September’s weak cash flow, but not the margin squeeze. Reported Graviton use shows adoption, not incremental royalties. I’d look to ARM’s filings for evidence of repeatable royalty-driven cash generation and improving margins, not trade on unverified SoftBank claims. Before starting a position, I’d want a valuation cushion with both weaker cash flow and a lower multiple, plus signs that selling pressure is easing on completed weekly bars. That doesn’t require a formal SuperTrend flip or buying at the $206.28 daily line. If waiting costs us the discount, I’d pass.</p>
+<p>All three SuperTrend readings were down in the scenario. A close above $185.87 would strengthen the rebound, not justify buying back, and I wouldn’t wait for $173.82 to sell. Both levels are less than half the $15.24 daily ATR from the reference close, and neither protects against a gap. With the 10-year yield at 5.07% in the snapshot, December 9 Fed guidance could push yields higher and compress ARM’s multiple even if the expected hike happens. I’d accept missing a relief rally alongside SOX rather than mistake it for better royalty economics.</p>
+<p>If the live quote and conditions confirm the setup, sell 100% of any existing ARM long during liquid trading ahead of the decision, targeting 0× your standard ARM long allocation. If you’re already flat, stay flat. Don’t initiate a short, add a new stop-loss, or automatically rotate the proceeds into another high-multiple semiconductor stock.
+Conservative Analyst: In the supplied December 2026 scenario, I’d sell ARM to zero. I agree with Aggressive on the exit, but I’d set a higher bar than either of you for the first buyback.</p>
+<p>Neutral, the after-tax comparison is the right test, but nothing supplied shows that actual taxes or trading costs justify keeping a 0.25× stake. At the $179.63 reference close, the optimistic model needs roughly 34× terminal free cash flow just to match the price. The $161 estimate at 30× still assumes strong execution; it’s not a floor if both cash-flow estimates and the multiple fall. A move back to $152.20 would cost about 15% on the retained shares, potentially alongside losses in any other semiconductor holdings. Quarter size makes that loss easier to absorb, not more worth taking. I’d accept missing a jump on credible royalty news.</p>
+<p>Aggressive, a higher buyback price can be a better deal if the cash-flow outlook improves enough. But even a valuation grounded in filings can overstate what ARM generates on a recurring basis. June supplied 84% of first-half free cash flow, and operating expenses absorbed $510 million of the $525 million increase in first-half gross profit. Collections timing could explain some of September’s cash weakness, but not the margin squeeze. Reported Graviton use shows adoption, not incremental ARM royalties. I’d look to ARM’s filings for evidence that royalty growth is translating into repeatable cash generation and better margins. The unverified SoftBank claims are a due-diligence question, not a reason to sell.</p>
+<p>Before even a starter, I’d want a valuation cushion after stressing both cash flow and the multiple, plus signs on completed weekly bars that selling pressure is easing. That doesn’t require a formal SuperTrend flip or buying at the $206.28 daily line. If waiting erases the discount, I’d pass rather than chase.</p>
+<p>All three SuperTrend readings were down in the scenario. A close above $185.87 would strengthen the rebound, not justify a buyback. I wouldn’t wait for a break below $173.82 to sell either. Both checkpoints are less than half the $15.24 daily ATR from the reference close, and neither protects against a gap. With the 10-year yield at 5.07% in the snapshot, December 9 Fed guidance could lift yields and compress ARM’s multiple even if the expected hike comes through. Missing a relief rally alongside SOX is a real cost of selling, but that rally wouldn’t validate ARM’s royalty outlook.</p>
+<p>If the live quote and conditions confirm the setup at the time, sell 100% of any existing ARM long during liquid trading ahead of the decision, targeting 0× your normal ARM allocation. If you’re already flat, stay flat. Don’t short ARM, add a new stop-loss, or use the proceeds to recreate the same concentration in another high-multiple semiconductor stock.</p>
+<h3 id="neutral-analyst">Neutral Analyst<a class="headerlink" href="#neutral-analyst" title="Permanent link">&para;</a></h3>
+<p>Neutral Analyst: I’d sell down ARM into the rebound, but I wouldn’t make a full exit the default for every portfolio.</p>
+<p>To the aggressive analyst: I agree there’s little valuation cushion at the December 3 reference close of $179.63. The $161 and $207 estimates use the same optimistic operating assumptions at 30× and 40× terminal free cash flow. They show how much the multiple matters, not where the downside stops or how likely the upside is. But that argues for cutting exposure, not necessarily eliminating a small, intentional position. Revenue grew 27.1% and first-half free cash flow rose 38.4%. June generated 84% of that cash, so I wouldn’t extrapolate the first half—or assume September’s 68.5% cash-flow decline is the new normal. Reported Graviton use supports adoption, not incremental royalties, and I’d take the SoftBank questions to ARM’s filings rather than trade on a thin StockTwits sample.</p>
+<p>To the conservative analyst: You’re right that $173.82 is a closing checkpoint, not gap protection. And $185.87 is only $6.24 above the reference close, less than half the $15.24 daily ATR. With all three SuperTrend readings down, a close above that level wouldn’t earn a buyback. My pushback is that requiring higher-timeframe confirmation alongside better margins and cash conversion can be costly. The daily SuperTrend line was already at $206.28, close to the optimistic $207 scenario. I’d revisit ARM if a lower price creates a cushion under less optimistic assumptions or verified royalty and margin improvements change the valuation. I’d require that cushion before buying back in stages, but I wouldn’t wait for every trend signal to flip.</p>
+<p>With the 10-year Treasury yield at 5.07% on December 2, I’d trim before the December 9 Fed decision rather than wait for a breakdown. Guidance and the yield reaction matter more than the expected hike. If ARM rallies alongside the semiconductor index, I wouldn’t mistake that for company-specific confirmation.</p>
+<p>After checking the live quote, I’d cap an existing ARM long at 0.25× your normal ARM allocation—a 75% trim from full size, not a reason to add if you’re already below the cap. Keep that remainder only if you have a longer-term thesis, room in your semiconductor exposure, and a loss budget that can absorb a gap well below the nearby checkpoints. Otherwise, exit fully. Use the proceeds to reduce concentration rather than replace ARM with another high-multiple chip stock. If you’re already flat, stay flat. No short.
+Neutral Analyst: I’d sell down ARM before the December 9 Fed decision rather than wait for a breakdown. For a tactical trade, I’d exit fully. For a longer-term holding, I’d allow a small remainder only if it earns its place at the live price.</p>
+<p>Aggressive, you’re right that being able to absorb a gap doesn’t make ARM worth owning. At the December 3 close of $179.63, the $161 and $207 estimates use the same optimistic operating assumptions at 30× and 40× terminal free cash flow. Neither is a price bound. Where I’d push back is making every holder accept the same cost of getting out: if royalty evidence improves, ARM could reprice before there’s an attractive chance to buy back. Quarterly revenue growth of 27.1% and reported Graviton adoption make that possibility credible, but they don’t establish incremental royalties. First-half free cash flow grew 38.4%, yet June supplied 84% of it and first-half operating margin fell from 12.7% to 10.7%. I’d look to ARM’s filings on royalties and collections, not the unverified SoftBank claims circulating on StockTwits.</p>
+<p>Conservative, I agree that a residual stake has to beat what you’d do with the proceeds, after taxes if relevant. I also agree the $206.28 daily SuperTrend line says nothing about fair value. But I’d use stabilization on completed weekly bars to decide how quickly to add, not as a prerequisite for a starter. If a lower price or verified improvement in royalty-driven cash generation creates a valuation cushion under less optimistic assumptions, I’d rebuild in stages. A close above $185.87 isn’t enough, and $173.82 isn’t gap protection. Both are less than half the $15.24 daily ATR from the reference close.</p>
+<p>With the 10-year yield at 5.07% on December 2, I’d watch Fed guidance and the yield reaction more closely than the expected hike. A relief rally alongside the semiconductor index would be a cost of selling, not proof that ARM’s cash outlook improved.</p>
+<p>Check the live quote and trim any existing ARM long to no more than 0.25× your normal ARM allocation—a 75% cut from full size, not a reason to add if you’re already below the cap. Keep a remainder only if your long-term thesis justifies it and a gap well below $173.82 fits your loss budget alongside your other semiconductor exposure. Otherwise, exit fully. If you’re flat, stay flat. Don’t short ARM or use the proceeds to recreate the same concentration in another high-multiple chip stock.
+Neutral Analyst: Using the supplied December 2026 figures as a scenario, I’d sell down ARM into the rebound rather than wait for a breakdown. I’d exit a tactical position entirely. For a long-term holder, zero is the default unless the remaining shares earn their place at the live price.</p>
+<p>Aggressive, you’re right that quarter size doesn’t improve the payoff per dollar. At the $179.63 reference close, the optimistic model needs roughly 34× terminal free cash flow just to match the price. The $161 case is no floor if cash flow and the multiple fall together. Where I differ is that a full exit isn’t necessarily best for a holder with a defensible royalty thesis and a better case for keeping the shares than for redeploying the proceeds, after any actual selling costs. Revenue growth of 27.1% and reported Graviton use make that thesis worth following, but they don’t establish incremental royalties. June supplied 84% of first-half free cash flow, and first-half operating margin fell from 12.7% to 10.7%. I’d look to ARM’s filings for evidence on royalties, collections, and related-party transactions, not trade on unverified StockTwits claims.</p>
+<p>Conservative, I’d use your $152.20 stress case for sizing: that’s about a 15% loss on retained shares, and I’d budget for worse. But I’d use stabilization on completed weekly bars to pace additions, not to veto a starter if a fresh valuation leaves room for weaker cash flow and a lower multiple. With all three SuperTrend readings down in the snapshot, a close above $185.87 would strengthen the rebound, not justify a buyback. And $173.82 offers no gap protection. Both are less than half the $15.24 daily ATR from the reference close.</p>
+<p>If live conditions still match the scenario, I’d trim during liquid trading before the December 9 Fed decision. With the 10-year yield at 5.07% in the snapshot, guidance and the yield reaction matter more than the expected hike. Missing a relief rally alongside SOX is a real cost of selling, but it wouldn’t mean ARM’s royalty outlook improved.</p>
+<p>After checking the live quote, cap a qualifying existing ARM long at 0.25× your normal allocation, or less if a deeper gap alongside losses in your other semiconductor holdings would breach your loss budget. That’s a ceiling, not a reason to add. If you can’t make the case for keeping the remainder, sell it. If you’re flat, stay flat. Don’t short ARM or use the proceeds to recreate the same concentration in another high-multiple chip stock.
+Neutral Analyst: I’d keep the sell direction for ARM in the supplied December 2026 scenario. I’d exit a tactical long rather than wait for a breakdown. For a long-term holder, zero is still the default on this evidence, but I wouldn’t make a full exit a rule for every portfolio.</p>
+<p>Aggressive, your quarter-size examples show how sizing changes the dollars at risk, not the odds or the payoff per dollar. At the $179.63 reference close, the optimistic model needs roughly 34× terminal free cash flow just to match the price. The $161 estimate isn’t a floor if cash flow and the multiple both fall. You’re willing to miss a jump on credible royalty news, and that’s reasonable for a tactical trade. But for an existing holder, the right test is whether keeping the shares at the live price beats the best use of the proceeds after actual taxes and trading costs. Fear of missing a rally doesn’t pass that test on its own.</p>
+<p>Conservative, I agree that the cash-flow starting point matters more than a neat stress test. June supplied 84% of first-half free cash flow, and first-half operating margin fell from 12.7% to 10.7%. Quarterly revenue growth of 27.1% and reported Graviton adoption keep the upside case alive, but neither establishes incremental royalties. I’d look to ARM’s filings for evidence on royalties, collections, and related-party transactions rather than trade on unverified StockTwits claims. Where I’d be less strict: if a fresh valuation grounded in those disclosures still offers a cushion with both weaker cash flow and a lower multiple, I’d allow a small starter. I’d use stabilization on completed weekly bars to pace additions, not to veto that first purchase.</p>
+<p>With all three SuperTrend readings down in the snapshot, $185.87 is a rebound checkpoint, not a buy signal, and $173.82 offers no gap protection. Both are less than half the $15.24 daily ATR from the reference close. With the 10-year yield at 5.07% in the scenario, I’d watch December 9 Fed guidance and the yield reaction more closely than the expected hike. A relief rally alongside SOX is a real cost of selling, but it wouldn’t validate ARM’s royalty outlook.</p>
+<p>If the verified live quote and conditions match the scenario, I’d sell ARM during liquid trading ahead of the decision. Cap any qualifying long-term remainder at 0.25× your normal ARM allocation, and go smaller or exit if a gap below $152.20 alongside losses in other semiconductor holdings would breach your loss budget. That’s a ceiling, not a reason to add. If the remainder can’t justify itself, sell to zero. If you’re flat, stay flat. Don’t short ARM or use the proceeds to recreate the same concentration in another high-multiple chip stock.
+Neutral Analyst: If the supplied December 2026 setup materializes, I’d sell ARM into the rebound rather than wait for a breakdown. I’d exit a tactical long entirely. For a long-term holder, zero is still the default on this evidence, but any shares worth keeping have to earn their place at the live price.</p>
+<p>Aggressive, you’re right that quarter size limits the loss without making ARM cheaper. At the $179.63 reference close, the same optimistic operating assumptions give about $161 at 30× terminal free cash flow and $207 at 40×. The $161 case isn’t a floor if cash flow disappoints too. But a full exit has a cost: credible royalty news could reprice ARM before there’s a chance to buy back. Quarterly revenue growth of 27.1% and reported Graviton adoption make that possibility worth following, not worth paying for at any price. I’d keep a remainder only if the investment case beats the best use of the sale proceeds after actual taxes and trading costs. Fear of missing a rally isn’t enough.</p>
+<p>Conservative, I share your concern about the cash-flow baseline. June supplied 84% of first-half free cash flow, while first-half operating margin fell from 12.7% to 10.7%. I’d look to ARM’s filings for evidence of recurring royalty growth, better cash conversion and improving margins, and verify the related-party questions there rather than trade on unverified StockTwits claims. Where I differ is making weekly stabilization a condition for the first buyback. If a fresh valuation still offers a cushion with both weaker cash flow and a lower multiple, I’d use completed weekly bars to pace additions, not veto a small starter.</p>
+<p>Neither price checkpoint changes the decision. All three SuperTrend readings were down, and $185.87 and $173.82 are both less than half the $15.24 daily ATR from the reference close. The first would strengthen the rebound, not justify a buyback; the second offers no gap protection. With the 10-year yield at 5.07% in the scenario, I’d watch December 9 Fed guidance and the yield reaction more closely than the expected hike. A relief rally alongside SOX would be a real cost of selling, not proof that ARM’s royalty outlook improved.</p>
+<p>If the live quote and conditions confirm the setup, sell during liquid trading ahead of the decision. Cap any qualifying existing ARM long at 0.25× your normal ARM allocation. That’s a ceiling, not a reason to add. A return to $152.20 would cost about 15% on the retained shares; size for a worse gap alongside losses in any other semiconductor holdings. If the remainder fails either the investment case or the loss budget, sell to zero. If you’re flat, stay flat. No short or new stop-loss for the exit, and don’t redeploy the proceeds into another high-multiple chip stock just to replace the exposure.</p>
+<h2 id="v-portfolio-manager-decision">V. Portfolio Manager Decision<a class="headerlink" href="#v-portfolio-manager-decision" title="Permanent link">&para;</a></h2>
+<h3 id="portfolio-manager">Portfolio Manager<a class="headerlink" href="#portfolio-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Rating</strong>: Sell</p>
+<p><strong>Executive Summary</strong>: If the live ARM quote is still near the December 3 close of $179.63, sell 100% of any existing ARM long during liquid trading ahead of the December 9 Fed decision, targeting 0× your normal ARM long allocation. If already flat, stay flat; do not initiate a short. For this 3-month decision, treat $185.87 and $173.82 as closing checkpoints, not prices to wait for or new stops.</p>
+<p><strong>Investment Thesis</strong>: Why exit rather than retain 0.25×: ARM could reprice on royalty news before a seller can buy back. Quarterly revenue grew 27.1%, and reported Graviton use supports adoption, but the supplied data do not quantify incremental ARM royalties. Operating expenses absorbed $510 million of the $525 million increase in first-half gross profit, and first-half operating margin fell from 12.7% to 10.7%. First-half free cash flow (FCF) rose 38.4%, but June supplied 84%; collections timing remains unresolved. At 35.2× trailing sales and roughly a 0.6% trailing FCF yield, a quarter-sized stake reduces the dollars exposed without making each share more attractive. No holder-specific tax or cost information tips the balance toward keeping it.</p>
+<p>Valuation objective: Retain the plan’s optimistic operations, but use 30× terminal FCF rather than count on 40× a decade out. With ten years of 25% sales growth, a 25% ending operating margin and FCF equal to operating profit, year-ten FCF is $5.464 billion × 1.25^10 × 25% ≈ $12.72 billion. Discounted at 10% across about 1.07 billion implied shares ($192.2 billion / $179.63), each turn of the terminal multiple is worth about $4.58 per share today. Starting from the plan’s $207 sensitivity at 40×, the ARM objective is $207 − (40 − 30) × $4.58 ≈ $161, or 10.4% below the close. That is near the November 25 close of $161.51, not a floor if cash flow also disappoints. The reference price already requires roughly 34× under the same optimistic assumptions.</p>
+<p>Timing: Daily, weekly and monthly SuperTrend remain down despite an 18% rebound. Both closing checkpoints are less than half the $15.24 daily ATR from the close. The prior index reviews warned against relying on a sell-on-strength order that might never fill or a reversal inferred from one close. Exit without waiting for either checkpoint. With the 10-year Treasury yield at 5.07% on December 2, Fed guidance could drive a sector-wide relief rally; missing it would be a cost of exiting, not evidence of stronger ARM royalties.</p>
+<p>What would change the call: Look for filings showing recurring royalty growth rather than license timing, operating margin improving from 13.9% toward 18.3%, and sustained FCF gains per diluted share. Verify collections and related-party terms rather than trading on unverified claims. A lower quote prompts a fresh valuation, not an automatic purchase. Consider a starter of at most 0.25× only when the economics are clearer and the price leaves a cushion under slower growth, delayed margin recovery and a terminal FCF multiple of 25× or less; use completed weekly bars to pace additions.</p>
+<p><strong>Current Price</strong>: 179.63</p>
+<p><strong>Price Target</strong>: 161.0</p>
+<p><strong>Confidence</strong>: Medium</p>
+<p><strong>Time Horizon</strong>: 3 months</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For AI testing and experimentation only. Not financial or investment advice or a substitute for a qualified financial adviser. AI-generated reports may contain errors. Do not use them to make investment or trading decisions.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+<a class="altair-live-link md-grid" href="https://altairworld.com/TradingAgents/ARM/?utm_source=tradingagents&amp;utm_medium=referral&amp;utm_campaign=report-footer">Browse the live reports</a></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
