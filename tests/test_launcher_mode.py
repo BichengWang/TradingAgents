@@ -118,25 +118,22 @@ def test_no_arguments_uses_all_shared_tickers(tmp_path, provider):
     assert not result.stderr
 
 
-@pytest.mark.parametrize("token_budget", [None, "65536"])
-@pytest.mark.parametrize("effort", [None, "high", "max"])
-# Unset, the budget is exported empty so a project .env cap (python-dotenv never
-# overrides set variables) cannot truncate xhigh thinking; the SDK then applies
-# each model's own maximum.
-def test_claude_workers_receive_output_budget(tmp_path, token_budget, effort):
+@pytest.fixture
+def run_worker(tmp_path):
     root = tmp_path / "repo"
     (root / "scripts").mkdir(parents=True)
     (root / "bin").mkdir()
-    for name in ("run_missing_today_claude.sh", "report_guard.py", "default_tickers.sh"):
+    for name in ("run_missing_today_claude.sh", "run_missing_today_gpt.sh", "report_guard.py", "default_tickers.sh"):
         shutil.copy2(ROOT / "scripts" / name, root / "scripts" / name)
     (root / "cli").mkdir(exist_ok=True)
     for helper in ("__init__.py", "report_fields.py"):
         shutil.copy2(ROOT / "cli" / helper, root / "cli" / helper)
+    (root / "bin/brew").symlink_to("/usr/bin/true")
     worker = root / "bin/uv"
     worker.write_text('''#!/bin/bash
-printf '%s' "${TRADINGAGENTS_MAX_TOKENS-unset}" > "$CAPTURE"
+printf '%s\\n' "${TRADINGAGENTS_MAX_TOKENS-unset}" "${TRADINGAGENTS_RATE_LIMIT_MAX_WAIT-unset}" > "$CAPTURE"
 printf '%s\\n' "$@" > "$CAPTURE.args"
-report="docs/NVDA/20000101_${TRADINGAGENTS_DEEP_THINK_LLM}_20000102_030405"
+report="docs/NVDA/20000101_${TRADINGAGENTS_DEEP_THINK_LLM//./-}_20000102_030405"
 mkdir -p "$report/1_analysts" "$report/3_trading" "$report/5_portfolio"
 for stage in complete_report.md 1_analysts/market.md 3_trading/trader.md 5_portfolio/decision.md; do
   echo "Price Target: 120" > "$report/$stage"
@@ -144,26 +141,51 @@ done
 ''')
     worker.chmod(0o755)
     capture = root / "budget"
-    env = {
-        "PATH": str(root / "bin") + os.pathsep + os.defpath,
-        "TRADINGAGENTS_MODE": "direct",
-        "TRADINGAGENTS_PYTHON": "/usr/bin/true",
-        "TRADINGAGENTS_DATE": "2000-01-01",
-        "TA_LOGDIR": str(root / "logs"),
-        "CAPTURE": str(capture),
-    }
+
+    def run(provider, mode, settings):
+        env = {
+            "PATH": str(root / "bin") + os.pathsep + os.defpath,
+            "TRADINGAGENTS_MODE": mode,
+            "TRADINGAGENTS_PYTHON": "/usr/bin/true",
+            "TRADINGAGENTS_DATE": "2000-01-01",
+            "TA_LOGDIR": str(root / "logs"),
+            "CAPTURE": str(capture),
+            **settings,
+        }
+        result = subprocess.run(
+            ["bash", str(root / f"scripts/run_missing_today_{provider}.sh"), "NVDA"],
+            cwd=tmp_path, env=env, capture_output=True, text=True, timeout=10,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        return result.stdout, capture.read_text().splitlines(), capture.with_suffix(".args").read_text().splitlines()
+
+    return run
+
+
+@pytest.mark.parametrize("token_budget", [None, "65536"])
+@pytest.mark.parametrize("effort", [None, "high", "max"])
+def test_claude_workers_receive_output_budget(run_worker, token_budget, effort):
+    settings = {}
     if token_budget is not None:
-        env["TRADINGAGENTS_MAX_TOKENS"] = token_budget
+        settings["TRADINGAGENTS_MAX_TOKENS"] = token_budget
     if effort is not None:
-        env["TRADINGAGENTS_OPENAI_REASONING_EFFORT"] = effort
-    result = subprocess.run(
-        ["bash", str(root / "scripts/run_missing_today_claude.sh"), "NVDA"],
-        cwd=tmp_path, env=env, capture_output=True, text=True, timeout=10,
-    )
-    assert result.returncode == 0, result.stdout + result.stderr
-    assert capture.read_text() == (token_budget or "")
-    args = capture.with_suffix(".args").read_text().splitlines()
+        settings["TRADINGAGENTS_OPENAI_REASONING_EFFORT"] = effort
+    _, (cap, _), args = run_worker("claude", "direct", settings)
+    assert cap == (token_budget or "")
     assert args[args.index("--anthropic-effort") + 1] == (effort or "xhigh")
+
+
+@pytest.mark.parametrize("mode,settings,concurrency,wait", [
+    ("proxy", {}, 2, "600"),
+    ("direct", {}, 20, "unset"),
+    ("proxy", {"CONCURRENCY": "4", "TRADINGAGENTS_RATE_LIMIT_MAX_WAIT": "75",
+               "TRADINGAGENTS_MAX_TOKENS": "8192"}, 4, "75"),
+])
+def test_gpt_worker_limits(run_worker, mode, settings, concurrency, wait):
+    stdout, (cap, max_wait), _ = run_worker("gpt", mode, settings)
+    assert f"concurrency={concurrency}\n" in stdout
+    assert max_wait == wait
+    assert cap == settings.get("TRADINGAGENTS_MAX_TOKENS", "unset")
 
 
 def test_direct_anthropic_probe_surfaces_usage_limit(monkeypatch):

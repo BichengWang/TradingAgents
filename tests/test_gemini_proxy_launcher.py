@@ -1,5 +1,6 @@
 """Offline coverage for the native Gemini proxy launcher."""
 import io
+import json
 import os
 import shutil
 import subprocess
@@ -32,6 +33,37 @@ def test_probe_expired_login_hint(monkeypatch):
     with patch.object(claude_proxy.urllib.request, "urlopen", side_effect=error), \
             pytest.raises(ValueError, match="run: cliproxyapi --claude-login"):
         claude_proxy.probe_models("http://localhost:8317", ["claude-test"], "claude")
+
+
+def test_hidden_codex_model_reports_overload(monkeypatch):
+    monkeypatch.setenv("CLIPROXY_API_KEY", "fixture-key")
+    body = io.BytesIO(b'{"error":{"message":"auth_unavailable; last upstream error: server_is_overloaded"}}')
+    error = claude_proxy.urllib.error.HTTPError("http://x", 503, "unavailable", {"Retry-After": "83"}, body)
+    with patch.object(claude_proxy.urllib.request, "urlopen", side_effect=[io.BytesIO(b'{"data":[]}'), error]), \
+            pytest.raises(ValueError, match="upstream server is overloaded; resets in 83") as failure:
+        claude_proxy.check_models("http://localhost:8317", ["gpt-test"], "codex", probe=True)
+    assert "login" not in str(failure.value)
+
+
+def test_probe_accepts_working_model_missing_from_catalog(monkeypatch):
+    monkeypatch.setenv("CLIPROXY_API_KEY", "fixture-key")
+    catalog = io.BytesIO(b'{"data":[{"id":"gpt-listed"}]}')
+    answer = b'{"choices":[{"message":{"content":"OK"}}]}'
+    with patch.object(claude_proxy.urllib.request, "urlopen",
+                      side_effect=[catalog, io.BytesIO(answer), io.BytesIO(answer)]) as send:
+        claude_proxy.check_models("http://localhost:8317", ["gpt-listed", "gpt-hidden"], "codex", probe=True)
+    assert [json.loads(call.args[0].data)["model"] for call in send.call_args_list[1:]] == ["gpt-listed", "gpt-hidden"]
+
+
+@pytest.mark.parametrize("body,reason", [
+    (b'{"choices":[{"message":{"content":""}}]}', "no answer text"),
+    (b'{"choices":[]}', "invalid completion"),
+])
+def test_empty_probe_fails(monkeypatch, body, reason):
+    monkeypatch.setenv("CLIPROXY_API_KEY", "fixture-key")
+    with patch.object(claude_proxy.urllib.request, "urlopen", return_value=io.BytesIO(body)), \
+            pytest.raises(ValueError, match=reason):
+        claude_proxy.probe_models("http://localhost:8317", ["gpt-test"], "codex")
 
 
 @pytest.mark.parametrize("mode,brew_status,check_only,probe_status", [

@@ -1,4 +1,4 @@
-"""Long-horizon retry for provider rate limits (HTTP 429 / 529).
+"""Long-horizon retry for provider rate limits and explicit overloads.
 
 The provider SDKs already retry rate-limited requests in-process
 (``llm_max_retries``, opt-in via TRADINGAGENTS_LLM_MAX_RETRIES) — but with a seconds-scale exponential
@@ -16,9 +16,8 @@ Two error families are deliberately *not* retried:
 
 * OpenAI's ``insufficient_quota`` 429 — the account is out of credits.
   That is a billing problem; no amount of waiting fixes it.
-* Anything that is not a 429/529 — timeouts, connection errors, and 5xx
-  are already covered by the SDK retries, and genuine request errors
-  (400s) must surface immediately.
+* Other failures, including generic 5xx and authentication errors. A gateway
+  can also forward an explicit upstream overload as a 502 or 503.
 
 A 429 whose ``retry-after`` exceeds the whole remaining wait budget
 (``max_wait`` x retries left) also raises at once: a subscription usage
@@ -91,9 +90,20 @@ def _status_code(exc: BaseException) -> int | None:
     return status if isinstance(status, int) else None
 
 
+def _error_detail(exc: BaseException) -> dict:
+    body = getattr(_sdk_error(exc), "body", None)
+    detail = body.get("error", body) if isinstance(body, dict) else None
+    return detail if isinstance(detail, dict) else {}
+
+
 def is_rate_limit_error(exc: BaseException) -> bool:
-    """True for any provider rate-limit/overloaded error (429 or 529)."""
-    return _status_code(exc) in _RATE_LIMIT_STATUS_CODES
+    """Recognize rate limits and overloads forwarded through CLIProxyAPI."""
+    status = _status_code(exc)
+    if status in (502, 503):
+        detail = _error_detail(exc)
+        return (detail.get("code") == "server_is_overloaded"
+                or "last upstream error: server_is_overloaded" in str(detail.get("message", "")))
+    return status in _RATE_LIMIT_STATUS_CODES
 
 
 def is_quota_exhausted(exc: BaseException) -> bool:
@@ -105,13 +115,9 @@ def is_quota_exhausted(exc: BaseException) -> bool:
     """
     if getattr(exc, "code", None) == _QUOTA_MARKER:
         return True
-    body = getattr(exc, "body", None)
-    if isinstance(body, dict):
-        error = body.get("error", body)
-        if isinstance(error, dict) and _QUOTA_MARKER in (
-            error.get("code"), error.get("type"),
-        ):
-            return True
+    detail = _error_detail(exc)
+    if _QUOTA_MARKER in (detail.get("code"), detail.get("type")):
+        return True
     return _QUOTA_MARKER in str(exc)
 
 
@@ -128,9 +134,11 @@ def _retry_after_seconds(exc: BaseException) -> float | None:
     the server spelled it.
     """
     headers = getattr(getattr(_sdk_error(exc), "response", None), "headers", None)
-    if headers is None:
-        return None
-    value = headers.get("retry-after")
+    value = headers.get("retry-after") if headers else None
+    if not value:
+        upstream = _error_detail(exc).get("headers")
+        if isinstance(upstream, dict):
+            value = next((v for k, v in upstream.items() if k.lower() == "retry-after"), None)
     if not value:
         return None
     try:
