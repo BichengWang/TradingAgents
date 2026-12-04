@@ -26,7 +26,12 @@ def refresh_live_links(site_dir: Path) -> None:
     pages = {"index.html", *reports, *(f"{ticker}/index.html" for ticker in tickers)}
     for relative in sorted(pages):
         path = site_dir / relative
-        text = path.read_text(encoding="utf-8")
+        page = path.read_bytes()
+        end = page.rfind(b"</footer>")
+        start = page.rfind(b"<footer", 0, end)
+        if end < 0 or start < 0 or start < page.rfind(b"</article>"):
+            raise WorkflowError(f"Missing report footer: {relative}")
+        footer = page[start:end]
         ticker = relative.split("/", 1)[0] if relative != "index.html" else ""
         campaign = "hub-footer" if relative == f"{ticker}/index.html" else "report-footer"
         target = f"https://altairworld.com/TradingAgents/{quote(ticker, safe='') + '/' if ticker else ''}"
@@ -34,19 +39,17 @@ def refresh_live_links(site_dir: Path) -> None:
         link = (
             f'<a class="altair-live-link md-grid" href="{escape(target, quote=True)}">'
             "Browse the live reports</a>"
-        )
-        # Only our link changes: preserve every other byte of historical HTML.
+        ).encode()
+        # Report bodies can quote our link. Only the site footer owns this one.
         updated, count = re.subn(
-            r'<a class="altair-live-link md-grid" href="[^"]*">Browse the live reports</a>',
+            rb'<a class="altair-live-link md-grid" href="[^"]*">Browse the live reports</a>',
             lambda _match, replacement=link: replacement,
-            text,
+            footer,
         )
         if not count:
-            if "</footer>" not in text:
-                raise WorkflowError(f"Missing report footer: {relative}")
-            updated = text.replace("</footer>", link + "</footer>", 1)
-        if updated != text:
-            path.write_text(updated, encoding="utf-8")
+            updated += link
+        if updated != footer:
+            path.write_bytes(page[:start] + updated + page[end:])
 
 
 def required(page: Tag, selector: str) -> Tag:

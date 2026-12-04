@@ -64,12 +64,12 @@ bash scripts/publish_site.sh --analysis-date 20260923
 Omit `--analysis-date` to add all unpublished local runs, including backfills.
 Each release starts from `gh-pages`, compiles only unpublished runs using the
 report workflow, merges daily summaries, ticker indexes and sitemaps, then
-checks that all historical report pages are unchanged and reachable. Old assets
-remain available for old pages. Historical report pages keep their original
-navigation; the homepage and updated ticker hubs link to the merged history.
+checks each historical report page against the published copy. Old assets remain
+available for old pages. The homepage and updated ticker hubs link to the
+merged history.
 
-After the history check, builds refresh only the shared "Browse the live reports"
-footer link, including on historical pages and releases with no new runs. Reports
+After the history check, builds refresh the shared "Browse the live reports"
+link within each footer, including on releases with no new runs. Reports
 and ticker hubs link to the corresponding `https://altairworld.com/TradingAgents/<TICKER>/`
 hub; the homepage links to the index. Links carry `utm_source=tradingagents`,
 `utm_medium=referral`, and `utm_campaign=report-footer` (reports and index) or
@@ -80,9 +80,11 @@ The normal push extends the prior deployment commit. If another release lands
 while building, the push fails safely; rerun to rebuild against that deployment.
 Running again after a successful release creates no additional release commit.
 `PUBLISH_RETAIN_DATES` only limits which **local** dates to consider; it never
-deletes published dates. If a release exceeds 1,000,000,000 bytes, the publisher
-compacts formatting whitespace in report navigation, preserving article bytes
-and URLs. It refuses the release if the compacted site still exceeds the budget.
+deletes published dates. Every build prints the merged site size and remaining
+capacity. Above 1,000,000,000 bytes, the publisher compacts navigation whitespace
+and flattens ticker menu items whose submenu is empty. Each ticker link keeps
+its label and destination. The publisher checks article hashes after these
+edits and refuses an over-budget build before installing the preview or pushing.
 
 Builds use temporary directories before installing `_site/`. Previous local
 previews are kept in `.tradingagents/site-backups/`; these backups accumulate
