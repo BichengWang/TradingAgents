@@ -93,7 +93,7 @@ if [ "$MODE" = proxy ]; then
   # The proxy can forward a Retry-After longer than the usual five-minute cap.
   export TRADINGAGENTS_RATE_LIMIT_MAX_WAIT="${TRADINGAGENTS_RATE_LIMIT_MAX_WAIT:-600}"
 else
-  CONCURRENCY="${CONCURRENCY:-20}"
+  CONCURRENCY="${CONCURRENCY:-100}"
 fi
 case "$CONCURRENCY" in
   ''|*[!0-9]*) echo "CONCURRENCY must be a positive integer" >&2; exit 1 ;;
