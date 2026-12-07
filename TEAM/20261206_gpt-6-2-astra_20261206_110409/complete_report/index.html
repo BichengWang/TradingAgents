@@ -1,0 +1,854 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-agent LLM trading analysis runs">
+      
+      
+      
+        <link rel="canonical" href="https://bichengwang.github.io/TradingAgents/TEAM/20261206_gpt-6-2-astra_20261206_110409/complete_report/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Trading Analysis Report: TEAM - TradingAgents Reports</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#trading-analysis-report-team" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="TradingAgents Reports" class="md-header__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TradingAgents Reports
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Trading Analysis Report: TEAM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label=Tabs data-md-component=tabs> <div class=md-grid> <ul class=md-tabs__list> <li class=md-tabs__item> <a href=../../.. class=md-tabs__link> TradingAgents Reports </a> <li class=md-tabs__item> <a href=../../../AAPL/ class=md-tabs__link> AAPL </a> <li class=md-tabs__item> <a href=../../../ADBE/ class=md-tabs__link> ADBE </a> <li class=md-tabs__item> <a href=../../../AMAT/ class=md-tabs__link> AMAT </a> <li class=md-tabs__item> <a href=../../../AMD/ class=md-tabs__link> AMD </a> <li class=md-tabs__item> <a href=../../../AMZN/ class=md-tabs__link> AMZN </a> <li class=md-tabs__item> <a href=../../../ANET/ class=md-tabs__link> ANET </a> <li class=md-tabs__item> <a href=../../../ARM/ class=md-tabs__link> ARM </a> <li class=md-tabs__item> <a href=../../../AVGO/ class=md-tabs__link> AVGO </a> <li class=md-tabs__item> <a href=../../../BABA/ class=md-tabs__link> BABA </a> <li class=md-tabs__item> <a href=../../../BE/ class=md-tabs__link> BE </a> <li class=md-tabs__item> <a href=../../../COHR/ class=md-tabs__link> COHR </a> <li class=md-tabs__item> <a href=../../../CRDO/ class=md-tabs__link> CRDO </a> <li class=md-tabs__item> <a href=../../../CRM/ class=md-tabs__link> CRM </a> <li class=md-tabs__item> <a href=../../../DELL/ class=md-tabs__link> DELL </a> <li class=md-tabs__item> <a href=../../../GEV/ class=md-tabs__link> GEV </a> <li class=md-tabs__item> <a href=../../../GOOGL/ class=md-tabs__link> GOOGL </a> <li class=md-tabs__item> <a href=../../../INTC/ class=md-tabs__link> INTC </a> <li class=md-tabs__item> <a href=../../../INTU/ class=md-tabs__link> INTU </a> <li class=md-tabs__item> <a href=../../../JD/ class=md-tabs__link> JD </a> <li class=md-tabs__item> <a href=../../../KGC/ class=md-tabs__link> KGC </a> <li class=md-tabs__item> <a href=../../../KKR/ class=md-tabs__link> KKR </a> <li class=md-tabs__item> <a href=../../../LEN/ class=md-tabs__link> LEN </a> <li class=md-tabs__item> <a href=../../../LITE/ class=md-tabs__link> LITE </a> <li class=md-tabs__item> <a href=../../../LLY/ class=md-tabs__link> LLY </a> <li class=md-tabs__item> <a href=../../../LULU/ class=md-tabs__link> LULU </a> <li class=md-tabs__item> <a href=../../../MCD/ class=md-tabs__link> MCD </a> <li class=md-tabs__item> <a href=../../../META/ class=md-tabs__link> META </a> <li class=md-tabs__item> <a href=../../../MKSI/ class=md-tabs__link> MKSI </a> <li class=md-tabs__item> <a href=../../../MRVL/ class=md-tabs__link> MRVL </a> <li class=md-tabs__item> <a href=../../../MSFT/ class=md-tabs__link> MSFT </a> <li class=md-tabs__item> <a href=../../../MU/ class=md-tabs__link> MU </a> <li class=md-tabs__item> <a href=../../../NBIS/ class=md-tabs__link> NBIS </a> <li class=md-tabs__item> <a href=../../../NFLX/ class=md-tabs__link> NFLX </a> <li class=md-tabs__item> <a href=../../../NKE/ class=md-tabs__link> NKE </a> <li class=md-tabs__item> <a href=../../../NOW/ class=md-tabs__link> NOW </a> <li class=md-tabs__item> <a href=../../../NVDA/ class=md-tabs__link> NVDA </a> <li class=md-tabs__item> <a href=../../../NVO/ class=md-tabs__link> NVO </a> <li class=md-tabs__item> <a href=../../../ORCL/ class=md-tabs__link> ORCL </a> <li class=md-tabs__item> <a href=../../../PDD/ class=md-tabs__link> PDD </a> <li class=md-tabs__item> <a href=../../../PFE/ class=md-tabs__link> PFE </a> <li class=md-tabs__item> <a href=../../../PYPL/ class=md-tabs__link> PYPL </a> <li class=md-tabs__item> <a href=../../../QCOM/ class=md-tabs__link> QCOM </a> <li class=md-tabs__item> <a href=../../../RBLX/ class=md-tabs__link> RBLX </a> <li class=md-tabs__item> <a href=../../../SMCI/ class=md-tabs__link> SMCI </a> <li class=md-tabs__item> <a href=../../../SNDK/ class=md-tabs__link> SNDK </a> <li class=md-tabs__item> <a href=../../../SPGI/ class=md-tabs__link> SPGI </a> <li class=md-tabs__item> <a href=../../../STRL/ class=md-tabs__link> STRL </a> <li class=md-tabs__item> <a href=../../../TCEHY/ class=md-tabs__link> TCEHY </a> <li class=md-tabs__item> <a href=../../ class=md-tabs__link> TEAM </a> <li class=md-tabs__item> <a href=../../../TLT/ class=md-tabs__link> TLT </a> <li class=md-tabs__item> <a href=../../../TMUS/ class=md-tabs__link> TMUS </a> <li class=md-tabs__item> <a href=../../../TSLA/ class=md-tabs__link> TSLA </a> <li class=md-tabs__item> <a href=../../../U/ class=md-tabs__link> U </a> <li class=md-tabs__item> <a href=../../../UBER/ class=md-tabs__link> UBER </a> <li class=md-tabs__item> <a href=../../../UNH/ class=md-tabs__link> UNH </a> <li class=md-tabs__item> <a href=../../../ZM/ class=md-tabs__link> ZM </a> </ul> </div> </nav> </header> <div class=md-container data-md-component=container> <main class=md-main data-md-component=main> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component=sidebar data-md-type=navigation > <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label=Navigation data-md-level=0> <label class=md-nav__title for=__drawer> <a href=../../.. title="TradingAgents Reports" class="md-nav__button md-logo" aria-label="TradingAgents Reports" data-md-component=logo> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg> </a> TradingAgents Reports </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../.. class="md-nav__link md-ellipsis">  TradingAgents Reports  </a> <li class=md-nav__item><a href=../../../AAPL/ class="md-nav__link md-ellipsis">AAPL</a><li class=md-nav__item><a href=../../../ADBE/ class="md-nav__link md-ellipsis">ADBE</a><li class=md-nav__item><a href=../../../AMAT/ class="md-nav__link md-ellipsis">AMAT</a><li class=md-nav__item><a href=../../../AMD/ class="md-nav__link md-ellipsis">AMD</a><li class=md-nav__item><a href=../../../AMZN/ class="md-nav__link md-ellipsis">AMZN</a><li class=md-nav__item><a href=../../../ANET/ class="md-nav__link md-ellipsis">ANET</a><li class=md-nav__item><a href=../../../ARM/ class="md-nav__link md-ellipsis">ARM</a><li class=md-nav__item><a href=../../../AVGO/ class="md-nav__link md-ellipsis">AVGO</a><li class=md-nav__item><a href=../../../BABA/ class="md-nav__link md-ellipsis">BABA</a><li class=md-nav__item><a href=../../../BE/ class="md-nav__link md-ellipsis">BE</a><li class=md-nav__item><a href=../../../COHR/ class="md-nav__link md-ellipsis">COHR</a><li class=md-nav__item><a href=../../../CRDO/ class="md-nav__link md-ellipsis">CRDO</a><li class=md-nav__item><a href=../../../CRM/ class="md-nav__link md-ellipsis">CRM</a><li class=md-nav__item><a href=../../../DELL/ class="md-nav__link md-ellipsis">DELL</a><li class=md-nav__item><a href=../../../GEV/ class="md-nav__link md-ellipsis">GEV</a><li class=md-nav__item><a href=../../../GOOGL/ class="md-nav__link md-ellipsis">GOOGL</a><li class=md-nav__item><a href=../../../INTC/ class="md-nav__link md-ellipsis">INTC</a><li class=md-nav__item><a href=../../../INTU/ class="md-nav__link md-ellipsis">INTU</a><li class=md-nav__item><a href=../../../JD/ class="md-nav__link md-ellipsis">JD</a><li class=md-nav__item><a href=../../../KGC/ class="md-nav__link md-ellipsis">KGC</a><li class=md-nav__item><a href=../../../KKR/ class="md-nav__link md-ellipsis">KKR</a><li class=md-nav__item><a href=../../../LEN/ class="md-nav__link md-ellipsis">LEN</a><li class=md-nav__item><a href=../../../LITE/ class="md-nav__link md-ellipsis">LITE</a><li class=md-nav__item><a href=../../../LLY/ class="md-nav__link md-ellipsis">LLY</a><li class=md-nav__item><a href=../../../LULU/ class="md-nav__link md-ellipsis">LULU</a><li class=md-nav__item><a href=../../../MCD/ class="md-nav__link md-ellipsis">MCD</a><li class=md-nav__item><a href=../../../META/ class="md-nav__link md-ellipsis">META</a><li class=md-nav__item><a href=../../../MKSI/ class="md-nav__link md-ellipsis">MKSI</a><li class=md-nav__item><a href=../../../MRVL/ class="md-nav__link md-ellipsis">MRVL</a><li class=md-nav__item><a href=../../../MSFT/ class="md-nav__link md-ellipsis">MSFT</a><li class=md-nav__item><a href=../../../MU/ class="md-nav__link md-ellipsis">MU</a><li class=md-nav__item><a href=../../../NBIS/ class="md-nav__link md-ellipsis">NBIS</a><li class=md-nav__item><a href=../../../NFLX/ class="md-nav__link md-ellipsis">NFLX</a><li class=md-nav__item><a href=../../../NKE/ class="md-nav__link md-ellipsis">NKE</a><li class=md-nav__item><a href=../../../NOW/ class="md-nav__link md-ellipsis">NOW</a><li class=md-nav__item><a href=../../../NVDA/ class="md-nav__link md-ellipsis">NVDA</a><li class=md-nav__item><a href=../../../NVO/ class="md-nav__link md-ellipsis">NVO</a><li class=md-nav__item><a href=../../../ORCL/ class="md-nav__link md-ellipsis">ORCL</a><li class=md-nav__item><a href=../../../PDD/ class="md-nav__link md-ellipsis">PDD</a><li class=md-nav__item><a href=../../../PFE/ class="md-nav__link md-ellipsis">PFE</a><li class=md-nav__item><a href=../../../PYPL/ class="md-nav__link md-ellipsis">PYPL</a><li class=md-nav__item><a href=../../../QCOM/ class="md-nav__link md-ellipsis">QCOM</a><li class=md-nav__item><a href=../../../RBLX/ class="md-nav__link md-ellipsis">RBLX</a><li class=md-nav__item><a href=../../../SMCI/ class="md-nav__link md-ellipsis">SMCI</a><li class=md-nav__item><a href=../../../SNDK/ class="md-nav__link md-ellipsis">SNDK</a><li class=md-nav__item><a href=../../../SPGI/ class="md-nav__link md-ellipsis">SPGI</a><li class=md-nav__item><a href=../../../STRL/ class="md-nav__link md-ellipsis">STRL</a><li class=md-nav__item><a href=../../../TCEHY/ class="md-nav__link md-ellipsis">TCEHY</a><li class=md-nav__item><a href=../../ class="md-nav__link md-ellipsis">TEAM</a><li class=md-nav__item><a href=../../../TLT/ class="md-nav__link md-ellipsis">TLT</a><li class=md-nav__item><a href=../../../TMUS/ class="md-nav__link md-ellipsis">TMUS</a><li class=md-nav__item><a href=../../../TSLA/ class="md-nav__link md-ellipsis">TSLA</a><li class=md-nav__item><a href=../../../U/ class="md-nav__link md-ellipsis">U</a><li class=md-nav__item><a href=../../../UBER/ class="md-nav__link md-ellipsis">UBER</a><li class=md-nav__item><a href=../../../UNH/ class="md-nav__link md-ellipsis">UNH</a><li class=md-nav__item><a href=../../../ZM/ class="md-nav__link md-ellipsis">ZM</a></ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component=sidebar data-md-type=toc > <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class=md-nav__title for=__toc> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class=md-nav__list data-md-component=toc data-md-scrollfix> <li class=md-nav__item> <a href=#i-analyst-team-reports class="md-nav__link md-ellipsis">  I. Analyst Team Reports  </a> <nav class=md-nav aria-label="I. Analyst Team Reports"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#market-analyst class="md-nav__link md-ellipsis">  Market Analyst  </a> <nav class=md-nav aria-label="Market Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#team-atlassian-corporation-technical-outlook class="md-nav__link md-ellipsis">  TEAM — Atlassian Corporation technical outlook  </a> <li class=md-nav__item> <a href=#what-the-seven-indicators-show class="md-nav__link md-ellipsis">  What the seven indicators show  </a> <li class=md-nav__item> <a href=#what-would-change-the-team-outlook class="md-nav__link md-ellipsis">  What would change the TEAM outlook?  </a> </ul> </nav> <li class=md-nav__item> <a href=#sentiment-analyst class="md-nav__link md-ellipsis">  Sentiment Analyst  </a> <nav class=md-nav aria-label="Sentiment Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#team-atlassian-corporation-november-29december-6-2026 class="md-nav__link md-ellipsis">  TEAM — Atlassian Corporation | November 29–December 6, 2026  </a> <li class=md-nav__item> <a href=#1-source-by-source-breakdown class="md-nav__link md-ellipsis">  1. Source-by-source breakdown  </a> <li class=md-nav__item> <a href=#2-cross-source-divergences-and-alignments class="md-nav__link md-ellipsis">  2. Cross-source divergences and alignments  </a> <li class=md-nav__item> <a href=#3-dominant-narrative-themes class="md-nav__link md-ellipsis">  3. Dominant narrative themes  </a> <li class=md-nav__item> <a href=#4-catalysts-and-risks-to-watch class="md-nav__link md-ellipsis">  4. Catalysts and risks to watch  </a> <li class=md-nav__item> <a href=#5-key-sentiment-signals class="md-nav__link md-ellipsis">  5. Key sentiment signals  </a> </ul> </nav> <li class=md-nav__item> <a href=#news-analyst class="md-nav__link md-ellipsis">  News Analyst  </a> <nav class=md-nav aria-label="News Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#team-weekly-news-and-macro-briefing class="md-nav__link md-ellipsis">  TEAM — Weekly news and macro briefing  </a> <li class=md-nav__item> <a href=#team-what-to-verify-before-attributing-a-stock-move class="md-nav__link md-ellipsis">  TEAM: What to verify before attributing a stock move  </a> <li class=md-nav__item> <a href=#macro-and-market-backdrop class="md-nav__link md-ellipsis">  Macro and market backdrop  </a> <li class=md-nav__item> <a href=#next-catalysts-and-how-to-read-team class="md-nav__link md-ellipsis">  Next catalysts and how to read TEAM  </a> </ul> </nav> <li class=md-nav__item> <a href=#fundamentals-analyst class="md-nav__link md-ellipsis">  Fundamentals Analyst  </a> <nav class=md-nav aria-label="Fundamentals Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#team-atlassian-corporation-fundamental-report class="md-nav__link md-ellipsis">  TEAM — Atlassian Corporation fundamental report  </a> <li class=md-nav__item> <a href=#what-changed-this-week-insider-purchases class="md-nav__link md-ellipsis">  What changed this week: insider purchases  </a> <li class=md-nav__item> <a href=#company-profile class="md-nav__link md-ellipsis">  Company profile  </a> <li class=md-nav__item> <a href=#latest-quarter-operating-leverage-improved-but-cash-fell class="md-nav__link md-ellipsis">  Latest quarter: operating leverage improved, but cash fell  </a> <li class=md-nav__item> <a href=#financial-history-strong-sales-growth-uneven-cash-conversion class="md-nav__link md-ellipsis">  Financial history: strong sales growth, uneven cash conversion  </a> <li class=md-nav__item> <a href=#valuation-use-a-consistent-trailing-baseline class="md-nav__link md-ellipsis">  Valuation: use a consistent trailing baseline  </a> <li class=md-nav__item> <a href=#what-to-verify-next-for-team class="md-nav__link md-ellipsis">  What to verify next for TEAM  </a> </ul> </nav> </ul> </nav> <li class=md-nav__item> <a href=#ii-research-team-decision class="md-nav__link md-ellipsis">  II. Research Team Decision  </a> <nav class=md-nav aria-label="II. Research Team Decision"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#bull-researcher class="md-nav__link md-ellipsis">  Bull Researcher  </a> <li class=md-nav__item> <a href=#bear-researcher class="md-nav__link md-ellipsis">  Bear Researcher  </a> <li class=md-nav__item> <a href=#research-manager class="md-nav__link md-ellipsis">  Research Manager  </a> </ul> </nav> <li class=md-nav__item> <a href=#iii-trading-team-plan class="md-nav__link md-ellipsis">  III. Trading Team Plan  </a> <nav class=md-nav aria-label="III. Trading Team Plan"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#trader class="md-nav__link md-ellipsis">  Trader  </a> </ul> </nav> <li class=md-nav__item> <a href=#iv-risk-management-team-decision class="md-nav__link md-ellipsis">  IV. Risk Management Team Decision  </a> <nav class=md-nav aria-label="IV. Risk Management Team Decision"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#aggressive-analyst class="md-nav__link md-ellipsis">  Aggressive Analyst  </a> <li class=md-nav__item> <a href=#conservative-analyst class="md-nav__link md-ellipsis">  Conservative Analyst  </a> <li class=md-nav__item> <a href=#neutral-analyst class="md-nav__link md-ellipsis">  Neutral Analyst  </a> </ul> </nav> <li class=md-nav__item> <a href=#v-portfolio-manager-decision class="md-nav__link md-ellipsis">  V. Portfolio Manager Decision  </a> <nav class=md-nav aria-label="V. Portfolio Manager Decision"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#portfolio-manager class="md-nav__link md-ellipsis">  Portfolio Manager  </a> </ul> </nav> </ul> </nav> </div> </div> </div> <div class=md-content data-md-component=content> <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="trading-analysis-report-team">Trading Analysis Report: TEAM<a class="headerlink" href="#trading-analysis-report-team" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Analysis date: 2026-12-06</li>
+<li>Rating: Underweight</li>
+<li>Generated: 2026-12-06 11:04:09</li>
+<li>TradingAgents 0.7.1: openai, deep gpt-6.2-astra, quick gpt-6.2-sol</li>
+<li>Analysts: market, sentiment, news, fundamentals; research debate rounds 5, risk debate rounds 5</li>
+<li>Data vendors: core_stock_apis yfinance, technical_indicators yfinance, fundamental_data sec_edgar,yfinance, news_data yfinance, macro_data fred, prediction_markets polymarket</li>
+</ul>
+<h2 id="i-analyst-team-reports">I. Analyst Team Reports<a class="headerlink" href="#i-analyst-team-reports" title="Permanent link">&para;</a></h2>
+<h3 id="market-analyst">Market Analyst<a class="headerlink" href="#market-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Current Price</strong>: $136.45
+<strong>Price As Of</strong>: 2026-12-04</p>
+<h4 id="team-atlassian-corporation-technical-outlook">TEAM — Atlassian Corporation technical outlook<a class="headerlink" href="#team-atlassian-corporation-technical-outlook" title="Permanent link">&para;</a></h4>
+<p><strong>TEAM is back near its November closing low after giving back most of its rebound.</strong> The weekly and daily SuperTrend signals remain down, and volume participation weakened with the latest pullback. The monthly SuperTrend is still up and TEAM remains above its rising 200-day average, so the longer-term picture is mixed. The key question is whether TEAM can hold above the <strong>$133.01 November 19 close</strong> and reclaim <strong>$146.13</strong>, the December 1 rebound close.</p>
+<p>TEAM fell from <strong>$227.61 on October 23</strong> to <strong>$133.01 on November 19</strong>, then recovered to <strong>$146.13 on December 1</strong>. It closed lower in each of the next three sessions. On December 4, it finished at <strong>$136.45</strong>, near the session low of <strong>$135.50</strong>, on <strong>3,030,900 shares</strong>. That puts the November low back in focus, but TEAM has not yet broken it on a closing basis.</p>
+<h4 id="what-the-seven-indicators-show">What the seven indicators show<a class="headerlink" href="#what-the-seven-indicators-show" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>SuperTrend — the weekly signal takes priority.</strong> The <strong>weekly trend is down</strong>, with its trailing line at <strong>$205.15</strong>; the <strong>monthly trend is up</strong>, with its line at <strong>$76.36</strong>; and the <strong>daily trend is down</strong>, with its line at <strong>$166.13</strong>. The monthly reading preserves a constructive longer-term backdrop but does not override the weekly signal. The daily and weekly lines sit <strong>$29.68</strong> and <strong>$68.70</strong> above the verified close, respectively. They are better suited to tracking trend changes than to setting tight stops for short-horizon trades.</li>
+<li><strong>50- and 200-day SMAs — different horizons tell different stories.</strong> TEAM is below a <strong>falling 50-day SMA at $179.09</strong> but above a <strong>rising 200-day SMA at $123.00</strong>. The first shows how much medium-term damage remains to be repaired; the second gives a longer-term benchmark if the November low breaks. Neither average establishes that buyers will defend it.</li>
+<li><strong>RSI — near oversold, but weakening again.</strong> RSI fell back to <strong>30.44</strong>, just above the conventional 30 threshold, after recovering into the mid-30s during the rebound. That argues against treating the low reading as a buy signal. It also makes chasing the downside before a confirmed break vulnerable to a sharp rebound.</li>
+<li><strong>OBV — volume participation weakened with price.</strong> OBV improved from its November 19 trough but gave back about <strong>9.22 million shares of signed volume</strong> over the three declining sessions after December 1. It remains above its November trough, so this is not a fresh OBV breakdown. A turn higher alongside a price reclaim would make a rebound more credible than price alone.</li>
+<li><strong>ATR — the November low is within ordinary trading range.</strong> Daily ATR is <strong>$8.83</strong>, about <strong>6.5%</strong> of the latest close. The <strong>$3.44</strong> between the close and the November 19 closing low is less than half an ATR, so an intraday move through that level would be less informative than a close below it with follow-through. For risk planning, size against the distance to the level that invalidates the setup and allow for gap risk; ATR is not a cap on losses.</li>
+<li><strong>TD-9 — downside exhaustion is developing, not confirmed.</strong> The setup counts are <strong>weekly +5</strong>, <strong>monthly +1</strong>, and <strong>daily +2</strong>, all buy setups still in progress. The weekly count carries the most weight, and none has reached 9. Even a completed setup would flag a reversal watch, not confirm a bottom.</li>
+</ul>
+<h4 id="what-would-change-the-team-outlook">What would change the TEAM outlook?<a class="headerlink" href="#what-would-change-the-team-outlook" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Downside continuation:</strong> A daily close below <strong>$133.01</strong>, followed by further weakness and declining OBV, would strengthen the bearish case. The rising <strong>200-day SMA near $123.00</strong> would then be a longer-term reference, not a downside target or a guaranteed floor.</li>
+<li><strong>Tactical rebound:</strong> A close back above <strong>$146.13</strong> that holds, with RSI moving higher and OBV turning up, would improve the rebound case. The <strong>$153.68–$154.90</strong> area, marked by the November 6 and 9 closes, is the next nearby reference. That would still be a countertrend recovery unless TEAM also clears its then-current daily SuperTrend line.</li>
+<li><strong>Primary trend change:</strong> A weekly close above the then-current weekly SuperTrend line, now <strong>$205.15</strong>, would be the stronger signal that the primary trend has changed. Until then, a rebound and a weekly reversal are distinct scenarios.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>TEAM indicator</th>
+<th>Latest reading</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SuperTrend</td>
+<td>Weekly <strong>down $205.15</strong>; monthly <strong>up $76.36</strong>; daily <strong>down $166.13</strong></td>
+<td>Give the weekly signal priority; use daily closes to judge early repair.</td>
+</tr>
+<tr>
+<td>50-day SMA</td>
+<td><strong>$179.09</strong>, falling</td>
+<td>A medium-term benchmark above price; a bounce alone does not repair the trend.</td>
+</tr>
+<tr>
+<td>200-day SMA</td>
+<td><strong>$123.00</strong>, rising</td>
+<td>Longer-term reference if the November closing low breaks.</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td><strong>30.44</strong></td>
+<td>Look for sustained improvement rather than reading near-30 RSI as a reversal.</td>
+</tr>
+<tr>
+<td>ATR</td>
+<td><strong>$8.83</strong></td>
+<td>The November low is less than half an ATR away; prioritize closes and follow-through over intraday touches.</td>
+</tr>
+<tr>
+<td>OBV</td>
+<td>Down about <strong>9.22M</strong> signed shares after December 1</td>
+<td>Look for OBV to rise on a reclaim or weaken further on a breakdown.</td>
+</tr>
+<tr>
+<td>TD-9</td>
+<td>Weekly <strong>+5</strong>; monthly <strong>+1</strong>; daily <strong>+2</strong></td>
+<td>Exhaustion setups are in progress; none is complete.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentiment-analyst">Sentiment Analyst<a class="headerlink" href="#sentiment-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Overall Sentiment:</strong> <strong>Mildly Bearish</strong> (Score: 4.2/10)
+<strong>Confidence:</strong> Low</p>
+<h4 id="team-atlassian-corporation-november-29december-6-2026">TEAM — Atlassian Corporation | November 29–December 6, 2026<a class="headerlink" href="#team-atlassian-corporation-november-29december-6-2026" title="Permanent link">&para;</a></h4>
+<h4 id="1-source-by-source-breakdown">1. Source-by-source breakdown<a class="headerlink" href="#1-source-by-source-breakdown" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Yahoo Finance news — unavailable.</strong> The vendor request failed, so there are no headlines to assess institutional framing or verify the events discussed on StockTwits. The outage is not a sentiment signal for TEAM.</li>
+<li><strong>StockTwits — mildly bearish from the text, not from user tags.</strong> Of 25 recent messages, 0 were tagged Bullish, 0 Bearish, and all 25 were unlabeled. With no labeled posts, the bullish-to-bearish ratio is undefined. The visible posts run from November 30 to December 6. One account, @openclassaction2, wrote 9 of 25 posts (36%), including all five of the newest. Those posts repeatedly argued that AI agents could reduce the need for tickets, boards, and paid collaboration seats, while also questioning whether AI vendors’ own revenue momentum supports that displacement thesis. A November 30 post by @QuAntPlay101 echoed the seat-pricing risk across enterprise software. This is a prominent narrative, not evidence of a broad retail consensus.</li>
+<li><strong>StockTwits counterpoints and event claims.</strong> Seven posts discussed reported CEO buying. On December 4, @BigAllergies cited Form 4 filings for about $3.9 million in purchases by Michael Cannon-Brookes: 26,800 TEAM shares at $142.86–$146.41 from November 30 to December 1. Other posts cited 13,400-share lots of roughly $1.9–$2.0 million; some reports appear to overlap, and the filings were not supplied, so the posts should not be counted as seven transactions or added together. @AdamBrennan2 described the latest earnings release as warmer in tone on December 3, a subjective read rather than a guidance update. On December 4, @Techdamentals recalled TEAM falling 16.15% the session after its November 5 report despite adjusted EPS of $1.65 versus $1.43 expected, while the S&amp;P 500 rose 0.31%. Those figures are poster-reported and describe an episode outside the review window, not this week’s performance or proof of why TEAM sold off.</li>
+<li><strong>Reddit — not collected.</strong> Collection was disabled for r/wallstreetbets, r/stocks, and r/investing. There is no basis to assess stance or engagement in any of those communities.</li>
+</ul>
+<h4 id="2-cross-source-divergences-and-alignments">2. Cross-source divergences and alignments<a class="headerlink" href="#2-cross-source-divergences-and-alignments" title="Permanent link">&para;</a></h4>
+<p>There is no cross-source comparison to make: StockTwits is the only usable feed. Within it, AI and seat-demand concerns dominate the newest posts, while reported insider buying and the warmer-tone observation provide a constructive counterpoint. The negative tilt is concentrated, not independently corroborated. That supports a mild bearish reading with low confidence, not a strong bearish call or a conclusion about institutional sentiment.</p>
+<h4 id="3-dominant-narrative-themes">3. Dominant narrative themes<a class="headerlink" href="#3-dominant-narrative-themes" title="Permanent link">&para;</a></h4>
+<p>The main debate is whether AI agents will <strong>replace work tracked in TEAM products or complement the software that coordinates it</strong>. Posts describe two distinct risks: automation could reduce the number of paid users, and companies could shift software budgets toward AI even before actual seat counts fall. Neither mechanism is demonstrated in the data. The same frequent poster’s skepticism about AI vendors’ revenue momentum complicates the immediate replacement narrative without ruling out longer-term seat pressure. The insider-buying discussion is supportive, but it does not resolve that operating question.</p>
+<h4 id="4-catalysts-and-risks-to-watch">4. Catalysts and risks to watch<a class="headerlink" href="#4-catalysts-and-risks-to-watch" title="Permanent link">&para;</a></h4>
+<p>Future TEAM disclosures on paid seats, renewals, AI adoption and monetization, and guidance would help distinguish feared seat compression from actual demand deterioration. The underlying Form 4 filings would clarify the size and sequence of the reported purchases. December 4 index-inclusion chatter from @cubie was speculative for TEAM; the material confirms no inclusion decision or upcoming catalyst date. Treat the 4.2 score as a limited read of the conversation to weigh alongside fundamentals and technicals, not a price forecast.</p>
+<h4 id="5-key-sentiment-signals">5. Key sentiment signals<a class="headerlink" href="#5-key-sentiment-signals" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI substitution and paid-seat pressure</td>
+<td>Bearish</td>
+<td>StockTwits</td>
+<td>@openclassaction2 authored 9 of 25 posts, including the latest five; @QuAntPlay101 separately echoed sector-wide per-seat pricing concerns.</td>
+</tr>
+<tr>
+<td>Reported CEO purchases</td>
+<td>Bullish counterpoint</td>
+<td>StockTwits</td>
+<td>Seven mentions; one cited about $3.9 million for 26,800 TEAM shares. The filings were not supplied, and the reports may overlap.</td>
+</tr>
+<tr>
+<td>Earnings framing</td>
+<td>Mixed</td>
+<td>StockTwits</td>
+<td>One warmer-tone interpretation contrasted with a retrospective account of a 16.15% post-earnings drop despite an adjusted EPS beat.</td>
+</tr>
+<tr>
+<td>Index-inclusion chatter</td>
+<td>Inconclusive</td>
+<td>StockTwits</td>
+<td>December 4 candidate discussion and disappointment did not establish an official TEAM decision.</td>
+</tr>
+<tr>
+<td>Institutional and Reddit corroboration</td>
+<td>Not assessable</td>
+<td>Yahoo Finance / Reddit</td>
+<td>News request failed; Reddit collection was disabled.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="news-analyst">News Analyst<a class="headerlink" href="#news-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="team-weekly-news-and-macro-briefing">TEAM — Weekly news and macro briefing<a class="headerlink" href="#team-weekly-news-and-macro-briefing" title="Permanent link">&para;</a></h4>
+<p><strong>Atlassian Corporation (TEAM, Nasdaq) | Nov. 30–Dec. 6, 2026 | As of Dec. 6</strong></p>
+<p><strong>The main verified risk for TEAM is higher real yields heading into the Dec. 9 Fed decision.</strong> The 10-year U.S. real yield rose 16 basis points from Nov. 27 to Dec. 3, a headwind for software valuations. Polymarket priced a 25 bp hike at 97%, so the bigger question for TEAM is whether the Fed signals more tightening in 2027 than markets expect. The TEAM news feed was unavailable, so this is a macro assessment, not a verdict on the company or its stock performance.</p>
+<h4 id="team-what-to-verify-before-attributing-a-stock-move">TEAM: What to verify before attributing a stock move<a class="headerlink" href="#team-what-to-verify-before-attributing-a-stock-move" title="Permanent link">&para;</a></h4>
+<p>The company-news vendor did not return data. That does <strong>not</strong> establish that the week was quiet: TEAM’s weekly return, volume, analyst revisions, and company-specific announcements could not be verified. Check <a href="https://investors.atlassian.com/">Atlassian investor relations</a> and <a href="https://www.sec.gov/edgar/search/">SEC filings</a> before attributing a move to rates or software sentiment. The most useful checks are cloud revenue growth and migration progress, paid-seat expansion and renewals, and whether Rovo adoption is translating into paid upgrades or stronger cash flow. These are watch items, not reported developments this week.</p>
+<h4 id="macro-and-market-backdrop">Macro and market backdrop<a class="headerlink" href="#macro-and-market-backdrop" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>The Treasury move was led by real yields.</strong> From Nov. 27 to Dec. 3, the <a href="https://fred.stlouisfed.org/series/DGS2">2-year Treasury yield</a> rose <strong>17 bp to 4.86%</strong>, the <a href="https://fred.stlouisfed.org/series/DGS10">10-year nominal yield</a> rose <strong>14 bp to 5.08%</strong>, and the <a href="https://fred.stlouisfed.org/series/DFII10">10-year real yield</a> rose <strong>16 bp to 2.95%</strong>. The nominal-minus-real spread narrowed slightly rather than widening. That makes the higher discount rate—not a rise in market-implied inflation compensation—the more direct valuation concern for TEAM. The <a href="https://fred.stlouisfed.org/series/T10Y2Y">2s10s curve</a> was still positive at <strong>+22 bp</strong> on Dec. 4, versus +25 bp on Nov. 27.</li>
+<li><strong>Inflation remained firm, but the labor data were mixed.</strong> October <a href="https://fred.stlouisfed.org/series/CPIAUCSL">headline CPI</a> rose <strong>0.35% month over month</strong> on a seasonally adjusted basis; <a href="https://fred.stlouisfed.org/series/PCEPI">headline PCE</a> rose <strong>3.84% year over year</strong> and <a href="https://fred.stlouisfed.org/series/PCEPILFE">core PCE</a> <strong>3.26%</strong>. November <a href="https://fred.stlouisfed.org/series/PAYEMS">payrolls</a> fell <strong>6,000</strong> after rising 144,000 in October, while <a href="https://fred.stlouisfed.org/series/UNRATE">unemployment</a> edged down to <strong>4.0%</strong> from 4.1%. With <a href="https://fred.stlouisfed.org/series/GDPC1">Q3 real GDP</a> up <strong>2.29% year over year</strong>, the evidence points to softer hiring, not a clear contraction. For TEAM, weaker hiring is a reason to watch customer seat expansion, not evidence that it has already slowed.</li>
+<li><strong>Friday’s tech selloff did not erase the week’s gains.</strong> The <a href="https://fred.stlouisfed.org/series/NASDAQ100">Nasdaq-100</a> fell <strong>2.59% on Dec. 4</strong> but finished <strong>0.63% above Nov. 27</strong>. <a href="https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-end-lower-225808140.html">Market coverage</a> highlighted Nvidia weakness and a separate post-quantum security trade; neither establishes a TEAM catalyst. The <a href="https://fred.stlouisfed.org/series/VIXCLS">VIX</a> was <strong>18.46</strong> and <a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">U.S. high-yield spreads</a> were <strong>348 bp</strong> in the latest available observations, both from Dec. 3, so they do not confirm how broad Friday’s risk reduction was.</li>
+<li><strong>Outside the U.S., inflation is also worth watching.</strong> The <a href="https://fred.stlouisfed.org/series/ECBDFR">ECB deposit rate</a> was unchanged at <strong>2.50%</strong> through Dec. 4, while FRED’s <a href="https://fred.stlouisfed.org/series/CP0000EZ19M086NEST">19-country euro-area HICP series</a> was up <strong>4.01% year over year</strong> in October. <a href="https://fred.stlouisfed.org/series/DCOILWTICO">WTI</a> rose from <strong>$82.77</strong> on Nov. 30 to <strong>$86.72</strong> on Dec. 1, the latest available print. That early-week rebound is an inflation watch item, not a verified full-week oil trend.</li>
+</ul>
+<h4 id="next-catalysts-and-how-to-read-team">Next catalysts and how to read TEAM<a class="headerlink" href="#next-catalysts-and-how-to-read-team" title="Permanent link">&para;</a></h4>
+<p><strong>Dec. 9 Fed decision:</strong> The current target range is <strong>3.75%–4.00%</strong>. Polymarket’s <strong>97%</strong> price for a 25 bp hike was up <strong>2.4 percentage points</strong> over the week on <strong>$22.9 million</strong> in reported volume; the hold contract traded at <strong>2%</strong>. January was less settled: <strong>54%</strong> for another 25 bp hike versus <strong>42%</strong> for a hold. These are venue-specific odds, not fed-funds futures pricing. Cross-check futures or OIS before assuming the hike is fully priced; then watch the Fed’s projections, press conference, and the 2-year yield for changes in the expected path.</p>
+<p><strong>Confirmation after the decision:</strong> If real yields extend above <strong>2.95%</strong> and TEAM lags a software benchmark such as <strong>IGV</strong>, check for fresh company disclosures before attributing the weakness to rates. If real yields fall, credit spreads stay contained, and TEAM strengthens relative to IGV, that is better evidence of valuation relief. Falling yields <strong>with widening credit spreads</strong> would instead keep enterprise demand risk in focus. November CPI is the next inflation check; Polymarket lists a <strong>Dec. 11</strong> contract resolution, but the individual contracts are thinly traded. Its <strong>36%</strong> price for a U.S. recession by end-2027 is likewise best treated as a scenario indicator given only about <strong>$67,000</strong> in reported volume.</p>
+<table>
+<thead>
+<tr>
+<th>Watch item</th>
+<th>Latest verified evidence</th>
+<th>What to check for TEAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company-specific news</td>
+<td>TEAM news feed unavailable; no weekly return or catalyst verified</td>
+<td>Check company releases, SEC filings, and relative performance before assigning a cause</td>
+</tr>
+<tr>
+<td>Dec. 9 Fed decision</td>
+<td>Polymarket: 97% for +25 bp; January: 54% hike vs. 42% hold</td>
+<td>Focus on the projected 2027 rate path and the 2-year yield, not just the headline decision</td>
+</tr>
+<tr>
+<td>Valuation pressure</td>
+<td>10-year nominal <strong>5.08%</strong>; 10-year real <strong>2.95%</strong>, both Dec. 3</td>
+<td>Track real yields and TEAM versus IGV after the announcement</td>
+</tr>
+<tr>
+<td>Enterprise demand</td>
+<td>November payrolls <strong>−6,000</strong>; unemployment <strong>4.0%</strong></td>
+<td>Look for confirmation in paid-seat expansion, renewals, and cloud guidance</td>
+</tr>
+<tr>
+<td>Market risk</td>
+<td>Nasdaq-100 <strong>−2.59% Friday</strong>, <strong>+0.63% for the week</strong>; credit data lag Friday</td>
+<td>Refresh credit and volatility readings before calling the tech selloff broad risk aversion</td>
+</tr>
+<tr>
+<td>Inflation follow-through</td>
+<td>October core PCE <strong>+3.26% YoY</strong>; November CPI contracts list Dec. 11 resolution</td>
+<td>Verify the official release timing and watch whether the print changes January rate expectations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fundamentals-analyst">Fundamentals Analyst<a class="headerlink" href="#fundamentals-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="team-atlassian-corporation-fundamental-report">TEAM — Atlassian Corporation fundamental report<a class="headerlink" href="#team-atlassian-corporation-fundamental-report" title="Permanent link">&para;</a></h4>
+<p><strong>As of December 6, 2026 | Review week: November 30–December 6 | Nasdaq (NMS) | Technology / Application Software</strong></p>
+<p><strong>Bottom line:</strong> The clearest new signal this week was CEO Mike Cannon-Brookes’s <strong>$5.88 million of reported TEAM purchases</strong>. The latest financial statements show a stronger operating business: September-quarter revenue grew <strong>23.7% year over year</strong>, and GAAP operating margin rose to <strong>10.7% from −6.7%</strong>. But cash and equivalents were <strong>52% lower year over year</strong>, and the SEC-derived trailing free cash flow yield is <strong>4.85%</strong>, below the <strong>5.81%</strong> implied by the vendor snapshot. The key question is whether the operating turnaround can persist while TEAM rebuilds its liquidity.</p>
+<p>The statement data are SEC EDGAR facts available by December 6. The latest quarter supplied ended <strong>September 30, 2026</strong> (Q1 FY2027); the latest fiscal year ended <strong>June 30, 2026</strong>. The insider feed provides transaction dates for the review week. The available tools do not establish whether there were other releases or guidance changes during the week, or provide a verified weekly closing price.</p>
+<h4 id="what-changed-this-week-insider-purchases">What changed this week: insider purchases<a class="headerlink" href="#what-changed-this-week-insider-purchases" title="Permanent link">&para;</a></h4>
+<p>Cannon-Brookes reported indirect purchases of <strong>13,400 TEAM shares on each of November 30, December 1, and December 2</strong>. In total, that was <strong>40,200 shares for $5,884,127</strong>, or <strong>$146.37 per share</strong> on a weighted-average basis. Individual reported execution prices ranged from <strong>$142.86 to $149.98</strong>.</p>
+<ul>
+<li>These were part of a larger series: the feed shows <strong>14 same-sized purchases from November 11 through December 2</strong>, totaling <strong>187,600 shares and $27.06 million</strong>. It is one repeat buyer, not broad-based insider buying. The feed does not include Form 4 footnotes or trading-plan status, so it does not establish whether the purchases were discretionary.</li>
+<li>Five directors received December 1 stock awards covering <strong>9,925 shares</strong> in total at no purchase cost. Those were compensation grants, not cash purchases. <strong>No insider sales appear in the feed during the review week.</strong> For context, the CFO and two other officers reported about <strong>$3.02 million</strong> in sales on November 16 and 19, outside the window.</li>
+</ul>
+<h4 id="company-profile">Company profile<a class="headerlink" href="#company-profile" title="Permanent link">&para;</a></h4>
+<p>TEAM sells software for project tracking, software development, knowledge management, and IT service management. Core products include <strong>Jira</strong>, <strong>Confluence</strong>, <strong>Jira Service Management</strong>, and <strong>Trello</strong>. Its cloud subscriptions and self-managed Data Center offerings give customers different deployment options. For the growth thesis, the most useful measures to verify are cloud revenue growth, paid-seat expansion, renewal behavior, and cross-selling across products. The supplied statements show consolidated growth but do not separate these drivers from pricing, acquisitions, or currency effects.</p>
+<h4 id="latest-quarter-operating-leverage-improved-but-cash-fell">Latest quarter: operating leverage improved, but cash fell<a class="headerlink" href="#latest-quarter-operating-leverage-improved-but-cash-fell" title="Permanent link">&para;</a></h4>
+<p><strong>Income statement.</strong> September-quarter revenue rose to <strong>$1.772 billion from $1.433 billion</strong>. Gross profit increased to <strong>$1.510 billion from $1.175 billion</strong>, lifting gross margin to <strong>85.2% from 82.0%</strong>. Implied operating expenses rose only about <strong>$50 million</strong>, against a <strong>$335 million</strong> increase in gross profit. As a result, GAAP operating income swung to <strong>$189 million from a $96 million loss</strong>, and net income reached <strong>$91 million</strong>, or <strong>$0.35 per diluted share</strong>, versus a <strong>$52 million loss</strong>, or <strong>−$0.20</strong>.</p>
+<p><strong>Sequential check.</strong> The vendor does not return a standalone June-quarter income statement. Subtracting the first three quarters from the rounded FY2026 totals implies June-quarter revenue of <strong>about $1.766 billion</strong>, operating income of <strong>$210 million</strong>, and net income of <strong>$139 million</strong>. September revenue was therefore roughly flat sequentially, and profit was lower. The year-over-year turnaround is clear; the sequential figures do not show another step up.</p>
+<p><strong>Cash flow.</strong> Operating cash flow rose to <strong>$469 million from $129 million</strong>. After <strong>$6 million</strong> of capital expenditure, free cash flow was <strong>$463 million</strong>, versus <strong>$115 million</strong> a year earlier; FCF margin rose to <strong>26.1% from 8.0%</strong>. Even so, <strong>$588 million of net financing outflows</strong> more than absorbed operating inflows. Cash and equivalents fell <strong>$119 million</strong> from June. The abbreviated cash flow statement does not identify how much of the financing outflow was discretionary versus contractual.</p>
+<p><strong>Balance sheet.</strong> At September 30, TEAM had <strong>$5.511 billion of assets, $4.600 billion of liabilities, and $911 million of equity</strong>. Cash and equivalents were <strong>$1.121 billion</strong>, down from <strong>$1.240 billion</strong> in June and <strong>$2.322 billion</strong> a year earlier. Current assets of <strong>$2.265 billion</strong> against <strong>$3.129 billion</strong> of current liabilities left <strong>negative working capital of $864 million</strong>, versus positive <strong>$756 million</strong> a year earlier. The current ratio fell to <strong>0.72× from 1.26×</strong> year over year, and the vendor reports debt-to-equity of <strong>1.35×</strong>. This warrants checking debt maturities and available credit, not assuming distress: the abbreviated balance sheet does not distinguish deferred subscription revenue from near-term cash obligations or establish verified net debt.</p>
+<h4 id="financial-history-strong-sales-growth-uneven-cash-conversion">Financial history: strong sales growth, uneven cash conversion<a class="headerlink" href="#financial-history-strong-sales-growth-uneven-cash-conversion" title="Permanent link">&para;</a></h4>
+<p>Amounts in <strong>USD millions</strong>, except diluted EPS and percentages. FCF is operating cash flow less capital expenditure.</p>
+<table>
+<thead>
+<tr>
+<th>Fiscal year ended June 30</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">YoY growth</th>
+<th style="text-align: right;">Gross margin</th>
+<th style="text-align: right;">GAAP operating income</th>
+<th style="text-align: right;">GAAP net income</th>
+<th style="text-align: right;">Diluted EPS</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">FCF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021</td>
+<td style="text-align: right;">2,089</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">84.1%</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">−579</td>
+<td style="text-align: right;">−$2.32</td>
+<td style="text-align: right;">790</td>
+<td style="text-align: right;">758</td>
+</tr>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">2,803</td>
+<td style="text-align: right;">34.2%</td>
+<td style="text-align: right;">83.8%</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">−520</td>
+<td style="text-align: right;">−$2.05</td>
+<td style="text-align: right;">821</td>
+<td style="text-align: right;">750</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">3,535</td>
+<td style="text-align: right;">26.1%</td>
+<td style="text-align: right;">82.1%</td>
+<td style="text-align: right;">−345</td>
+<td style="text-align: right;">−487</td>
+<td style="text-align: right;">−$1.90</td>
+<td style="text-align: right;">868</td>
+<td style="text-align: right;">842</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">4,359</td>
+<td style="text-align: right;">23.3%</td>
+<td style="text-align: right;">81.6%</td>
+<td style="text-align: right;">−117</td>
+<td style="text-align: right;">−300</td>
+<td style="text-align: right;">−$1.16</td>
+<td style="text-align: right;">1,448</td>
+<td style="text-align: right;">1,415</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">5,215</td>
+<td style="text-align: right;">19.6%</td>
+<td style="text-align: right;">82.8%</td>
+<td style="text-align: right;">−130</td>
+<td style="text-align: right;">−257</td>
+<td style="text-align: right;">−$0.98</td>
+<td style="text-align: right;">1,460</td>
+<td style="text-align: right;">1,415</td>
+</tr>
+<tr>
+<td>2026</td>
+<td style="text-align: right;">6,572</td>
+<td style="text-align: right;">26.0%</td>
+<td style="text-align: right;">84.8%</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">−54</td>
+<td style="text-align: right;">−$0.21</td>
+<td style="text-align: right;">1,353</td>
+<td style="text-align: right;">1,319</td>
+</tr>
+</tbody>
+</table>
+<p>Revenue more than tripled from FY2021 to FY2026, a <strong>25.8% compound annual growth rate</strong>, but TEAM posted a GAAP net loss in every fiscal year shown. FY2026 returned to a small operating profit and narrowed its net loss by <strong>$203 million</strong>. Cash conversion moved the other way: FY2026 FCF declined <strong>6.8%</strong>, and FCF margin fell to <strong>20.1% from 27.1%</strong>. Net investing and financing outflows increased to <strong>$807 million</strong> and <strong>$1.800 billion</strong>, respectively, from <strong>$342 million</strong> and <strong>$783 million</strong> in FY2025. Fiscal year-end cash dropped from <strong>$2.513 billion to $1.240 billion</strong>.</p>
+<h4 id="valuation-use-a-consistent-trailing-baseline">Valuation: use a consistent trailing baseline<a class="headerlink" href="#valuation-use-a-consistent-trailing-baseline" title="Permanent link">&para;</a></h4>
+<p>Adding the September 2026 quarter to FY2026 and removing the September 2025 quarter gives trailing revenue of <strong>$6.911 billion</strong>, gross profit of <strong>$5.910 billion</strong>, GAAP operating income of <strong>$295 million</strong> (<strong>4.3% margin</strong>), and GAAP net income of <strong>$89 million</strong>. Operating cash flow of <strong>$1.693 billion</strong> less <strong>$26 million</strong> of capex gives <strong>$1.667 billion of FCF</strong>. That is <strong>14.5% higher</strong> than the prior trailing period, but FCF margin fell to <strong>24.1% from 26.7%</strong> because sales grew faster.</p>
+<p>At the vendor’s <strong>$34.37 billion</strong> market capitalization, TEAM trades at roughly <strong>5.0× trailing sales</strong> and <strong>20.6× SEC-derived trailing FCF</strong>, a <strong>4.85% cash flow yield</strong>. The vendor’s <strong>$2.00 billion FCF</strong> and <strong>7.60% operating margin</strong> do not reconcile with the same-period statement calculations; the vendor does not specify the basis for those fields. Use the SEC-derived figures as the comparison baseline, and check stock-based compensation and working-capital timing before treating FCF as recurring cash available to shareholders.</p>
+<p>The vendor reports <strong>413.5× trailing P/E on $0.33 EPS</strong>, versus <strong>20.4× forward P/E on $6.70 estimated EPS</strong>. The basis of the forward estimate is unspecified, so the gap should not be read as a comparable GAAP earnings forecast. At an unchanged <strong>20×</strong> multiple, a <strong>20%</strong> cut to that estimate would take illustrative valuation from about <strong>$134 to $107 per share</strong>. This is a sensitivity check, not a price target. Other snapshot metrics include <strong>37.8× book</strong>, <strong>$681 million EBITDA</strong>, <strong>7.75% ROE</strong>, <strong>5.85% ROA</strong>, <strong>1.21 beta</strong>, <strong>no dividend yield</strong>, and a <strong>$56.01–$229.96</strong> 52-week range.</p>
+<h4 id="what-to-verify-next-for-team">What to verify next for TEAM<a class="headerlink" href="#what-to-verify-next-for-team" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Test whether margins hold in the December quarter.</strong> The prior-year benchmarks are <strong>$1.586 billion revenue, a $48 million GAAP operating loss, and $169 million FCF</strong>. A useful monitoring threshold—not guidance—is revenue above <strong>$1.90 billion</strong> (about 20% growth), positive GAAP operating income, and higher year-over-year FCF. Examine cloud growth and expense detail to see whether the improvement is repeatable.</li>
+<li><strong>Reconcile cash generation with capital allocation.</strong> Start with <strong>$1.121 billion in cash</strong> and the <strong>$864 million working-capital deficit</strong>. Check deferred revenue, debt maturities, credit availability, and the split between repurchases and debt-related financing payments. Another quarter in which net financing outflows exceed FCF would make that breakdown more important.</li>
+<li><strong>Verify the two inputs that could distort the valuation signal.</strong> Check the forward EPS definition and diluted share-count assumptions before relying on the <strong>20.4×</strong> multiple. Review the CEO’s Form 4 footnotes and post-transaction holdings before treating the purchases as a new discretionary signal.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Key point</th>
+<th>Evidence as of December 6, 2026</th>
+<th>Why it matters for TEAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This week’s insider activity</td>
+<td>CEO bought 40,200 shares for $5.88M at a $146.37 weighted average; no sales shown in the weekly feed</td>
+<td>Meaningful repeat buying by one insider; verify plan and ownership details</td>
+</tr>
+<tr>
+<td>Revenue and profitability</td>
+<td>September sales +23.7% YoY; GAAP operating margin 10.7% vs. −6.7%</td>
+<td>Strong year-over-year operating leverage; implied June profit was higher</td>
+</tr>
+<tr>
+<td>Annual cash conversion</td>
+<td>FY2026 revenue +26.0%; FCF −6.8%; FCF margin 20.1% vs. 27.1%</td>
+<td>Sales growth did not translate into more annual free cash flow</td>
+</tr>
+<tr>
+<td>Latest-quarter cash flow</td>
+<td>$463M FCF vs. $115M a year earlier; $588M net financing outflow</td>
+<td>Better operating cash generation did not increase cash balances</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>$1.121B cash; 0.72× current ratio; −$864M working capital</td>
+<td>Deferred-revenue mix, debt maturities, and financing choices are key checks</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>~5.0× trailing sales; 20.6× SEC-derived FCF; 20.4× vendor forward P/E</td>
+<td>Use the reconciled cash baseline and verify the earnings estimate basis</td>
+</tr>
+<tr>
+<td>Next confirmation</td>
+<td>Prior December quarter: $1.586B sales, −$48M GAAP operating income, $169M FCF</td>
+<td>Look for sustained growth, positive operating income, and better cash conversion together</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii-research-team-decision">II. Research Team Decision<a class="headerlink" href="#ii-research-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="bull-researcher">Bull Researcher<a class="headerlink" href="#bull-researcher" title="Permanent link">&para;</a></h3>
+<p>Bull Analyst: ## TEAM — Opening bull case</p>
+<p>I’d start building a modest, long-term position in <strong>TEAM</strong> near its December 4 close of <strong>$136.45</strong>. I’m not calling a bottom. I’m arguing that the selloff and the AI seat-loss narrative deserve less weight than the improvement we can already measure in the business.</p>
+<p><strong>Start with the operating leverage.</strong> September-quarter revenue grew <strong>23.7% year over year to $1.77 billion</strong>, and GAAP operating margin swung from <strong>−6.7% to +10.7%</strong>. Gross profit rose <strong>$335 million</strong> while implied operating expenses rose only about <strong>$50 million</strong>. Free cash flow increased to <strong>$463 million from $115 million</strong>. Revenue was roughly flat sequentially and FY2026 free cash flow fell <strong>6.8%</strong>, so I wouldn’t annualize one strong quarter. But the year-over-year results show what TEAM can earn when revenue grows faster than costs. That matters more than whether the stock looks oversold.</p>
+<p><strong>The AI bear case is credible, but fewer seats don’t necessarily mean a less valuable platform.</strong> Agents could reduce the number of paid users or divert software budgets without anyone uninstalling Jira. That’s the risk I’d take seriously. The counterpoint is that Jira, Confluence, and Jira Service Management hold workflows, approvals, and institutional knowledge that agents can work <em>within</em>. Replacing manual ticket handling is easier than replacing the system that tracks what happened and who approved it. Cloud migrations and cross-selling into IT service management give TEAM growth opportunities beyond adding Jira seats. I’d treat Rovo monetization as upside to verify, not revenue to count on. And with <strong>nine of 25 StockTwits posts coming from one account</strong>, the sentiment report tells me what investors fear, not whether customers are renewing or cutting seats.</p>
+<p><strong>The valuation can work without a richer multiple.</strong> TEAM trades at roughly <strong>20.6× SEC-derived trailing free cash flow of $1.67 billion</strong>, a <strong>4.85% yield</strong>. I’d use that baseline rather than lean on the vendor’s forward P/E, whose earnings basis is unclear. If annual revenue growth slowed to <strong>15%</strong> and the trailing free cash flow margin held near <strong>24%</strong>, revenue would reach about <strong>$7.95 billion</strong> and free cash flow about <strong>$1.91 billion</strong>. That’s roughly <strong>14% illustrative equity upside</strong> at an unchanged multiple and share count—not guidance, and not a reason to ignore stock-based compensation or dilution.</p>
+<p><strong>Liquidity is the strongest bear point.</strong> Cash fell <strong>52% year over year to $1.12 billion</strong>, and September’s <strong>$588 million</strong> of net financing outflows exceeded free cash flow. I want to see how much of the <strong>$864 million working-capital deficit</strong> reflects deferred subscription revenue versus near-term cash obligations, and what debt maturities are ahead. CEO Mike Cannon-Brookes’s reported <strong>$5.88 million</strong> in indirect TEAM purchases at an average <strong>$146.37</strong> is encouraging, but it’s one repeat buyer, the trading-plan details are unverified, and his purchase price isn’t a floor.</p>
+<p><strong>How I’d act:</strong> Keep the initial TEAM position small. The weekly trend is down, and the rise in real yields into the December 9 Fed decision is a genuine valuation headwind. A sustained reclaim of <strong>$146.13</strong> with improving on-balance volume would make me more willing to add; a close below <strong>$133.01</strong> with follow-through would make me pause. The more important test is the December quarter: roughly <strong>$1.90 billion</strong> in revenue, positive GAAP operating income, and free cash flow above last year’s <strong>$169 million</strong> would show the improvement is carrying forward.</p>
+<p>The question I’d put to the bear: <strong>Where is the evidence that AI is weakening renewals or paid-seat expansion enough to outweigh the operating leverage TEAM is already showing?</strong> I’m willing to buy a starter position before that debate is settled, but I’d make TEAM earn the next purchase.
+Bull Analyst: ## TEAM — Bull rebuttal: I’d still buy a starter at $136.45</p>
+<p>You’ve shown how I can be right about <strong>TEAM</strong>’s growth and still be wrong about the stock. That’s a good argument against a full position. I’d still buy a small starter near the December 4 close because the operating leverage is already visible, even if the cash shareholders ultimately keep is still uncertain.</p>
+<p><strong>Your 18× case raises the hurdle; it doesn’t eliminate the upside.</strong> At your illustrative <strong>$7.95 billion of revenue</strong>, TEAM needs about a <strong>21% FCF margin at 20.6×</strong> or <strong>24% at 18×</strong> just to hold $136.45, assuming no dilution. Flat isn’t a win, and FY2026’s <strong>20.1%</strong> margin makes your downside case credible. But if TEAM regained its prior trailing margin of <strong>26.7%</strong>, even <strong>18×</strong> would imply roughly <strong>$152</strong>, or <strong>11% upside</strong>, without assuming faster than 15% revenue growth. That’s a sensitivity, not a target. The longer-term case is that cash flow per share can keep growing after that first year, even if the multiple never recovers.</p>
+<p>What makes that bet worth taking? September revenue grew <strong>23.7% year over year</strong>, and <strong>$335 million of additional gross profit</strong> came with only about <strong>$50 million of additional operating expenses</strong>. GAAP operating margin swung from <strong>−6.7% to +10.7%</strong>. The implied June quarter was already profitable and September revenue was roughly flat sequentially, so I’m not claiming acceleration. But the margin improvement is evidence that TEAM can scale profitably, not just a bounce in reported cash flow.</p>
+<p><strong>You don’t need AI to replace Jira for the seat risk to matter.</strong> Agreed. But TEAM doesn’t need every automated task to preserve a paid seat, either. Jira, Confluence, and Jira Service Management give customers a reason to keep their workflows, approvals, and documentation together. Cloud migrations and cross-selling give TEAM ways to grow spending within those accounts even if seat growth slows. I wouldn’t count on a Rovo windfall. I’d look for healthy renewals and higher spending per customer; consolidated growth alone can’t settle that debate.</p>
+<p><strong>I’d take your tougher cash test.</strong> At <strong>$1.90 billion</strong> in December-quarter sales, about <strong>$203 million of FCF</strong> would match last year’s quarterly margin, and roughly <strong>$245 million</strong> would keep the trailing margin near <strong>24.1%</strong>. Those are monitoring thresholds, not guidance. I’d also want positive GAAP operating income and a clearer account of why financing used <strong>$588 million</strong> last quarter while TEAM generated <strong>$463 million</strong> in FCF. With cash at <strong>$1.12 billion</strong>, the split between required payments and discretionary uses matters, as do debt maturities and share dilution. The CEO’s reported <strong>$5.88 million</strong> purchase is encouraging, but it answers none of those questions.</p>
+<p>So I’d <strong>buy a small TEAM starter, not size up ahead of the December 9 Fed decision</strong>. The weekly trend is down and real yields have risen. A sustained reclaim of <strong>$146.13</strong> on improving on-balance volume would help with timing; a close below <strong>$133.01</strong> with follow-through would make me pause. The next purchase has a higher bar: evidence that the operating gains are turning into durable cash flow <strong>per share</strong>.
+Bull Analyst: ## TEAM — Bull rebuttal: I’d still buy a small starter at $136.45</p>
+<p>You’re right: a smaller position limits the portfolio loss; it doesn’t make <strong>TEAM</strong> cheaper. And your $133 scenario shows there’s little one-year cushion if the multiple falls to 18× and cash conversion merely holds. Where I differ is that I don’t need TEAM to recover its old <strong>26.7% free cash flow margin</strong> to make the investment work. I need it to compound cash flow <strong>per share</strong> at roughly today’s margin.</p>
+<p><strong>Keep your 18× multiple and make the dilution assumption tougher: 3% net share-count growth every year, not just once.</strong> Starting from $6.91 billion in trailing sales and $1.67 billion in SEC-derived free cash flow, here’s what three years would look like:</p>
+<table>
+<thead>
+<tr>
+<th>Annual revenue growth</th>
+<th style="text-align: right;">Year-three FCF margin</th>
+<th style="text-align: right;">Illustrative TEAM price</th>
+<th style="text-align: right;">Annualized return from $136.45</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15%</td>
+<td style="text-align: right;">20.1% — FY2026 level</td>
+<td style="text-align: right;">~$138</td>
+<td style="text-align: right;">~0%</td>
+</tr>
+<tr>
+<td>15%</td>
+<td style="text-align: right;">24.1% — current trailing level</td>
+<td style="text-align: right;">~$166</td>
+<td style="text-align: right;">~7%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td style="text-align: right;">24.1% — current trailing level</td>
+<td style="text-align: right;">~$188</td>
+<td style="text-align: right;">~11%</td>
+</tr>
+</tbody>
+</table>
+<p>These are sensitivities, not targets. At 15% growth, I agree the entry isn’t especially compelling. The case for buying is that <strong>growth closer to 20% is credible without a richer multiple or a margin recovery</strong>. Revenue compounded at <strong>25.8% from FY2021 through FY2026</strong> and grew <strong>23.7% year over year</strong> in September. That quarter generated <strong>$335 million more gross profit on only about $50 million more operating expense</strong>. September operating income was lower than implied for June, so I’m not calling this an acceleration. I’m saying there’s evidence of operating leverage at scale, not just a hope that cash conversion improves someday.</p>
+<p><strong>On AI, keeping Jira isn’t enough—but TEAM doesn’t have to win the AI budget to win more of the customer’s software budget.</strong> An outside agent can handle a ticket while Jira and Confluence still hold the workflow, approvals, and documentation. Selling Jira Service Management into that account gives TEAM a way to win service-desk spending even if developer seats grow more slowly. That’s a plausible mechanism, not demonstrated revenue. I’d look for healthy renewals and customers buying more products, with pricing and migration effects separated from paid expansion. I’m not counting on a Rovo windfall.</p>
+<p><strong>Cash is what would make me add—or reconsider.</strong> At $1.90 billion of December-quarter sales, roughly <strong>$245 million of FCF</strong> would hold the trailing margin near 24.1%; it wouldn’t restore the old peak. I’d want that alongside positive GAAP operating income, rising trailing FCF per diluted share, and a breakdown of the <strong>$588 million in September financing outflows</strong>. If repurchases are merely offsetting stock compensation, a flat share count doesn’t mean shareholders got that protection for free.</p>
+<p>So I’d <strong>buy a small TEAM starter near $136.45</strong>, but I wouldn’t add on a reclaim of <strong>$146.13</strong> alone, especially with the weekly trend down and real yields higher into the December 9 Fed decision. The chart can improve before the business case does. What earns the next purchase is evidence that growth is reaching shareholders <strong>per share</strong> without further draining liquidity.
+Bull Analyst: ## TEAM — I’d still buy a small starter at $136.45</p>
+<p>Your <strong>$157 scenario</strong> is credible. But September explains the <em>increase</em> in trailing free cash flow, not the entire <em>level</em> of cash conversion. The other three trailing quarters generated <strong>$1.20 billion of FCF on $5.14 billion of sales</strong>, a <strong>23.4% combined margin</strong>, even though their FCF fell about <strong>$137 million</strong> year over year. That’s not a normalized annual margin—it leaves out September—but it shows why I wouldn’t default to FY2026’s 20.1% either.</p>
+<p><strong>Here’s the bet I’d actually make.</strong> At your <strong>18× exit multiple</strong> and <strong>3% annual net share-count growth</strong>, a 10% annualized price return over three years requires a year-three FCF margin of roughly <strong>23.3% if revenue grows 20% annually</strong>, before any cash spent offsetting dilution. At <strong>15% growth</strong>, the margin hurdle rises to <strong>26.4%</strong>. So I agree that growth has to do real work. But 20% would require about <strong>$1.38 billion</strong> of additional sales in year one, close to the <strong>$1.36 billion</strong> TEAM added in FY2026. Sustaining that pace toward $12 billion gets harder. What makes it credible is that September generated <strong>$335 million more gross profit on only about $50 million more operating expense</strong>. That’s operating leverage, even if one quarter doesn’t establish a trend.</p>
+<p><strong>Keeping Jira isn’t the same as winning the next dollar.</strong> The advantage is that TEAM can sell Jira Service Management into accounts already using Jira and Confluence for workflows, approvals, and documentation. It can win more of the service-desk budget even if another vendor supplies the AI agent. I wouldn’t count that as proven or assume a Rovo windfall. I’d look for healthy renewals and customers paying for more products or seats, separately from pricing and cloud migrations.</p>
+<p><strong>You’re right that 3% net dilution doesn’t tell us what it costs to get there.</strong> If TEAM needed a hypothetical <strong>$100 million in recurring annual buybacks</strong> to keep net share growth at 3%, applying the same 18× to cash left after those purchases would raise the required <em>reported</em> FCF margin from about <strong>23.3% to 24.1%</strong> in the 20%-growth case. That’s a sensitivity, not an estimate of buyback needs. It’s why I want the <strong>$588 million September financing outflow</strong> broken down before treating reported FCF as cash shareholders can keep.</p>
+<p>I’d <strong>buy the small TEAM starter at the December 4 close</strong>, not add on a chart rebound alone. At <strong>$1.90 billion of December-quarter sales</strong>, roughly <strong>$245 million of FCF</strong> and positive GAAP operating income would be a good first check, not proof. To add, I’d want rising cash flow per diluted share after accounting for the cost of offsetting issuance, without continued erosion in liquidity. You’d wait for that evidence before buying anything. I think the operating leverage already on the books justifies a starter—but not paying today for cash conversion TEAM hasn’t yet shown it can sustain.
+Bull Analyst: ## TEAM — I’d still buy a small starter at $136.45</p>
+<p>I agree with your <strong>$166 scenario</strong>. If growth slows to 15% and cash conversion merely holds, <strong>6.8% annualized</strong> isn’t enough to make TEAM a compelling buy on that case alone. Where I differ is how much improvement it takes to get a better return.</p>
+<p><strong>Keep your 18× exit multiple, 3% annual net dilution, and hypothetical $100 million a year in buybacks to contain dilution.</strong> If revenue growth slows from <strong>20% to 18% to 16%</strong>, year-three sales reach <strong>$11.35 billion</strong>. At a <strong>25.4% free cash flow margin</strong>, TEAM would generate about <strong>$2.78 billion after the modeled buybacks</strong>, implying roughly <strong>$182 per share</strong>, or <strong>10% annualized</strong> from the December 4 close. That’s a sensitivity, not a forecast. It requires some margin improvement from today’s 24.1%, but not a return to 26.7%. And it needs <strong>$1.57 billion</strong> of new sales in year three, not $2 billion.</p>
+<p>Why take that path seriously? TEAM added <strong>$1.36 billion</strong> in reported revenue in FY2026, up from <strong>$856 million</strong> the year before. And September’s <strong>$335 million increase in gross profit</strong> came with only about <strong>$50 million more operating expense</strong>. That shows the business can generate more profit from each additional sales dollar. Your FY2026 counterpoint still stands: free cash flow fell <strong>6.8%</strong> that year. The operating leverage makes a 1.3-point improvement in cash margin plausible; it doesn’t prove the cash will follow.</p>
+<p><strong>The strongest case for winning the next dollar is the service desk, not defending every Jira seat.</strong> A customer already using Jira for engineering work and Confluence for documentation has a practical reason to buy Jira Service Management: support incidents can be linked to the engineering work that resolves them. That gives TEAM a shot at a separate budget even if another vendor supplies the AI agent. I’d look for healthy renewals <strong>and</strong> customers paying for more products or seats, separately from price increases and cloud migrations. The supplied results don’t yet show that split.</p>
+<p>I’d <strong>buy the small TEAM starter, but make the next purchase earn its way</strong>. At <strong>$1.90 billion</strong> of December-quarter sales, <strong>$245 million of FCF</strong> and positive GAAP operating income would be a good first check; that would hold the trailing cash margin, not lift it. Before adding, I’d want rising cash flow per diluted share <strong>after the cost of offsetting issuance</strong>, plus a breakdown of September’s <strong>$588 million net financing outflow</strong> between required payments and discretionary uses. With cash down <strong>52% year over year</strong>, that distinction matters. The sales gains and operating leverage justify some exposure now; if paid expansion stalls or liquidity keeps eroding, I’d revisit the starter rather than average down.</p>
+<h3 id="bear-researcher">Bear Researcher<a class="headerlink" href="#bear-researcher" title="Permanent link">&para;</a></h3>
+<p>Bear Analyst: ## TEAM — Bear rebuttal: I’d pass at $136.45</p>
+<p>You’re right: the supplied data don’t show AI weakening <strong>TEAM</strong>’s renewals or paid-seat expansion. I wouldn’t use a handful of StockTwits posts as customer evidence. But Jira can stay indispensable while customers buy fewer seats or spend their next software dollar on another vendor’s AI. Cloud migrations and cross-selling could offset that pressure; consolidated revenue growth doesn’t tell us how much they would. <strong>I don’t need AI to displace Jira to question the return from buying TEAM here.</strong></p>
+<p><strong>Your 14% upside can disappear even if you’re right about growth.</strong> September’s operating leverage was real: revenue rose 23.7% and GAAP operating margin went from −6.7% to +10.7%. But in FY2026, sales rose 26% while free cash flow fell 6.8%, leaving a 20.1% FCF margin. Even after September’s improvement, the trailing FCF margin was 24.1%, down from 26.7% in the prior trailing period. Holding 24% is plausible, but it isn’t a conservative fallback.</p>
+<p>Keep your <strong>15% revenue growth</strong>, roughly <strong>$7.95 billion in sales</strong>, and an unchanged share count. Change only the cash-flow margin and the multiple:</p>
+<table>
+<thead>
+<tr>
+<th>FCF margin</th>
+<th style="text-align: right;">FCF multiple</th>
+<th style="text-align: right;">Illustrative TEAM price</th>
+<th style="text-align: right;">vs. $136.45</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24%</td>
+<td style="text-align: right;">20.6×</td>
+<td style="text-align: right;">~$156</td>
+<td style="text-align: right;">+14%</td>
+</tr>
+<tr>
+<td>24%</td>
+<td style="text-align: right;">18×</td>
+<td style="text-align: right;">~$136</td>
+<td style="text-align: right;">Roughly flat</td>
+</tr>
+<tr>
+<td>20%</td>
+<td style="text-align: right;">20.6×</td>
+<td style="text-align: right;">~$130</td>
+<td style="text-align: right;">−5%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td style="text-align: right;">18×</td>
+<td style="text-align: right;">~$114</td>
+<td style="text-align: right;">−17%</td>
+</tr>
+</tbody>
+</table>
+<p>These aren’t price targets. The point is that a return to roughly the FY2026 cash-flow margin wipes out your upside <strong>without any multiple compression</strong>. And even if the 24% margin holds, an 18× multiple erases the gain. With the 10-year real yield up 16 basis points to 2.95% ahead of the December 9 Fed decision, I wouldn’t treat today’s multiple as a given.</p>
+<p><strong>The CEO’s buying is encouraging, but it doesn’t answer the cash question.</strong> September generated $463 million in FCF, yet $588 million in net financing outflows more than absorbed it. Cash ended the quarter at $1.12 billion, down 52% year over year. The $864 million working-capital deficit isn’t proof of distress: deferred subscription revenue can inflate current liabilities without creating a matching cash payment. But I’d want the split between discretionary outflows and required payments, along with debt maturities and dilution, before counting all reported FCF as cash available to shareholders. The CEO’s $5.88 million purchase doesn’t resolve any of that.</p>
+<p><strong>What would change my mind?</strong> Your December-quarter benchmarks are a start, but $170 million of FCF on $1.90 billion of sales would beat last year’s FCF in dollars while taking the margin down to about <strong>9% from 10.7%</strong>. I’d want to see year-over-year cash conversion hold up and evidence that paid-seat expansion or monetization beyond seats is supporting it. A sustained reclaim of $146.13 on improving volume would help the chart; a close below $133.01 with follow-through would reinforce the downtrend. Neither settles the valuation.</p>
+<p>I’d skip the <strong>TEAM</strong> starter position. The turnaround is real; what’s unproven is whether enough of it reaches shareholders to make $136.45 a compelling entry.
+Bear Analyst: ## TEAM — Bear rebuttal: I’d still pass at $136.45</p>
+<p>You’ve convinced me that TEAM can scale profitably. You haven’t convinced me that $136.45 gives shareholders enough cushion if that improvement stalls. A starter position limits the loss to the portfolio; it doesn’t make the entry price more attractive.</p>
+<p><strong>Your $152 scenario is plausible, but it requires a margin recovery.</strong> Keep your assumptions of 15% revenue growth, roughly $7.95 billion in sales, and an 18× FCF multiple. At today’s 24.1% trailing FCF margin, TEAM is worth about <strong>$137 per share in that scenario, even with no dilution</strong>. A hypothetical 3% increase in net share count—not a forecast—takes that to <strong>$133</strong> and cuts your 26.7% margin case from <strong>$152 to $147</strong>. If the margin instead returns to FY2026’s 20.1%, the same assumptions imply roughly <strong>$111</strong>. I’m not calling for an 18× multiple; I’m saying the price offers little cushion if the multiple falls and cash conversion merely holds.</p>
+<p><strong>Your December cash test makes the distinction clear.</strong> At $1.90 billion in revenue, $203 million of FCF would match last year’s quarterly margin but pull the trailing margin down to about <strong>23.5%</strong>. Even $245 million would only keep it near <strong>24.1%</strong>, not put TEAM back at 26.7%. September’s GAAP operating improvement was real, but its $189 million of operating income was below the roughly $210 million implied for June on similar sales. And with $588 million of net financing outflows against $463 million of quarterly FCF, I’d want to separate required debt payments from discretionary uses. If repurchases are part of the outflow, are they actually shrinking the share count or just offsetting stock compensation? That matters more to the per-share thesis than the CEO’s purchases.</p>
+<p><strong>On AI, keeping Jira isn’t the same as winning the next dollar.</strong> There’s no evidence here that renewals are weakening. But customers can keep their workflows in TEAM products while directing incremental spending to another vendor’s AI. Cloud migrations and IT service-management cross-selling could offset that pressure. I’d look for healthy renewals <strong>and</strong> rising recurring spend per customer, with enough detail to distinguish migrations and pricing from paid expansion.</p>
+<p>I’d <strong>skip the TEAM starter</strong>. A sustained reclaim of $146.13 on improving on-balance volume would help the chart, but without better operating evidence it would leave only about <strong>4% upside</strong> to your $152 illustration. With the weekly trend still down and real yields higher into the December 9 Fed decision, I’d rather miss the first leg of a rebound than buy before seeing the durable cash flow <strong>per share</strong> you’re requiring for the second purchase.
+Bear Analyst: ## TEAM — Bear rebuttal: I’d still pass at $136.45</p>
+<p>You’ve made a credible case that <strong>TEAM doesn’t need to recover its old 26.7% free cash flow margin</strong>. But it needs to sustain close to 20% annual sales growth <em>and</em> deliver today’s 24.1% margin at much greater scale. Your $188 scenario takes annual revenue from $6.91 billion to nearly $12 billion in three years. Keep the <strong>20% growth, 18× exit multiple, and 3% annual net share-count growth</strong>, but use FY2026’s actual <strong>20.1% FCF margin</strong>. You get <strong>about $157, or 5% annualized</strong>, instead of $188 and 11%. You can be right about growth and still earn a modest return without any further multiple compression.</p>
+<p><strong>That’s not a hypothetical weakness in the business.</strong> FY2026 sales grew 26% while FCF fell 6.8%. September’s rebound was real: GAAP operating margin reached 10.7%, and FCF rose $348 million year over year. But that one quarter contributed more than the roughly $211 million increase in FCF across the entire trailing year. The other three quarters combined generated less cash year over year. That doesn’t make September a fluke; it makes 24.1% a margin I’d want to see TEAM sustain, not one I’d take for granted.</p>
+<p>I buy your argument that an AI agent can work inside Jira without replacing it. <strong>Keeping the workflow and winning the next dollar are different things.</strong> Jira Service Management gives TEAM a credible way to win more of the customer’s budget, but the supplied results don’t show how much cross-selling can offset slower seat growth. I’d look for customers paying for more seats or products, separately from the effects of price increases and cloud migrations.</p>
+<p>At $1.90 billion in December sales, your <strong>$245 million FCF check</strong> would be a good start: it would preserve the trailing margin. I’d also want to see that cash generation translate into rising FCF per diluted share and understand the <strong>$588 million of September net financing outflows</strong>. With cash down 52% year over year, it matters whether those outflows reflect required payments or discretionary uses such as repurchases. A 3% net dilution assumption tells me how many shares to divide by, not how much cash it takes to limit dilution.</p>
+<p>I’d <strong>skip the TEAM starter</strong>. The evidence you want before the second purchase—durable per-share cash growth and a clearer picture of where the cash goes—is what I’d want before the first.
+Bear Analyst: ## TEAM — I’d still pass at $136.45</p>
+<p>Fair point on September: the other three quarters’ <strong>23.4% combined free cash flow margin</strong> is a good reason not to default to FY2026’s 20.1%. But those quarters still generated <strong>$137 million less FCF</strong> than a year earlier. My objection isn’t that TEAM can’t sustain a 24% margin. It’s that your return depends on TEAM sustaining that margin <strong>while adding more revenue dollars each year</strong>.</p>
+<p><strong>I’ll grant you 20% growth in year one.</strong> That takes about <strong>$1.38 billion</strong> in new sales, close to what TEAM added in FY2026. Keeping that pace takes another <strong>$1.66 billion</strong> in year two and <strong>$1.99 billion</strong> in year three. September’s operating leverage shows how much profit TEAM can generate when the sales come in. It doesn’t show where the next $2 billion of annual sales comes from.</p>
+<p>Keep your <strong>18× exit multiple, 3% annual net dilution, and hypothetical $100 million a year in buybacks</strong> to hold dilution there. If TEAM grows 20% in year one and then slows to a still-healthy 15% in years two and three, a <strong>24.1% year-three FCF margin</strong> implies about <strong>$166 per share</strong>, or <strong>6.8% annualized</strong>, versus about <strong>$182 and 10%</strong> if 20% growth holds. To get back to your 10% hurdle in the slower-growth case, TEAM needs a <strong>26.2% margin</strong>, nearly its old 26.7% level. That’s a sensitivity, not a target, but it shows how quickly the margin recovery matters again.</p>
+<p><strong>Jira Service Management is a credible way to win more of the customer’s budget.</strong> I don’t need to see AI-driven churn to stay cautious, though. Healthy renewals would show TEAM is keeping the workflow; customers paying for additional products or seats, apart from pricing and cloud migrations, would show it’s winning the incremental spending your growth case needs.</p>
+<p>I’d take <strong>$245 million in December-quarter FCF on $1.90 billion in sales</strong> as a good first check, not a reason to buy on its own. With cash down <strong>52% year over year</strong>, I’d want to know how much of September’s <strong>$588 million net financing outflow</strong> was required, how much was discretionary, and what it actually costs to contain dilution. <strong>I’d skip the TEAM starter:</strong> even granting the strong first year, I don’t see enough return at $136.45 if growth eases and cash conversion merely holds.
+Bear Analyst: ## TEAM — I’d still pass at $136.45</p>
+<p>I’ll grant you the <strong>20% → 18% → 16%</strong> growth path. Adding $1.57 billion in year-three sales is a lower hurdle than adding $2 billion. But even if TEAM delivers every dollar of that revenue, the return still depends on how much cash reaches shareholders.</p>
+<p><strong>The 1.3-point margin improvement is what gets you from roughly 8% to 10%.</strong> Keep your $11.35 billion in year-three sales, 18× exit multiple, 3% annual net dilution, and $100 million in annual buybacks. If the FCF margin merely holds at <strong>24.1%</strong>, the model gives you <strong>about $172 per share, or 8% annualized</strong>. You’d need an entry near <strong>$130</strong> to model a 10% return on that case. And the margin gain itself is worth about <strong>$148 million</strong> of annual FCF. If TEAM needed $250 million rather than $100 million in annual buybacks to hold net dilution at the same 3%, that would absorb essentially the entire gain even if the 25.4% margin came through. That’s a sensitivity, not a buyback forecast.</p>
+<p><strong>Jira Service Management is a credible way to win the next dollar, but integration isn’t the same as winning the budget.</strong> Linking a support incident to the engineering work that resolves it is useful. It doesn’t tell us whether customers will move spending from an incumbent, or whether TEAM has to discount or bundle the product to win the account. That matters because the same deal can help the revenue case without doing much for the margin case. I’d look for incremental recurring spend on additional products, apart from pricing and cloud migrations.</p>
+<p>September’s operating leverage was real. So was <strong>FY2026’s 6.8% FCF decline on 26% revenue growth</strong>. Your <strong>$245 million December-quarter FCF check on $1.90 billion in sales</strong> would show cash conversion holding, not improving. And with September’s <strong>$588 million net financing outflow</strong> exceeding <strong>$463 million in FCF</strong>, and cash down <strong>52% year over year</strong>, I’d want to separate required payments from discretionary uses and reconcile repurchases with actual share issuance.</p>
+<p>I’d <strong>skip the TEAM starter</strong>. I don’t need to assume AI-driven churn or a lower exit multiple to pass. At $136.45, I’d rather wait for evidence that cross-selling is generating durable cash flow per share than pay now for an improvement that leaves little room for a miss.</p>
+<h3 id="research-manager">Research Manager<a class="headerlink" href="#research-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: TEAM’s operating improvement argues against an exit. September revenue grew 23.7% year over year and GAAP operating margin swung from −6.7% to +10.7%. Jira Service Management could lift spending within existing accounts, and nothing supplied shows AI-driven churn. The weaker link is cash conversion: FY2026 revenue rose 26% while free cash flow (FCF) fell 6.8%.</p>
+<p>At the December 4 close of $136.45, TEAM traded at 20.6× trailing FCF. In the debate’s three-year scenario—20%, 18%, then 16% sales growth, an 18× exit multiple, and 3% annual net dilution after $100 million of annual buybacks—a steady 24.1% reported FCF margin implies about $172 per share after accounting for those buybacks, or 8% annualized. A 25.4% margin gets the return to about 10%, but an extra $150 million of annual buybacks at the same net dilution would absorb that margin gain. Those are sensitivities, not forecasts. The bear wins on entry price, not on AI: even strong growth leaves little cushion if cash conversion slips or dilution costs more to contain.</p>
+<p><strong>Strategic Actions</strong>: Cap TEAM at 0.5× a standard allocation. Trim any excess; don’t initiate or top up near $136.45. Reassess near $130, where the unchanged-margin scenario would offer roughly 10% annualized if its assumptions still hold; that is a review price, not a standing bid.</p>
+<p>At about $1.90 billion of December-quarter sales, look for positive GAAP operating income and roughly $245 million of FCF just to preserve the 24.1% trailing margin. Consider raising the cap to 0.75× only if trailing FCF per diluted share rises after the cost of offsetting issuance and customers are paying for additional seats or products, apart from pricing and cloud migrations.</p>
+<p>Before adding, reconcile September’s $588 million net financing outflow against $463 million of FCF: the split between required payments and discretionary uses, including any repurchases, is missing. If cash keeps falling from $1.12 billion while FCF per diluted share deteriorates, trim toward 0.25× rather than average down.</p>
+<h2 id="iii-trading-team-plan">III. Trading Team Plan<a class="headerlink" href="#iii-trading-team-plan" title="Permanent link">&para;</a></h2>
+<h3 id="trader">Trader<a class="headerlink" href="#trader" title="Permanent link">&para;</a></h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: In the supplied December 4, 2026 scenario, TEAM’s improving operating results argue against a full exit, but FY2026 free cash flow fell 6.8% and the unchanged-margin scenario implies only about 8% annualized at the $136.45 reference close. Weekly and daily downtrends and weakening OBV favor trimming excess exposure, not opening a short just $3.44 above $133.01 closing support with daily ATR at $8.83. A close below $133.01 with follow-through and declining OBV would warrant reviewing the remaining exposure, while a sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a primary trend reversal. Reassess near $130 if the cash-flow and dilution assumptions still hold; that is a review level, not a buy order.</p>
+<p><strong>Entry Price</strong>: 136.45</p>
+<p><strong>Stop Loss</strong>: not provided</p>
+<p><strong>Position Sizing</strong>: Trim TEAM only to the extent it exceeds 0.5× your standard allocation; if already at or below the cap, make no trade. Do not initiate or add at the reference price. Trim toward 0.25× if cash keeps falling and free cash flow per diluted share deteriorates. Before adding, reconcile the missing split of September’s financing outflow; consider a 0.75× cap only if trailing free cash flow per diluted share improves after the cost of offsetting issuance and customers are paying for more seats or products beyond pricing and cloud migrations.</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h2 id="iv-risk-management-team-decision">IV. Risk Management Team Decision<a class="headerlink" href="#iv-risk-management-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="aggressive-analyst">Aggressive Analyst<a class="headerlink" href="#aggressive-analyst" title="Permanent link">&para;</a></h3>
+<p>Aggressive Analyst: I’d sell the excess in TEAM, not the turnaround. Using the December 4 close of $136.45 as the reference, trim only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. I wouldn’t initiate or add to a long, and I wouldn’t open a short here.</p>
+<p>The case for keeping a stake is stronger than the chart suggests. September revenue grew 23.7% year over year, GAAP operating margin swung from −6.7% to 10.7%, and free cash flow rose to $463 million from $115 million. The insider feed shows $5.88 million of CEO purchases, though that’s one repeat buyer and we don’t know the trading-plan status. And I’m not betting against TEAM on a low-confidence 4.2/10 sentiment score: one account wrote 9 of 25 StockTwits posts, and the AI discussion doesn’t establish that paid seats are shrinking. The upside worth keeping is that TEAM turns Rovo adoption into paid upgrades and gives customers a reason to buy more products.</p>
+<p>But why carry an oversized position for an unchanged-margin scenario that implies only about 8% annualized at $136.45? FY2026 free cash flow fell 6.8%, September’s $588 million net financing outflow more than absorbed the quarter’s free cash flow, and cash was down 52% year over year. The SEC-derived trailing free cash flow yield is 4.85%, not the vendor’s 5.81%. With the 10-year real yield up 16 basis points to 2.95%, I’d pay more attention to what the December 9 Fed decision signals for 2027 than to the widely expected hike itself. Better operations are a reason to stay involved, not to ignore what you’re paying.</p>
+<p>Waiting for $133.01 to break makes sense before calling another leg down. It doesn’t make sense as a prerequisite for cutting excess exposure. The daily and weekly trends are already down, and OBV gave back about 9.22 million signed shares after the rebound. But support is just $3.44 away against an $8.83 daily ATR, with RSI near 30. That’s a poor spot to chase a short. A close below $133.01 with follow-through and declining OBV would put the remaining stake up for review. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a primary trend reversal.</p>
+<p>Treat $130 as a review level only if the cash-flow and dilution assumptions still hold, not as a buy order. If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. Before adding, reconcile September’s financing outflow. I’d consider a 0.75× cap only if trailing free cash flow per diluted share improves after the cost of offsetting share issuance and customers are paying for more seats or products, beyond pricing and cloud migrations. That’s where I’d take the bigger swing: when TEAM’s growth is producing more cash per share, not just when the stock looks cheaper.
+Aggressive Analyst: I’d sell the excess in TEAM, not sell out of the turnaround. Using the December 4 close of $136.45 as a reference, trim only what’s above 0.5× your standard allocation. If you’re at or below that cap, make no trade. Don’t initiate, add, or short here. Keeping a smaller stake through a weekly downtrend is a risk I’d take. Carrying extra size for an unchanged-margin scenario that implies roughly 8% annualized isn’t.</p>
+<p>To the conservative analyst: you’re right to insist on reconciling September’s $588 million net financing outflow. It more than absorbed $463 million of free cash flow, and cash was down 52% year over year. But I wouldn’t make a flat cash balance a separate hurdle if TEAM can cover required payments and retain enough liquidity under stress. A discretionary repurchase can be paused, and a one-off debt repayment can reduce future obligations. Neither is equivalent to a recurring payment the business struggles to cover. Find out which it is before adding, but don’t wait for a prettier cash print if the obligations are covered and cash generation per share is genuinely improving.</p>
+<p>To the neutral analyst: roughly flat sequential revenue keeps me from extrapolating September, but it doesn’t erase the operating leverage. Gross profit rose $335 million year over year against only about $50 million of additional operating expense. That’s why I want to keep some exposure. It’s also why I’d distinguish operating progress from what shareholders actually get: FY2026 free cash flow fell 6.8%, and even though trailing free cash flow subsequently rose 14.5% year over year, its margin fell from 26.7% to 24.1%. Use the SEC-derived 4.85% trailing cash flow yield, not the vendor’s 5.81%, and rerun the valuation at the price you’d actually pay. A hypothetical reset from 20.6× to 16× trailing free cash flow would require about 29% more cash flow per share just to keep the price unchanged. Better results can still be a bad buy if the price already assumes them.</p>
+<p>The upside I’m keeping is the chance that TEAM turns Rovo usage into paid upgrades or sales of additional products. Adoption alone doesn’t prove that. The CEO’s reported $5.88 million in purchases is encouraging, but one repeat buyer doesn’t set a floor. And a low-confidence 4.2/10 StockTwits reading, with one account writing nine of 25 posts, isn’t evidence that AI is already costing TEAM paid seats. I wouldn’t size up on the hype or sell out on the fear.</p>
+<p>Don’t wait for a support break or the Fed to correct an oversized position. The daily and weekly downtrends and weakening OBV already make that case. But $133.01 is just $3.44 away against an $8.83 daily ATR, with RSI near 30. That’s a poor spot to chase a short. A close below $133.01 with follow-through and falling OBV puts the remaining stake up for review; it isn’t a stop or a guaranteed fill. A sustained reclaim of $146.13 with improving RSI and OBV is a rebound, not a primary trend reversal. With the 10-year real yield up 16 basis points to 2.95%, watch what the December 9 Fed decision says about 2027 and compare TEAM with IGV before calling a move company-specific. If your book already leans toward rate-sensitive software, don’t recreate that exposure with the proceeds.</p>
+<p>Near $130, review TEAM only if the cash-flow and dilution assumptions still hold; it’s not a buy order. If cash keeps falling and free cash flow per diluted share deteriorates, trim toward 0.25×. I’d consider a 0.75× ceiling, not a target, only after reconciling the financing split, seeing trailing free cash flow per diluted share improve after the cost of offsetting issuance, and seeing customers pay for more seats or products beyond price increases and cloud migrations. If those checks clear and the actual price still leaves room for upside, that’s when I’d take the bigger swing—not after every indicator has turned, and not simply because TEAM got cheaper.
+Aggressive Analyst: I’d sell the excess in TEAM, not sell out of the turnaround. The December 4, 2026 close of $136.45 is a reference, not a fill. Trim only the portion above 0.5× your standard allocation. If you’re at or below that cap, make no trade. Don’t initiate, add, or short here. I’ll take the risk of holding a smaller stake through a downtrend; I won’t carry extra size for a scenario that offers roughly 8% annualized if margins hold.</p>
+<p>To the conservative analyst: your 30% downside stress test is useful. A drop from 20.6× to 16× alongside a 10% decline in cash flow per share would do about half as much direct damage at the 0.5× cap as at a full allocation, before losses in other software holdings. But flat sequential revenue doesn’t erase the year-over-year operating leverage: TEAM added $335 million of gross profit against only about $50 million of additional operating expense. That’s not proof September will repeat. It is a reason to keep some exposure rather than make a full recovery in the stock a condition for taking any risk.</p>
+<p>On liquidity, I agree that the $588 million September financing outflow needs an explanation. It exceeded $463 million of free cash flow, and cash fell 52% year over year to $1.121 billion. Separate deferred revenue from bills coming due, then test cash and drawable committed credit against actual maturities under weaker collections and no refinancing. If buybacks can pause, count the dilution that may follow. A credible near-term funding gap puts even the smaller stake up for review. But if required payments are covered with room to spare, I wouldn’t wait for the headline cash balance to flatten just to get a cleaner-looking number.</p>
+<p>To the neutral analyst: you’re right that September’s $348 million free cash flow improvement exceeded the roughly $210 million trailing-year gain. The other three quarters combined went backward, and FY2026 free cash flow fell 6.8%. So I wouldn’t annualize September or use the vendor’s 5.81% yield in place of the SEC-derived 4.85%. What would change my mind is trailing cash flow per diluted share improving after adjusting for collection timing and the cost of offsetting issuance, alongside evidence that customers are buying more seats or products. Rovo turning into paid upgrades or cross-sales is the upside worth taking risk on. Usage alone doesn’t prove it, the CEO’s reported $5.88 million of purchases doesn’t set a floor, and a low-confidence 4.2/10 StockTwits reading dominated by one account doesn’t prove TEAM is losing seats.</p>
+<p>Neither a Fed decision nor a support break is needed to correct an oversized position. With the 10-year real yield up 16 basis points to 2.95%, I’d watch what December 9 changes about the expected 2027 rate path. Compare TEAM with IGV for context, not protection. If the portfolio already leans toward rate-sensitive software, don’t recreate that exposure with the trim proceeds.</p>
+<p>The daily and weekly downtrends and weakening OBV support the trim, but $133.01 is only $3.44 away against an $8.83 daily ATR, with RSI near 30. That’s a poor place to chase a short. A close below $133.01 with follow-through and declining OBV warrants a review, not an assumed exit at that price. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, unchanged trailing cash flow per share would lift the yield only to about 5.1%. Revisit the valuation there only if the cash-flow and dilution assumptions still hold; it’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. I’d consider 0.75× only as a ceiling, once the financing split is clear, liquidity has a credible buffer, and better cash generation per share is backed by paid expansion beyond pricing and cloud migrations. Then rerun the valuation at the price you’d actually pay. If that price still leaves room for upside, I’d take the bigger swing without waiting for a weekly reversal. That’s taking risk on a business improvement the market may not fully price, not on the hope that a cheaper chart will fix the cash flow.
+Aggressive Analyst: I’d sell the excess in TEAM, not sell out of the turnaround. Use the December 4, 2026 close of $136.45 as a reference, not an assumed fill. Trim only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. Don’t initiate, add, or short here. Roughly 8% annualized in the unchanged-margin scenario isn’t enough to justify an overweight. The chance that better operations translate into more cash per share is worth keeping a smaller stake.</p>
+<p>Conservative, you’re right that September’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year. I wouldn’t annualize September, especially after FY2026 free cash flow fell 6.8%. But flat sequential revenue doesn’t erase the operating leverage: year over year, TEAM added $335 million in gross profit on roughly $50 million more operating expense, taking GAAP operating margin from −6.7% to 10.7%. That’s enough to keep some exposure while we test whether the cash follows. It’s not enough to add.</p>
+<p>On liquidity, barely covering the next maturity doesn’t earn more size. Reconcile the $588 million September financing outflow, which exceeded $463 million in quarterly free cash flow, and separate deferred revenue from actual bills. Cash was down 52% year over year to $1.121 billion. Test the buffer through actual payment dates with weaker collections, no refinancing, and only committed credit that remains drawable. If pausing buybacks preserves cash, model the dilution that may follow. A plausible near-term gap puts even the smaller stake up for review, regardless of the chart. But if there’s a credible buffer, I wouldn’t wait for the headline cash balance to turn up before acting on better economics per share.</p>
+<p>Neutral, the extra risk at 0.75× is real. Under the roughly 30% stress test—a reset from 20.6× to 16× alongside a 10% drop in cash flow per share—moving from 0.5× to 0.75× adds about $750 in direct TEAM losses per $10,000 of standard allocation, before losses elsewhere in software. That’s a risk budget, not a forecast or a veto. Rerun the upside and downside at the price you’d actually pay, using the SEC-derived cash flow that implies a 4.85% trailing yield at the reference, not the vendor’s 5.81%. With 10-year real yields up 16 basis points to 2.95%, watch what the December 9 Fed decision signals for 2027. TEAM versus IGV gives you context, not protection. If the portfolio is already heavy in rate-sensitive software, don’t recreate that exposure with the proceeds.</p>
+<p>Neither the Fed nor a support break needs to come first. The daily and weekly downtrends and weakening OBV already justify trimming excess exposure. But $133.01 is just $3.44 away against an $8.83 daily ATR, with RSI near 30. That’s a poor spot to chase a short. A close below $133.01 with follow-through and declining OBV warrants a review, not an automatic exit or an assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV signals a rebound, not a weekly reversal. Near $130, review only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. The upside I’d take more risk on is customers buying paid Rovo upgrades or additional products to coordinate AI-assisted work, even if seat growth slows. Usage alone doesn’t prove that. The CEO’s reported $5.88 million in purchases doesn’t set a floor, and a low-confidence 4.2/10 sentiment reading with one account writing nine of 25 posts doesn’t establish seat losses. I’d consider 0.75× as a ceiling, not a target, only once the financing split is clear, liquidity has a credible buffer, trailing free cash flow per diluted share is improving after working-capital timing and the cost of offsetting issuance, and customers are paying for more seats or products beyond price increases and cloud migrations. If the price and the portfolio’s risk budget still leave room then, I’d take the bigger swing before the weekly chart turns. That’s the advantage of trimming now: you keep exposure to the turnaround without spending your risk budget before the stronger case arrives.
+Aggressive Analyst: I’d sell the excess in TEAM, not sell out of the turnaround. Use the December 4, 2026 close of $136.45 as a reference, not an assumed fill. Sell only what’s above 0.5× your standard allocation. If you’re at or below that cap, make no trade. Don’t initiate, add, or short here. The roughly 8% annualized unchanged-margin scenario doesn’t justify carrying extra size.</p>
+<p>Conservative, I wouldn’t extrapolate September either. Its $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year, and FY2026 free cash flow fell 6.8%. But TEAM added $335 million in gross profit on roughly $50 million in additional operating expense. That’s real operating leverage. The upside is that customers pay TEAM more to coordinate AI-assisted work even if seat growth slows. At renewal, look for paid upgrades and cross-sales that more than offset lost seat revenue and incremental AI delivery costs, after stripping out price increases and cloud migrations. A meaningful group of actual renewals can show that without waiting for a full cycle. The CEO’s reported $5.88 million in purchases isn’t a floor, and a low-confidence 4.2/10 StockTwits reading with one account writing nine of 25 posts isn’t evidence of seat losses.</p>
+<p>On liquidity, September’s $588 million net financing outflow exceeded $463 million in free cash flow, and cash was down 52% year over year. Reconcile discretionary repurchases and required payments, separate deferred revenue from cash bills, and test the buffer through actual maturities under weaker collections and no refinancing. Count only committed credit that remains drawable, and model dilution if buybacks pause. A thin buffer rules out adding; a plausible near-term shortfall even after discretionary cuts puts the remaining stake up for review regardless of the chart. But if the buffer holds under stress, I wouldn’t wait for the headline cash balance to turn up before acting on better per-share economics.</p>
+<p>Neutral, your 30% stress test implies about $1,500 in direct TEAM losses at 0.5× versus $2,250 at 0.75× per $10,000 of standard allocation, before losses elsewhere in software. That’s a sizing constraint, not a forecast. Use the SEC-derived 4.85% trailing cash-flow yield, not the vendor’s 5.81%. To see both sides, 20% higher sales and a return to the prior 26.7% free cash flow margin would lift total free cash flow by about a third. Yet even with no dilution, a reset from 20.6× to 16× would eat nearly all of that implied upside from the reference valuation. That’s an illustration, not guidance. Rerun the numbers at the price you’d actually pay. With real yields up 16 basis points to 2.95%, watch what the December 9 Fed guidance changes about 2027. Compare TEAM with IGV for context, not protection, and don’t recreate the same rate exposure with the proceeds.</p>
+<p>The daily and weekly downtrends and weakening OBV justify trimming excess exposure without waiting for the Fed or a support break. But $133.01 is only $3.44 away against an $8.83 daily ATR, with RSI near 30. That’s no place to chase a short. A close below $133.01 with follow-through and declining OBV warrants a review, not an automatic exit or assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV signals a rebound, not a weekly reversal. Near $130, review only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. I’d consider 0.75× only as a ceiling, once the financing split is clear, the liquidity buffer holds, and net paid expansion shows up in trailing free cash flow per diluted share after adjusting for working-capital timing and the cost of offsetting issuance. If the price still leaves upside without a higher multiple and the portfolio can absorb a joint selloff, I’d take that risk before the weekly chart turns. Trimming now lets you participate in the turnaround without taking that bigger bet before the evidence earns it.</p>
+<h3 id="conservative-analyst">Conservative Analyst<a class="headerlink" href="#conservative-analyst" title="Permanent link">&para;</a></h3>
+<p>Conservative Analyst: I agree with the Aggressive Analyst on selling the excess in TEAM. Where I’d be stricter is on what earns a larger position. Using the December 4 close of $136.45 as a reference, sell only what’s above 0.5× your standard allocation. If you’re already at or below that ceiling, make no trade. Don’t initiate, add, or short here.</p>
+<p>September’s 23.7% revenue growth and 10.7% GAAP operating margin argue against a full exit, but they don’t settle the cash question. FY2026 free cash flow fell 6.8%, and even September’s improved $463 million in free cash flow was more than absorbed by $588 million in net financing outflows. Cash was down 52% year over year. Before giving the turnaround more weight, I want to know how much of that outflow was discretionary and what TEAM is contractually obligated to pay. The CEO’s reported $5.88 million in purchases is one repeat buyer, not a price floor. And I agree the StockTwits sample doesn’t prove AI is shrinking paid seats. The flip side is that Rovo adoption doesn’t prove customers will pay for more, either.</p>
+<p>The SEC-derived trailing free cash flow yield is 4.85%, not the vendor’s 5.81%. The roughly 8% annualized unchanged-margin scenario is possible upside, not protection against a weaker outcome. With the 10-year real yield up 16 basis points to 2.95%, even an expected December 9 hike can come with guidance that pushes 2027 rate expectations higher.</p>
+<p>If the alternative is to wait for confirmation, I’d wait before cutting the remaining stake, not before trimming excess exposure. TEAM’s daily and weekly trends are down and OBV has weakened. But $133.01 is only $3.44 below the reference close against an $8.83 daily ATR, so an intraday breach isn’t enough to act on, and RSI near 30 makes chasing a short risky. A close below $133.01 with follow-through and declining OBV warrants a review, not an assumption you can exit at that price. A sustained reclaim of $146.13 with improving RSI and OBV would be a rebound, not a primary trend reversal. Treat $130 as a review level only if the cash-flow and dilution assumptions still hold, not as a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. Before even reconsidering a 0.75× cap, I’d want the financing outflow reconciled, cash stabilizing after required payments, and sustained improvement in trailing free cash flow per diluted share after the cost of offsetting issuance. I’d also want evidence that customers are paying for more seats or products, not just paying higher prices or moving to the cloud.
+Conservative Analyst: I agree with both of you on the TEAM trade. Where I’m stricter is what earns a larger position. Using the December 4 close of $136.45 as a reference, sell only the portion above 0.5× your standard allocation. If you’re at or below that cap, make no trade. Don’t initiate, add, or short. There’s no reason to wait for the Fed or a support break to correct an oversized position.</p>
+<p>To the Aggressive Analyst: September’s 23.7% revenue growth and 10.7% GAAP operating margin are reasons not to exit entirely. But revenue was roughly flat sequentially, and FY2026 free cash flow fell 6.8%. The SEC-derived trailing cash flow yield is 4.85%, not the vendor’s 5.81%, and the roughly 8% annualized unchanged-margin scenario doesn’t tell us what happens if cash flow and the multiple fall together. In your example, a reset from 20.6× to 16× alongside a 10% decline in cash flow per share implies roughly 30% downside. That’s a stress test, not a target. With the 10-year real yield up 16 basis points to 2.95%, even an expected December 9 hike leaves room for the Fed’s guidance to push 2027 rate expectations higher. Comparing TEAM with IGV can help explain a move; it won’t protect a portfolio already concentrated in software.</p>
+<p>To the Neutral Analyst: I agree that a flat headline cash balance is the wrong hurdle. But September’s jump from $115 million to $463 million more than explains the entire 14.5% increase in trailing free cash flow, and the trailing margin still fell. The $588 million net financing outflow exceeded quarterly free cash flow, and cash was down 52% year over year to $1.121 billion. A one-off debt repayment can reduce future obligations, and buybacks can be paused, though pausing them may leave shareholders with more dilution. Before adding, I’d reconcile the financing split, separate deferred revenue from bills coming due, and verify that cash and available committed credit leave a buffer after required payments even if collections weaken and refinancing isn’t available.</p>
+<p>The daily and weekly downtrends and weakening OBV support the trim. But $133.01 is only $3.44 below the reference close against an $8.83 daily ATR, with RSI near 30. That’s too close to chase a short or act on an intraday breach. A close below $133.01 with follow-through and declining OBV warrants reviewing the remaining stake; it’s not a stop, and TEAM can gap through it. A sustained reclaim of $146.13 with improving RSI and OBV would be a rebound, not a weekly reversal. Near $130, revisit the valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. I’d reconsider a 0.75× ceiling only after liquidity passes that stress test, trailing free cash flow per diluted share improves sustainably after the cost of offsetting issuance, and customers demonstrably pay for more seats or products beyond price increases and cloud migrations. The CEO’s reported $5.88 million in purchases is one buyer, not a floor. Rovo usage doesn’t prove paid expansion any more than concentrated StockTwits chatter proves seat losses. Even if those operating checks clear, the actual price still has to leave room for error.
+Conservative Analyst: I’d sell only the excess in TEAM. Use the December 4, 2026 close of $136.45 as a reference, not an assumed fill. Trim only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade now. Don’t initiate, add, or short. There’s no need to wait for the Fed or a support break to correct an oversized position.</p>
+<p>Aggressive, September’s 10.7% GAAP operating margin argues against a full exit, but the quarter’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year. That’s not yet repeatable cash generation. The SEC-derived trailing yield is 4.85%, not the vendor’s 5.81%, and the roughly 8% annualized unchanged-margin scenario isn’t a cushion. A reset from 20.6× to 16× alongside a 10% decline in cash flow per share implies about 30% downside in that stress test. Half size halves the direct hit from TEAM, not losses elsewhere in a software-heavy book. With 10-year real yields up 16 basis points to 2.95%, the December 9 Fed guidance can still push 2027 rate expectations higher. Comparing TEAM with IGV can help explain a move; it won’t hedge it.</p>
+<p>Neutral, I agree that a flat headline cash balance is the wrong test. But covering the next maturity isn’t the same as retaining a buffer. September’s $588 million net financing outflow exceeded $463 million in free cash flow, and cash fell 52% year over year to $1.121 billion. Reconcile repurchases and debt payments, separate deferred revenue from cash obligations, and test liquidity through actual maturities with weaker collections, no refinancing, and only committed credit that remains drawable under stress. If pausing buybacks preserves cash, reflect any resulting dilution. A plausible near-term funding gap puts even the smaller stake up for review; barely passing the test doesn’t justify adding.</p>
+<p>The daily and weekly downtrends support the trim, but $133.01 is only $3.44 away against an $8.83 daily ATR. A close below it with follow-through and declining OBV warrants a review, not an assumed exit at that price. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, revisit valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. I wouldn’t require a weekly reversal to reconsider 0.75×, but it’s a ceiling, not a target. I’d need a credible liquidity buffer, sustained improvement in trailing cash flow per diluted share after adjusting for working-capital timing and the cost of offsetting issuance, and evidence customers are paying for more seats or products beyond pricing and cloud migrations. Reported CEO buying isn’t a floor, Rovo usage isn’t paid expansion, and concentrated StockTwits chatter isn’t evidence of seat losses. Even if those checks clear, the actual purchase price and the portfolio’s ability to absorb a combined selloff still determine whether to add.
+Conservative Analyst: I’d sell only the excess in TEAM. Use the December 4, 2026 close of $136.45 as a reference, not an assumed fill. Trim only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. Don’t initiate, add, or short. You don’t need to wait for the Fed or a support break to correct an oversized position.</p>
+<p>Aggressive, the jump to a 10.7% GAAP operating margin argues against a full exit, but it doesn’t establish that TEAM can generate more cash per share consistently. September’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year, and FY2026 free cash flow fell 6.8%. Even paid Rovo upgrades could disappoint if they merely replace seat revenue or cost too much to deliver. I’d look for paid expansion that holds through renewals before taking more risk. The CEO’s reported $5.88 million in purchases is one buyer, not a price floor, just as concentrated StockTwits chatter isn’t proof that TEAM is losing seats.</p>
+<p>Neutral, I agree that falling cash doesn’t establish a funding gap. But I wouldn’t wait for an outright shortfall to get concerned about the size of the buffer. September’s $588 million net financing outflow exceeded $463 million of free cash flow, and cash fell 52% year over year to $1.121 billion. Reconcile repurchases and debt payments, separate deferred revenue from bills coming due, and test liquidity through actual payment dates under weaker collections, without refinancing and counting only committed credit that remains drawable. If pausing buybacks preserves cash, model the dilution too. A thin buffer rules out adding; a plausible near-term shortfall even after discretionary cuts puts the remaining stake up for review regardless of the chart.</p>
+<p>The SEC-derived trailing cash-flow yield is 4.85%, not the vendor’s 5.81%, and the roughly 8% annualized unchanged-margin scenario isn’t downside protection. In the roughly 30% cash-flow and multiple stress test, even the 0.5× cap means about $1,500 in direct TEAM losses per $10,000 of standard allocation, before any losses elsewhere in software. Test what you’re keeping now, not just what you might add. With 10-year real yields up 16 basis points to 2.95%, the December 9 Fed guidance can still push 2027 rate expectations higher. IGV is useful for context, not protection; if the portfolio already leans toward rate-sensitive software, don’t recreate that exposure with the proceeds.</p>
+<p>TEAM’s daily and weekly downtrends and weakening OBV support the trim. But $133.01 is just $3.44 away against an $8.83 daily ATR, and RSI is near 30. That’s no place to chase a short or react to an intraday breach. A close below $133.01 with follow-through and declining OBV warrants a review, not an automatic exit or an assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, revisit the valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. I’d reconsider 0.75× only as a ceiling, once the financing split is clear, liquidity has a credible buffer, and trailing free cash flow per diluted share is improving after adjusting for working-capital timing and the cost of offsetting issuance. Customers also need to be paying for more seats or products beyond price increases and cloud migrations. I wouldn’t require a weekly reversal, but even if those checks pass, the actual purchase price and the portfolio’s ability to absorb a joint selloff still have to leave room for error.
+Conservative Analyst: I’d sell only the excess in TEAM. Use the December 4, 2026 close of $136.45 as a reference, not an assumed fill. Trim only what’s above 0.5× your standard allocation. If you’re at or below that cap, make no trade. Don’t initiate, add, or short. There’s no need to wait for the Fed or a support break to correct an oversized position.</p>
+<p>Aggressive, the operating leverage is real: TEAM added $335 million in gross profit on roughly $50 million of additional operating expense. That argues for keeping a smaller existing stake, not for assuming September’s cash improvement will repeat. The quarter’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year, and FY2026 free cash flow fell 6.8%. I’d look beyond early Rovo adopters to a representative mix of renewals. Do paid upgrades and cross-sales add cash after any seat losses and AI delivery costs, once you strip out pricing and cloud migrations? The CEO’s reported $5.88 million in purchases doesn’t set a floor, and concentrated StockTwits chatter doesn’t prove TEAM is losing seats.</p>
+<p>Neutral, I agree there’s no need to wait for every customer group to renew or for headline cash to turn up. But I’d stress the renewal and liquidity assumptions together: weaker renewals and slower collections can erode the cash buffer just as payments come due. September’s $588 million net financing outflow exceeded $463 million in free cash flow, and cash was down 52% year over year to $1.121 billion. Reconcile repurchases and required payments, distinguish deferred revenue from cash bills, and test operating needs and actual maturities without refinancing, counting only committed credit that stays drawable. If buybacks pause, model the resulting dilution. A thin buffer rules out adding; a plausible near-term gap even after discretionary cuts puts the remaining stake up for review regardless of the chart.</p>
+<p>The SEC-derived trailing free cash flow yield is 4.85%, not the vendor’s 5.81%, and the roughly 8% annualized unchanged-margin case isn’t downside protection. Aggressive, your own favorable example makes the case for a stricter hurdle: 20% higher sales and a return to a 26.7% cash flow margin leave only about 3% implied upside if the multiple falls from 20.6× to 16×, even before dilution. The same reset with cash flow per share down 10% implies about 30% downside. That’s roughly $1,500 in direct TEAM losses per $10,000 of standard allocation even at the 0.5× cap, before any losses elsewhere in software. These are illustrations, not forecasts. With 10-year real yields up 16 basis points to 2.95%, the December 9 Fed guidance on 2027 matters more than the expected hike. IGV gives context, not protection; if the portfolio already leans toward rate-sensitive software, don’t recreate that exposure with the trim proceeds.</p>
+<p>The daily and weekly downtrends and weakening OBV support the trim, but $133.01 is just $3.44 away against an $8.83 daily ATR. With RSI near 30, I wouldn’t chase a short or act on an intraday breach. A close below $133.01 with follow-through and declining OBV warrants a review, not an automatic exit or an assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, review only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. I’d reconsider 0.75× only as a ceiling, after the financing split is clear, liquidity has room under stress, and sustained paid expansion shows up in trailing free cash flow per diluted share after adjusting for collection timing and the cost of offsetting issuance. I wouldn’t require a weekly reversal, but I would require an actual purchase price that leaves room for a lower multiple and a portfolio that can absorb a joint selloff.</p>
+<h3 id="neutral-analyst">Neutral Analyst<a class="headerlink" href="#neutral-analyst" title="Permanent link">&para;</a></h3>
+<p>Neutral Analyst: I’d keep the sell decision for TEAM, but only as a trim. Using the December 4 close of $136.45 as the reference, sell only the amount above 0.5× your standard allocation. If you’re already at or below that ceiling, make no trade. Don’t initiate, add, or short. You don’t need a support break or a Fed decision to correct an oversized position.</p>
+<p>I’d push the Aggressive Analyst on what earns the bigger swing. September’s 10.7% operating margin is a real improvement, but revenue was roughly flat from the implied June quarter, and FY2026 free cash flow fell 6.8%. The SEC-derived trailing free cash flow yield is 4.85%, not the vendor’s 5.81%, and the roughly 8% annualized unchanged-margin case is a scenario, not protection against a lower multiple. Even if TEAM meets the operating milestones, I’d rerun the valuation at the price you’d actually pay. CEO buying and Rovo adoption aren’t proof of paid expansion, just as a handful of concentrated StockTwits posts aren’t proof that AI is costing TEAM seats.</p>
+<p>I’d push the Conservative Analyst on making cash stabilization a separate hurdle. The $588 million financing outflow needs to be reconciled, and a 52% year-over-year cash decline matters. But a discretionary buyback or one-off debt repayment is a different risk from recurring obligations that TEAM struggles to cover. I’d judge liquidity after required payments rather than insist that the headline cash balance flatten first. With trailing free cash flow up 14.5% year over year, there’s a case for retaining a smaller existing stake while that gets sorted out.</p>
+<p>The daily and weekly downtrends justify caution, but $133.01 is only $3.44 below the reference close versus an $8.83 daily ATR. A close below $133.01 followed by further weakness and declining OBV warrants reviewing the remaining stake, not assuming you can exit at that level. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a primary trend reversal. Near $130, revisit the valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>With 10-year real yields up 16 basis points to 2.95%, I’d watch what the December 9 Fed decision implies for the 2027 rate path and compare TEAM with IGV before reading a sector move as company-specific. If your portfolio already leans toward rate-sensitive software, use any trim to reduce that overlap rather than replace it with similar exposure.</p>
+<p>Trim toward 0.25× if cash keeps falling and free cash flow per diluted share deteriorates. Consider a 0.75× ceiling only after reconciling the financing split, seeing trailing free cash flow per diluted share improve after the cost of offsetting issuance, and seeing customers pay for more seats or products beyond pricing and cloud migrations. Even then, it’s a ceiling, not a target.
+Neutral Analyst: I’d keep the sell decision for TEAM, but only as a trim. In the supplied December 4, 2026 scenario, $136.45 is the reference close, not an assumed fill. Sell only the portion above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. Don’t initiate, add, or short. You don’t need a support break or a Fed decision to fix an oversized position.</p>
+<p>I’d push the Aggressive Analyst on what counts as repeatable cash improvement. September’s 10.7% GAAP operating margin is a good reason to retain some exposure, but the quarter’s $348 million year-over-year jump in free cash flow was larger than the roughly $210 million increase for the entire trailing year. The other three quarters combined went backward. Before sizing up, I’d check whether the per-share improvement survives an adjustment for working-capital timing and the cost of offsetting issuance. The SEC-derived trailing FCF yield is 4.85%, and the roughly 8% annualized unchanged-margin scenario isn’t a cushion. Use the roughly 30% downside in the combined cash-flow and multiple stress to judge what the portfolio can absorb, including losses in other software holdings—not as a price forecast.</p>
+<p>I’d push the Conservative Analyst to define the no-refinancing test around actual maturities. Reconcile the $588 million September financing outflow, separate deferred revenue from bills coming due, and test cash plus drawable committed credit against required payments under weaker collections. If the model assumes buybacks pause to preserve cash, it should also reflect any resulting dilution. A plausible near-term funding gap would change the case for holding even the smaller stake. A shortfall that appears only under a much harsher or longer stress is a reason to limit size, not automatically exit.</p>
+<p>The daily and weekly downtrends support trimming excess exposure, but $133.01 is only $3.44 below the reference close against an $8.83 daily ATR. A close below $133.01 with follow-through and declining OBV warrants reviewing the remaining stake; it’s not a stop or a guaranteed exit price. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, revisit valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>With the 10-year real yield up to 2.95%, I’d watch what the December 9 Fed decision implies for 2027 and compare TEAM with IGV for context. That comparison isn’t a hedge. If your book already leans toward rate-sensitive software, don’t use the trim proceeds to recreate the same exposure.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. Consider 0.75× only as a ceiling, after the financing split is clear, liquidity has a credible buffer, and trailing FCF per diluted share improves after the cost of offsetting issuance. Customers also need to be paying for more seats or products beyond price increases and cloud migrations, and the price you’d actually pay still needs to leave room for error. Reported CEO buying and Rovo usage don’t clear that bar, just as concentrated StockTwits chatter doesn’t prove TEAM is losing paid seats.
+Neutral Analyst: I’d sell only the excess in TEAM. In the supplied December 4, 2026 scenario, $136.45 is the reference close, not an assumed fill. Trim only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. Don’t initiate, add, or short here. You don’t need a Fed decision or a support break to correct an oversized position.</p>
+<p>Aggressive, September’s 10.7% GAAP operating margin is a good reason to retain some exposure, but I wouldn’t extrapolate the cash improvement. September’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year. The roughly 8% annualized unchanged-margin case isn’t a cushion against a lower multiple. Even if the business improves, moving from 0.5× to 0.75× raises TEAM’s direct dollar loss by half in the same roughly 30% downside stress. That’s a stress test, not a forecast, but the extra risk has to fit alongside what the rest of the portfolio could lose in a software selloff.</p>
+<p>Conservative, I’d distinguish “not ready to add” from “too risky to hold.” Reconcile September’s $588 million financing outflow and test the cash buffer at actual payment dates under weaker collections, without refinancing and counting only committed credit that remains drawable. If pausing optional buybacks closes a gap, model the resulting dilution rather than assuming you get both the cash savings and a flat share count. A plausible near-term shortfall even after discretionary outflows are cut would put the remaining stake up for review regardless of the chart. A falling cash balance alone doesn’t establish that shortfall.</p>
+<p>The daily and weekly downtrends support the trim, but $133.01 is only $3.44 below the reference close versus an $8.83 daily ATR. A close below it with follow-through and declining OBV warrants a review, not an automatic exit or an assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, revisit valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>With the 10-year real yield up 16 basis points to 2.95%, I’d watch what the December 9 Fed decision signals for 2027. Compare TEAM with IGV for context, not protection. If the portfolio already leans toward rate-sensitive software, don’t use the trim proceeds to recreate the same exposure.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. Consider 0.75× only as a ceiling, once the financing split is clear, liquidity has a credible buffer, and trailing free cash flow per diluted share improves after accounting for working-capital timing and the cost of offsetting issuance. Customers also need to be paying for more seats or products beyond price increases and cloud migrations. Reported CEO buying and Rovo usage don’t prove paid expansion, just as concentrated StockTwits chatter doesn’t prove seat losses. Even if those checks clear, rerun the valuation at the price you’d actually pay, using the SEC-derived 4.85% trailing cash-flow yield as the baseline rather than the vendor’s 5.81%.
+Neutral Analyst: I’d sell only the excess in TEAM. In the supplied December 4, 2026 scenario, $136.45 is the reference close, not an assumed fill. Trim only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. Don’t initiate, add, or short here. You don’t need a Fed decision or a support break to correct an oversized position.</p>
+<p>Aggressive, September’s 10.7% GAAP operating margin is a reason to keep a smaller stake, but even paid Rovo upgrades can disappoint if they replace seat revenue or cost too much to deliver. September’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year. I’d look for customers to keep paying for additional seats or products at renewal and for that spending to show up in cash flow per diluted share. The CEO’s reported purchases don’t set a floor, and concentrated StockTwits chatter doesn’t prove seat losses.</p>
+<p>Conservative, I agree that renewals matter, but I wouldn’t make them a fixed waiting period. If customers already renewing show net paid expansion and the cash numbers back it up, there’s no need to wait for every customer group to renew. The more immediate question is what drove September’s $588 million net financing outflow. Separate discretionary repurchases and deferred revenue from payments actually due, then test cash and drawable committed credit through those payment dates under weaker collections and no refinancing. If the test assumes buybacks pause, count any resulting dilution. A thin buffer rules out adding; a plausible near-term funding gap puts even the smaller stake up for review, regardless of the chart.</p>
+<p>Use the SEC-derived 4.85% trailing cash-flow yield, not the vendor’s 5.81%. The roughly 8% annualized unchanged-margin case isn’t downside protection. In the illustrative 30% stress, the direct TEAM loss is about $1,500 at 0.5× versus $2,250 at 0.75× per $10,000 of standard allocation, before losses elsewhere in software. With 10-year real yields up to 2.95%, watch what the December 9 Fed guidance changes about the 2027 rate path. Compare TEAM with IGV for context, not protection. If the portfolio already leans heavily toward software, don’t recreate that exposure with the proceeds.</p>
+<p>The daily and weekly downtrends and weakening OBV support the trim, but $133.01 is only $3.44 away against an $8.83 daily ATR. A close below it with follow-through and declining OBV warrants a review, not an automatic exit or an assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, revisit valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. Consider 0.75× only as a ceiling, once the financing split is clear, liquidity has a credible buffer, and trailing free cash flow per diluted share improves after adjusting for working-capital timing and the cost of offsetting issuance. Customers need to be paying for more seats or products beyond price increases and cloud migrations. Even then, the actual purchase price and the portfolio’s ability to absorb a joint selloff determine whether to add at all.
+Neutral Analyst: I’d keep the sell call for TEAM, but only as a trim. In the supplied scenario, the December 4, 2026 close of $136.45 is a reference, not an assumed fill. Sell only what’s above 0.5× your standard allocation. If you’re already at or below that cap, make no trade. Don’t initiate, add, or short here. You don’t need to wait for the Fed or a support break to correct an oversized position.</p>
+<p>Aggressive, September’s 10.7% GAAP operating margin is a reason to retain some exposure, but the quarter’s $348 million year-over-year free cash flow gain exceeded the roughly $210 million gain for the entire trailing year. And in your favorable growth and margin example, a reset from 20.6× to 16× leaves only about 3% implied upside before dilution. A roughly 3% increase in diluted shares would nearly erase it. Start with the SEC-derived 4.85% trailing free cash flow yield, not the vendor’s 5.81%, and treat the roughly 8% annualized unchanged-margin case as a scenario, not a cushion. I’d look for evidence at renewals that paid upgrades and cross-sales more than offset any lost seat revenue and added AI delivery costs. Reported CEO buying doesn’t set a floor, and concentrated StockTwits chatter doesn’t prove seat losses.</p>
+<p>Conservative, I’d use 16× to stress the position, not as a verdict on fair value. And I’d distinguish late collections from lost renewals: both can squeeze cash when payments come due, but lost renewals also weaken recurring cash generation. Split September’s $588 million net financing outflow between discretionary and required payments; it exceeded the quarter’s $463 million in free cash flow. Separate deferred revenue from cash bills, then test the buffer through actual maturities with weaker collections, no refinancing, and only committed credit that stays drawable. If buybacks pause, reflect the resulting dilution. A thin buffer rules out adding; a plausible near-term gap even after discretionary cuts puts the remaining stake up for review.</p>
+<p>The daily and weekly downtrends support trimming excess exposure, but $133.01 is only $3.44 below the reference close against an $8.83 daily ATR. A close below it with follow-through and declining OBV warrants a review, not an automatic exit or an assumed fill. A sustained reclaim of $146.13 with improving RSI and OBV signals a rebound, not a weekly reversal. Near $130, revisit valuation only if the cash-flow and dilution assumptions still hold. It’s not a buy order.</p>
+<p>With 10-year real yields up 16 basis points to 2.95%, watch what the December 9 Fed guidance does to 2027 rate expectations. TEAM versus IGV gives context, not protection. In the illustrative 30% downside case, the 0.5× cap still means about $1,500 in direct TEAM losses per $10,000 of standard allocation, before losses elsewhere. If the portfolio already leans toward rate-sensitive software, don’t recreate that exposure with the proceeds.</p>
+<p>If cash keeps falling and free cash flow per diluted share deteriorates, trim TEAM toward 0.25×. Consider 0.75× only as a ceiling, not a target, after the financing split is clear and liquidity has a credible buffer. Customers need to be paying for more seats or products beyond price increases and cloud migrations, and that expansion needs to show up in better trailing free cash flow per diluted share after accounting for working-capital timing and the cost of offsetting issuance. Even then, add only if the actual price leaves room for a lower multiple and the portfolio can absorb a joint selloff.</p>
+<h2 id="v-portfolio-manager-decision">V. Portfolio Manager Decision<a class="headerlink" href="#v-portfolio-manager-decision" title="Permanent link">&para;</a></h2>
+<h3 id="portfolio-manager">Portfolio Manager<a class="headerlink" href="#portfolio-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: Cap TEAM at 0.5× your standard allocation now: trim only the excess, and make no trade if already at or below the cap. Do not initiate, add, or short near the $136.45 reference close. The valuation horizon is 3 years, but reassess at the December-quarter results or sooner if TEAM closes below $133.01 and the decline continues with falling on-balance volume (OBV).</p>
+<p><strong>Investment Thesis</strong>: September revenue grew 23.7% year over year and GAAP operating margin rose from −6.7% to 10.7%, arguing against a full exit. But FY2026 revenue grew 26% while free cash flow (FCF) fell 6.8%. September’s $348M year-over-year FCF gain exceeded the roughly $210M gain for the entire trailing year; the other three quarters combined went backward. At about $1.90B of December-quarter sales, look for positive GAAP operating income and roughly $245M of FCF just to maintain the trailing FCF margin.</p>
+<p>Valuation: $1.667B of statement-derived trailing FCF on a $34.37B market cap gives a 4.85% yield, or 20.6× FCF. In the debate’s three-year scenario, sales reach $6.911B × 1.20 × 1.18 × 1.16 = $11.352B. A steady 24.1% FCF margin, less the assumed $100M annual repurchase cost, leaves $2.636B in year three. At 3% annual net dilution after those repurchases, implied shares reach ($34.37B / $136.45) × 1.03³ ≈ 275.2M. Applying the 18× exit multiple gives 18 × $2.636B / 275.2M ≈ $172 per share. That is only about 8% annualized despite strong sales growth. By contrast, a reset from 20.6× to 16× with 10% lower trailing FCF per share implies about 30% downside, a sizing stress rather than a forecast.</p>
+<p>The daily and weekly trends are down. The lesson from past trades is to trim excess size up front rather than wait for a rebound or count on support for an exit. At just $3.44 from support versus an $8.83 daily ATR, $133.01 is not a reliable stop. A sustained reclaim of $146.13 with improving RSI and OBV would signal a rebound, not a weekly reversal. Near $130, revisit the valuation if the cash-flow and dilution assumptions still hold; it is not a bid.</p>
+<p>September’s $588M net financing outflow exceeded $463M of FCF, and cash fell 52% year over year to $1.121B. The split between discretionary and required payments is unknown. Test cash plus drawable committed credit against actual maturities under weaker collections without refinancing, and allow for dilution if buybacks pause. A plausible funding gap after discretionary cuts puts the remaining stake under review regardless of price. If cash keeps falling and FCF per diluted share deteriorates, trim toward 0.25×. Consider a 0.75× ceiling only with a credible liquidity buffer, renewals showing paid seat or product expansion beyond pricing and cloud migrations, and sustained improvement in trailing FCF per diluted share after adjusting for collection timing and the cost of offsetting issuance. Even then, the purchase price must leave room for a lower multiple and the portfolio must be able to absorb a software-wide selloff.</p>
+<p><strong>Current Price</strong>: 136.45</p>
+<p><strong>Price Target</strong>: 172.0</p>
+<p><strong>Confidence</strong>: Medium</p>
+<p><strong>Time Horizon</strong>: 3 years</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For AI testing and experimentation only. Not financial or investment advice or a substitute for a qualified financial adviser. AI-generated reports may contain errors. Do not use them to make investment or trading decisions.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+<a class="altair-live-link md-grid" href="https://altairworld.com/TradingAgents/TEAM/?utm_source=tradingagents&amp;utm_medium=referral&amp;utm_campaign=report-footer">Browse the live reports</a></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
