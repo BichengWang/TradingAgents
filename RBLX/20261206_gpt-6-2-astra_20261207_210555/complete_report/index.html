@@ -1,0 +1,728 @@
+ <!doctype html> <html lang="en" class="no-js"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="description" content="Multi-agent LLM trading analysis runs"> <link rel="canonical" href="https://bichengwang.github.io/TradingAgents/RBLX/20261206_gpt-6-2-astra_20261207_210555/complete_report/"> <link rel="icon" href="../../../assets/images/favicon.png"> <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7"> <title>Trading Analysis Report: RBLX - TradingAgents Reports</title> <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css"> <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback"> <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style> <link rel="stylesheet" href="../../../stylesheets/extra.css"> <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script> </head> <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"> <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off"> <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off"> <label class="md-overlay" for="__drawer"></label> <div data-md-component="skip"> <a href="#trading-analysis-report-rblx" class="md-skip"> Skip to content </a> </div> <div data-md-component="announce"> </div> <header class="md-header md-header--shadow md-header--lifted" data-md-component="header"> <nav class="md-header__inner md-grid" aria-label="Header"> <a href="../../.." title="TradingAgents Reports" class="md-header__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg> </a> <label class="md-header__button md-icon" for="__drawer"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg> </label> <div class="md-header__title" data-md-component="header-title"> <div class="md-header__ellipsis"> <div class="md-header__topic"> <span class="md-ellipsis"> TradingAgents Reports </span> </div> <div class="md-header__topic" data-md-component="header-topic"> <span class="md-ellipsis"> Trading Analysis Report: RBLX </span> </div> </div> </div> <form class="md-header__option" data-md-component="palette"> <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0"> <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg> </label> <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1"> <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg> </label> <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2"> <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg> </label> </form> <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script> </nav> <nav class="md-tabs" aria-label=Tabs data-md-component=tabs> <div class=md-grid> <ul class=md-tabs__list> <li class=md-tabs__item> <a href=../../.. class=md-tabs__link> TradingAgents Reports </a> <li class=md-tabs__item> <a href=../../../AAPL/ class=md-tabs__link> AAPL </a> <li class=md-tabs__item> <a href=../../../ADBE/ class=md-tabs__link> ADBE </a> <li class=md-tabs__item> <a href=../../../AMD/ class=md-tabs__link> AMD </a> <li class=md-tabs__item> <a href=../../../ANET/ class=md-tabs__link> ANET </a> <li class=md-tabs__item> <a href=../../../AVGO/ class=md-tabs__link> AVGO </a> <li class=md-tabs__item> <a href=../../../BE/ class=md-tabs__link> BE </a> <li class=md-tabs__item> <a href=../../../CRDO/ class=md-tabs__link> CRDO </a> <li class=md-tabs__item> <a href=../../../CRM/ class=md-tabs__link> CRM </a> <li class=md-tabs__item> <a href=../../../DELL/ class=md-tabs__link> DELL </a> <li class=md-tabs__item> <a href=../../../GOOGL/ class=md-tabs__link> GOOGL </a> <li class=md-tabs__item> <a href=../../../INTU/ class=md-tabs__link> INTU </a> <li class=md-tabs__item> <a href=../../../KGC/ class=md-tabs__link> KGC </a> <li class=md-tabs__item> <a href=../../../KKR/ class=md-tabs__link> KKR </a> <li class=md-tabs__item> <a href=../../../LITE/ class=md-tabs__link> LITE </a> <li class=md-tabs__item> <a href=../../../LLY/ class=md-tabs__link> LLY </a> <li class=md-tabs__item> <a href=../../../MCD/ class=md-tabs__link> MCD </a> <li class=md-tabs__item> <a href=../../../META/ class=md-tabs__link> META </a> <li class=md-tabs__item> <a href=../../../MRVL/ class=md-tabs__link> MRVL </a> <li class=md-tabs__item> <a href=../../../MSFT/ class=md-tabs__link> MSFT </a> <li class=md-tabs__item> <a href=../../../MU/ class=md-tabs__link> MU </a> <li class=md-tabs__item> <a href=../../../NFLX/ class=md-tabs__link> NFLX </a> <li class=md-tabs__item> <a href=../../../NKE/ class=md-tabs__link> NKE </a> <li class=md-tabs__item> <a href=../../../NOW/ class=md-tabs__link> NOW </a> <li class=md-tabs__item> <a href=../../../NVDA/ class=md-tabs__link> NVDA </a> <li class=md-tabs__item> <a href=../../../NVO/ class=md-tabs__link> NVO </a> <li class=md-tabs__item> <a href=../../../PFE/ class=md-tabs__link> PFE </a> <li class=md-tabs__item> <a href=../../../PYPL/ class=md-tabs__link> PYPL </a> <li class=md-tabs__item> <a href=../../ class=md-tabs__link> RBLX </a> <li class=md-tabs__item> <a href=../../../SMCI/ class=md-tabs__link> SMCI </a> <li class=md-tabs__item> <a href=../../../SPGI/ class=md-tabs__link> SPGI </a> <li class=md-tabs__item> <a href=../../../STRL/ class=md-tabs__link> STRL </a> <li class=md-tabs__item> <a href=../../../TCEHY/ class=md-tabs__link> TCEHY </a> <li class=md-tabs__item> <a href=../../../TMUS/ class=md-tabs__link> TMUS </a> <li class=md-tabs__item> <a href=../../../TSLA/ class=md-tabs__link> TSLA </a> <li class=md-tabs__item> <a href=../../../U/ class=md-tabs__link> U </a> <li class=md-tabs__item> <a href=../../../UBER/ class=md-tabs__link> UBER </a> <li class=md-tabs__item> <a href=../../../UNH/ class=md-tabs__link> UNH </a> <li class=md-tabs__item> <a href=../../../ZM/ class=md-tabs__link> ZM </a> </ul> </div> </nav> </header> <div class=md-container data-md-component=container> <main class=md-main data-md-component=main> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component=sidebar data-md-type=navigation > <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label=Navigation data-md-level=0> <label class=md-nav__title for=__drawer> <a href=../../.. title="TradingAgents Reports" class="md-nav__button md-logo" aria-label="TradingAgents Reports" data-md-component=logo> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg> </a> TradingAgents Reports </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../.. class="md-nav__link md-ellipsis">  TradingAgents Reports  </a> <li class=md-nav__item><a href=../../../AAPL/ class="md-nav__link md-ellipsis">AAPL</a><li class=md-nav__item><a href=../../../ADBE/ class="md-nav__link md-ellipsis">ADBE</a><li class=md-nav__item><a href=../../../AMD/ class="md-nav__link md-ellipsis">AMD</a><li class=md-nav__item><a href=../../../ANET/ class="md-nav__link md-ellipsis">ANET</a><li class=md-nav__item><a href=../../../AVGO/ class="md-nav__link md-ellipsis">AVGO</a><li class=md-nav__item><a href=../../../BE/ class="md-nav__link md-ellipsis">BE</a><li class=md-nav__item><a href=../../../CRDO/ class="md-nav__link md-ellipsis">CRDO</a><li class=md-nav__item><a href=../../../CRM/ class="md-nav__link md-ellipsis">CRM</a><li class=md-nav__item><a href=../../../DELL/ class="md-nav__link md-ellipsis">DELL</a><li class=md-nav__item><a href=../../../GOOGL/ class="md-nav__link md-ellipsis">GOOGL</a><li class=md-nav__item><a href=../../../INTU/ class="md-nav__link md-ellipsis">INTU</a><li class=md-nav__item><a href=../../../KGC/ class="md-nav__link md-ellipsis">KGC</a><li class=md-nav__item><a href=../../../KKR/ class="md-nav__link md-ellipsis">KKR</a><li class=md-nav__item><a href=../../../LITE/ class="md-nav__link md-ellipsis">LITE</a><li class=md-nav__item><a href=../../../LLY/ class="md-nav__link md-ellipsis">LLY</a><li class=md-nav__item><a href=../../../MCD/ class="md-nav__link md-ellipsis">MCD</a><li class=md-nav__item><a href=../../../META/ class="md-nav__link md-ellipsis">META</a><li class=md-nav__item><a href=../../../MRVL/ class="md-nav__link md-ellipsis">MRVL</a><li class=md-nav__item><a href=../../../MSFT/ class="md-nav__link md-ellipsis">MSFT</a><li class=md-nav__item><a href=../../../MU/ class="md-nav__link md-ellipsis">MU</a><li class=md-nav__item><a href=../../../NFLX/ class="md-nav__link md-ellipsis">NFLX</a><li class=md-nav__item><a href=../../../NKE/ class="md-nav__link md-ellipsis">NKE</a><li class=md-nav__item><a href=../../../NOW/ class="md-nav__link md-ellipsis">NOW</a><li class=md-nav__item><a href=../../../NVDA/ class="md-nav__link md-ellipsis">NVDA</a><li class=md-nav__item><a href=../../../NVO/ class="md-nav__link md-ellipsis">NVO</a><li class=md-nav__item><a href=../../../PFE/ class="md-nav__link md-ellipsis">PFE</a><li class=md-nav__item><a href=../../../PYPL/ class="md-nav__link md-ellipsis">PYPL</a><li class=md-nav__item><a href=../../ class="md-nav__link md-ellipsis">RBLX</a><li class=md-nav__item><a href=../../../SMCI/ class="md-nav__link md-ellipsis">SMCI</a><li class=md-nav__item><a href=../../../SPGI/ class="md-nav__link md-ellipsis">SPGI</a><li class=md-nav__item><a href=../../../STRL/ class="md-nav__link md-ellipsis">STRL</a><li class=md-nav__item><a href=../../../TCEHY/ class="md-nav__link md-ellipsis">TCEHY</a><li class=md-nav__item><a href=../../../TMUS/ class="md-nav__link md-ellipsis">TMUS</a><li class=md-nav__item><a href=../../../TSLA/ class="md-nav__link md-ellipsis">TSLA</a><li class=md-nav__item><a href=../../../U/ class="md-nav__link md-ellipsis">U</a><li class=md-nav__item><a href=../../../UBER/ class="md-nav__link md-ellipsis">UBER</a><li class=md-nav__item><a href=../../../UNH/ class="md-nav__link md-ellipsis">UNH</a><li class=md-nav__item><a href=../../../ZM/ class="md-nav__link md-ellipsis">ZM</a></ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component=sidebar data-md-type=toc > <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class=md-nav__title for=__toc> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class=md-nav__list data-md-component=toc data-md-scrollfix> <li class=md-nav__item> <a href=#i-analyst-team-reports class="md-nav__link md-ellipsis">  I. Analyst Team Reports  </a> <nav class=md-nav aria-label="I. Analyst Team Reports"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#market-analyst class="md-nav__link md-ellipsis">  Market Analyst  </a> <nav class=md-nav aria-label="Market Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#rblx-daily-rally-weekly-reversal-not-yet-confirmed class="md-nav__link md-ellipsis">  RBLX — Daily rally, weekly reversal not yet confirmed  </a> <li class=md-nav__item> <a href=#what-the-indicators-say class="md-nav__link md-ellipsis">  What the indicators say  </a> <li class=md-nav__item> <a href=#levels-and-conditions-to-monitor class="md-nav__link md-ellipsis">  Levels and conditions to monitor  </a> </ul> </nav> <li class=md-nav__item> <a href=#sentiment-analyst class="md-nav__link md-ellipsis">  Sentiment Analyst  </a> <nav class=md-nav aria-label="Sentiment Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#rblx-sentiment-report-2026-11-29-to-2026-12-06 class="md-nav__link md-ellipsis">  RBLX sentiment report | 2026-11-29 to 2026-12-06  </a> <li class=md-nav__item> <a href=#1-source-by-source-breakdown class="md-nav__link md-ellipsis">  1. Source-by-source breakdown  </a> <li class=md-nav__item> <a href=#2-cross-source-alignment-and-divergence class="md-nav__link md-ellipsis">  2. Cross-source alignment and divergence  </a> <li class=md-nav__item> <a href=#3-dominant-narratives class="md-nav__link md-ellipsis">  3. Dominant narratives  </a> <li class=md-nav__item> <a href=#4-catalysts-and-risks-to-monitor class="md-nav__link md-ellipsis">  4. Catalysts and risks to monitor  </a> <li class=md-nav__item> <a href=#5-key-sentiment-signals class="md-nav__link md-ellipsis">  5. Key sentiment signals  </a> </ul> </nav> <li class=md-nav__item> <a href=#news-analyst class="md-nav__link md-ellipsis">  News Analyst  </a> <nav class=md-nav aria-label="News Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#rblx-weekly-news-and-macro-briefing-december-6-2026 class="md-nav__link md-ellipsis">  RBLX weekly news and macro briefing | December 6, 2026  </a> <li class=md-nav__item> <a href=#rblx-what-to-verify-before-attributing-a-move class="md-nav__link md-ellipsis">  RBLX: What to verify before attributing a move  </a> <li class=md-nav__item> <a href=#macro-and-cross-market-signals class="md-nav__link md-ellipsis">  Macro and cross-market signals  </a> <li class=md-nav__item> <a href=#december-9-what-would-change-the-rblx-read class="md-nav__link md-ellipsis">  December 9: What would change the RBLX read  </a> </ul> </nav> <li class=md-nav__item> <a href=#fundamentals-analyst class="md-nav__link md-ellipsis">  Fundamentals Analyst  </a> <nav class=md-nav aria-label="Fundamentals Analyst"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#rblx-fundamental-report-december-6-2026 class="md-nav__link md-ellipsis">  RBLX fundamental report | December 6, 2026  </a> <li class=md-nav__item> <a href=#company-profile-and-business-model class="md-nav__link md-ellipsis">  Company profile and business model  </a> <li class=md-nav__item> <a href=#latest-results-and-cash-conversion class="md-nav__link md-ellipsis">  Latest results and cash conversion  </a> <li class=md-nav__item> <a href=#balance-sheet-and-funding class="md-nav__link md-ellipsis">  Balance sheet and funding  </a> <li class=md-nav__item> <a href=#annual-financial-history class="md-nav__link md-ellipsis">  Annual financial history  </a> <li class=md-nav__item> <a href=#valuation-and-data-reconciliation class="md-nav__link md-ellipsis">  Valuation and data reconciliation  </a> <li class=md-nav__item> <a href=#insider-activity class="md-nav__link md-ellipsis">  Insider activity  </a> <li class=md-nav__item> <a href=#what-to-verify-before-taking-a-view-on-rblx class="md-nav__link md-ellipsis">  What to verify before taking a view on RBLX  </a> </ul> </nav> </ul> </nav> <li class=md-nav__item> <a href=#ii-research-team-decision class="md-nav__link md-ellipsis">  II. Research Team Decision  </a> <nav class=md-nav aria-label="II. Research Team Decision"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#bull-researcher class="md-nav__link md-ellipsis">  Bull Researcher  </a> <li class=md-nav__item> <a href=#bear-researcher class="md-nav__link md-ellipsis">  Bear Researcher  </a> <li class=md-nav__item> <a href=#research-manager class="md-nav__link md-ellipsis">  Research Manager  </a> </ul> </nav> <li class=md-nav__item> <a href=#iii-trading-team-plan class="md-nav__link md-ellipsis">  III. Trading Team Plan  </a> <nav class=md-nav aria-label="III. Trading Team Plan"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#trader class="md-nav__link md-ellipsis">  Trader  </a> </ul> </nav> <li class=md-nav__item> <a href=#iv-risk-management-team-decision class="md-nav__link md-ellipsis">  IV. Risk Management Team Decision  </a> <nav class=md-nav aria-label="IV. Risk Management Team Decision"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#aggressive-analyst class="md-nav__link md-ellipsis">  Aggressive Analyst  </a> <li class=md-nav__item> <a href=#conservative-analyst class="md-nav__link md-ellipsis">  Conservative Analyst  </a> <li class=md-nav__item> <a href=#neutral-analyst class="md-nav__link md-ellipsis">  Neutral Analyst  </a> </ul> </nav> <li class=md-nav__item> <a href=#v-portfolio-manager-decision class="md-nav__link md-ellipsis">  V. Portfolio Manager Decision  </a> <nav class=md-nav aria-label="V. Portfolio Manager Decision"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#portfolio-manager class="md-nav__link md-ellipsis">  Portfolio Manager  </a> </ul> </nav> </ul> </nav> </div> </div> </div> <div class=md-content data-md-component=content> <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="trading-analysis-report-rblx">Trading Analysis Report: RBLX<a class="headerlink" href="#trading-analysis-report-rblx" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Analysis date: 2026-12-06</li>
+<li>Rating: Underweight</li>
+<li>Generated: 2026-12-07 21:05:55</li>
+<li>TradingAgents 0.7.1: openai, deep gpt-6.2-astra, quick gpt-6.2-sol</li>
+<li>Analysts: market, sentiment, news, fundamentals; research debate rounds 5, risk debate rounds 5</li>
+<li>Data vendors: core_stock_apis yfinance, technical_indicators yfinance, fundamental_data sec_edgar,yfinance, news_data yfinance, macro_data fred, prediction_markets polymarket</li>
+</ul>
+<h2 id="i-analyst-team-reports">I. Analyst Team Reports<a class="headerlink" href="#i-analyst-team-reports" title="Permanent link">&para;</a></h2>
+<h3 id="market-analyst">Market Analyst<a class="headerlink" href="#market-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Current Price</strong>: $59.74
+<strong>Price As Of</strong>: 2026-12-04</p>
+<h4 id="rblx-daily-rally-weekly-reversal-not-yet-confirmed">RBLX — Daily rally, weekly reversal not yet confirmed<a class="headerlink" href="#rblx-daily-rally-weekly-reversal-not-yet-confirmed" title="Permanent link">&para;</a></h4>
+<p>RBLX closed at the highest price in the 30-session verified window, just below the December 4 session high of <strong>$59.91</strong>, on <strong>10,568,600 shares</strong>. The recovery from the <strong>$44.00 close on November 17</strong> is substantial, but the primary weekly trend is still down. <strong>A weekly close through the current $60.95 SuperTrend line, accompanied by a flip to UP, would be more meaningful than an intraday break above it.</strong></p>
+<h4 id="what-the-indicators-say">What the indicators say<a class="headerlink" href="#what-the-indicators-say" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Trend and regime:</strong> SuperTrend is <strong>DOWN on the weekly at $60.95</strong>, <strong>DOWN on the monthly at $90.94</strong>, and <strong>UP on the daily at $48.84</strong>. The weekly reading takes precedence: the daily rally is intact, but it has not yet reversed the higher-timeframe trend. RBLX is also above its <strong>200-day SMA of about $50.00</strong>. That average has continued to fall since late October, so trading above it is an improvement in price, not yet an improvement in the average’s direction.</li>
+<li><strong>Momentum and stretch:</strong> Daily <strong>RSI is 65.96</strong>, showing positive momentum without reaching the conventional 70 threshold. The <strong>weekly Z-score is +2.14</strong>, already beyond the +2 stretch threshold, while the <strong>monthly reading is −0.47</strong> and the <strong>daily reading is +1.61</strong>. RBLX can therefore be stretched on the primary weekly timeframe even though daily RSI is below 70. <strong>TD-9 is −2 weekly, −2 monthly and −1 daily</strong>: all are early sell-setup counts, none close to a completed nine. The combination warrants caution about chasing the rally, not a reversal call.</li>
+<li><strong>Volume participation:</strong> OBV rose with the initial rally and increased again on December 4, but it remained below its November 27 reading even as RBLX closed higher than that day’s <strong>$57.38</strong>. That is a short-window warning that volume has not fully confirmed the new closing high, not proof of distribution. An OBV move above its November 27 reading alongside a new price high would improve confirmation.</li>
+</ul>
+<h4 id="levels-and-conditions-to-monitor">Levels and conditions to monitor<a class="headerlink" href="#levels-and-conditions-to-monitor" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Upside confirmation:</strong> The current weekly line is <strong>$1.21 above the close</strong>, versus a <strong>daily ATR of $3.21</strong>. That puts it within an ordinary daily trading range; a brief move through it would not establish a reversal. Watch for the <strong>weekly close and actual SuperTrend flip</strong>, ideally with improving OBV. A weekly flip would still leave the monthly trend down unless that indicator also changes.</li>
+<li><strong>Pullback or failed breakout:</strong> From November 30 through December 3, RBLX closed between <strong>$56.69 and $58.03</strong>. Treat that as a retest zone, not proven support. A pullback that holds or reclaims this area while RSI stays above 50 and OBV stabilizes would be consistent with the daily rally continuing. A close below <strong>$56.69</strong> with weakening OBV would put the latest breakout in doubt, even if the daily SuperTrend had not yet flipped.</li>
+<li><strong>Risk sizing:</strong> The current <strong>$48.84 daily SuperTrend line</strong> is <strong>$10.90 per share below</strong> the verified close, about <strong>3.4 daily ATRs</strong>. It is a wide risk reference, not a tight stop. If sizing against it, use the planned entry-to-stop distance and allow for slippage and gaps. ATR measures typical range, not maximum loss: RBLX closed at <strong>$52.46 on October 29</strong> and <strong>$42.99 on October 30</strong>, a one-session decline much larger than the current ATR.</li>
+</ul>
+<p><em>Data basis: The December 4 close, high, volume, historical closes, 200-day SMA, RSI and ATR are from the verified snapshot. SuperTrend, OBV, TD-9 and Z-score are from their dedicated indicator tools.</em></p>
+<table>
+<thead>
+<tr>
+<th>RBLX indicator</th>
+<th>Latest reading</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SuperTrend</td>
+<td>Weekly <strong>DOWN $60.95</strong>; monthly <strong>DOWN $90.94</strong>; daily <strong>UP $48.84</strong></td>
+<td>A confirmed weekly flip would change the primary trend assessment.</td>
+</tr>
+<tr>
+<td>200-day SMA</td>
+<td><strong>$50.0045</strong>, falling; price above it</td>
+<td>Holding above a flattening average would strengthen the longer-term recovery case.</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td><strong>65.96</strong></td>
+<td>Momentum favors the rally; a sustained move below 50 would weaken it.</td>
+</tr>
+<tr>
+<td>ATR</td>
+<td><strong>$3.21</strong> daily</td>
+<td>Use it to put breakout distances and stop widths in context, not as a loss limit.</td>
+</tr>
+<tr>
+<td>OBV</td>
+<td>Up on December 4, still below November 27</td>
+<td>Watch whether volume participation confirms the next price high.</td>
+</tr>
+<tr>
+<td>TD-9</td>
+<td>Weekly <strong>−2</strong>; monthly <strong>−2</strong>; daily <strong>−1</strong></td>
+<td>Early sell setups only; no completed exhaustion signal.</td>
+</tr>
+<tr>
+<td>20-period Z-score</td>
+<td>Weekly <strong>+2.14</strong>; monthly <strong>−0.47</strong>; daily <strong>+1.61</strong></td>
+<td>The weekly stretch argues for patience, not an automatic reversal trade.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentiment-analyst">Sentiment Analyst<a class="headerlink" href="#sentiment-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Overall Sentiment:</strong> <strong>Mildly Bearish</strong> (Score: 4.2/10)
+<strong>Confidence:</strong> Low</p>
+<h4 id="rblx-sentiment-report-2026-11-29-to-2026-12-06">RBLX sentiment report | 2026-11-29 to 2026-12-06<a class="headerlink" href="#rblx-sentiment-report-2026-11-29-to-2026-12-06" title="Permanent link">&para;</a></h4>
+<h4 id="1-source-by-source-breakdown">1. Source-by-source breakdown<a class="headerlink" href="#1-source-by-source-breakdown" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Yahoo Finance news — unavailable.</strong> The request failed with <code>YFDataException</code>, and no configured vendor supplied headlines. This is a coverage gap, not evidence of neutral sentiment or an absence of news. There is no verified headline or institutional framing to score.</li>
+<li><strong>StockTwits — modest bearish skew in a thin tagged sample.</strong> The 26 most recent messages supplied are dated Dec 3–6; they do not establish what was said Nov 29–Dec 2. There were 2 Bullish (8% of all posts), 4 Bearish (15%), and 20 unlabeled (77%). Among the six tagged posts, the bullish-to-bearish split was 33% to 67% (2:4). All four bearish tags came on Dec 4. They included puts, a short seller forecasting a drop, and a joke; one put holder complained that RBLX was rising. On the bullish side, @BankofT cited relative strength on a down day, buy volume and institutional price-target increases, none independently verified here. The other bullish tag was on a multi-ticker gaming post rather than a clear RBLX-specific thesis. Unlabeled posts included constructive relative-strength observations from @Dman71 and an explicit long position from @Grouphome, as well as promotional, incidental and truncated posts. Unlabeled does not mean neutral. @openclassaction2 wrote 8 of the 26 posts (31%), limiting how much repeated concerns tell us about breadth of agreement.</li>
+<li><strong>Reddit — not collected.</strong> The feed was disabled by configuration. No posts from r/wallstreetbets, r/stocks or r/investing were available to assess. That does not establish that those communities were silent, and there is no engagement signal to infer.</li>
+</ul>
+<h4 id="2-cross-source-alignment-and-divergence">2. Cross-source alignment and divergence<a class="headerlink" href="#2-cross-source-alignment-and-divergence" title="Permanent link">&para;</a></h4>
+<p>StockTwits is the only observable source, so neither cross-source confirmation nor an institutional-versus-retail divergence can be established. Within StockTwits, bearish positioning coexisted with reports of RBLX strength, including from a bearish put holder. Posts also offered conflicting accounts of engagement. The tagged skew and downside concerns support a mild bearish read, but not a broad retail consensus or a verified price trend.</p>
+<h4 id="3-dominant-narratives">3. Dominant narratives<a class="headerlink" href="#3-dominant-narratives" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>AI creation tools: creator productivity versus content saturation.</strong> In two Dec 6 posts, @openclassaction2 argued that easier creation could flood the platform, fragment player attention and dilute the creator economy. @StockBraker instead cited confidence in AI creation tools and resilient engagement in the context of Grand Theft Auto VI. @GoonieM3 reported a personal impression of declining game quality and fewer games or players. These are competing interpretations and an anecdote, not measured engagement or creator outcomes.</li>
+<li><strong>Safety and creator-related legal risk.</strong> Posts repeated a securities-suit allegation that RBLX downplayed the impact of facial age checks on growth. A separate post relayed allegations about minors' work and compensation as creators. These are unverified allegations, not findings or established business impacts; repetition by the same account is not corroboration.</li>
+<li><strong>Growth-stock selling versus relative strength.</strong> Two other Dec 6 posts from @openclassaction2 attributed weakness to AI-led selling in growth and gaming names. Constructive posts stressed relative strength instead. No independent market, price or volume series is provided to determine which explanation fits the period.</li>
+</ul>
+<h4 id="4-catalysts-and-risks-to-monitor">4. Catalysts and risks to monitor<a class="headerlink" href="#4-catalysts-and-risks-to-monitor" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Bookings and costs:</strong> @StockBraker flagged weaker fourth-quarter bookings, heavy investment and safety expenses. Treat these as claims to check against disclosures, not as confirmed results or guidance. No earnings date was supplied.</li>
+<li><strong>Engagement and competition:</strong> Reported engagement and creator outcomes could help distinguish whether AI-assisted creation supports activity or fragments attention amid competition. The sample confirms neither outcome nor a dated product catalyst.</li>
+<li><strong>Safety and legal developments:</strong> Verified filings or company disclosures could clarify the status of the allegations and any impact of age checks on growth or costs. No outcome or timeline is established here.</li>
+</ul>
+<h4 id="5-key-sentiment-signals">5. Key sentiment signals<a class="headerlink" href="#5-key-sentiment-signals" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retail tags</td>
+<td>Mildly bearish</td>
+<td>StockTwits</td>
+<td>4 Bearish vs. 2 Bullish; only 6 of 26 tagged, with all four bearish tags on Dec 4</td>
+</tr>
+<tr>
+<td>Relative strength</td>
+<td>Bullish anecdote</td>
+<td>StockTwits</td>
+<td>@BankofT and @Dman71 described strength; a bearish put holder also noted a rise</td>
+</tr>
+<tr>
+<td>AI creation and engagement</td>
+<td>Two-sided</td>
+<td>StockTwits</td>
+<td>@openclassaction2 warned of saturation and fragmented attention; @StockBraker cited creator tools and engagement resilience</td>
+</tr>
+<tr>
+<td>Safety and legal exposure</td>
+<td>Downside risk if substantiated</td>
+<td>StockTwits</td>
+<td>Repeated age-check allegations and a separate allegation about minors' work and compensation; no independent confirmation</td>
+</tr>
+<tr>
+<td>Bookings and costs</td>
+<td>Bearish claim, unverified</td>
+<td>StockTwits</td>
+<td>One post flagged softer Q4 bookings and investment and safety expenses</td>
+</tr>
+<tr>
+<td>News and Reddit coverage</td>
+<td>No directional read</td>
+<td>Yahoo Finance / Reddit</td>
+<td>News retrieval failed; Reddit collection was disabled</td>
+</tr>
+</tbody>
+</table>
+<p>This is a low-confidence snapshot of retail sentiment for RBLX, not a price forecast or trade call.</p>
+<h3 id="news-analyst">News Analyst<a class="headerlink" href="#news-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="rblx-weekly-news-and-macro-briefing-december-6-2026">RBLX weekly news and macro briefing | December 6, 2026<a class="headerlink" href="#rblx-weekly-news-and-macro-briefing-december-6-2026" title="Permanent link">&para;</a></h4>
+<p><strong>Roblox Corporation (RBLX) · NYSE · Electronic Gaming &amp; Multimedia</strong>
+<strong>Review period:</strong> November 30–December 6, 2026</p>
+<p><strong>Bottom line:</strong> The December 9 Fed decision is the clearest verified near-term catalyst for RBLX. Polymarket puts a <strong>97% probability on a 25-basis-point hike</strong>, and the <strong>10-year real Treasury yield rose 16 basis points to 2.95%</strong> from November 27 to December 3. Higher real yields can pressure growth-stock valuations, but with the hike heavily expected on Polymarket, the bigger question is whether Fed guidance pushes yields higher still. The RBLX news feed failed on both attempts, so the available evidence supports a macro risk assessment, not a company-specific directional call.</p>
+<h4 id="rblx-what-to-verify-before-attributing-a-move">RBLX: What to verify before attributing a move<a class="headerlink" href="#rblx-what-to-verify-before-attributing-a-move" title="Permanent link">&para;</a></h4>
+<p>The vendor outage means this report could not verify RBLX headlines, filings, or operating updates for the week. It does <strong>not</strong> mean there were no developments. A ticker-specific Polymarket search found no match; a broader search surfaced an Epic Games–RBLX relative-valuation contract with only about <strong>$4,700</strong> traded. That is not a useful signal for RBLX’s share price.</p>
+<p>Check <a href="https://ir.roblox.com/">RBLX investor relations</a> and <a href="https://www.sec.gov/edgar/browse/?CIK=1315098&amp;owner=exclude">SEC filings</a> for changes to bookings guidance, engagement, and monetization. For the holiday period, the key distinction is whether higher daily active users or hours translate into higher <strong>bookings per daily active user</strong>, not just more time on the platform. Also verify the effective date and scope of any platform-safety, age-assurance, or access-policy changes before assuming an impact on engagement or spending.</p>
+<h4 id="macro-and-cross-market-signals">Macro and cross-market signals<a class="headerlink" href="#macro-and-cross-market-signals" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Treasury yields rose, led by real yields.</strong> The <a href="https://fred.stlouisfed.org/series/DGS2">2-year yield</a> rose <strong>17 bp to 4.86%</strong>, the <a href="https://fred.stlouisfed.org/series/DGS10">10-year nominal yield</a> rose <strong>14 bp to 5.08%</strong>, and the <a href="https://fred.stlouisfed.org/series/DFII10">10-year real yield</a> rose <strong>16 bp to 2.95%</strong>, all from November 27 to December 3. The <a href="https://fred.stlouisfed.org/series/T10Y2Y">2s10s spread</a> was <strong>+22 bp on December 4</strong>, versus +25 bp on November 27. The rise in real yields is the more direct valuation headwind for RBLX. The outright yield readings stop before Friday’s jobs release, so they should not be read as the market’s reaction to it.</li>
+<li><strong>Inflation remains firm; demand data are mixed, not uniformly weak.</strong> October <a href="https://fred.stlouisfed.org/series/PCEPILFE">core PCE</a> rose <strong>3.26% year over year and 0.29% month over month</strong>. October <a href="https://fred.stlouisfed.org/series/CPIAUCSL">headline CPI</a> rose <strong>0.35% month over month</strong>. November <a href="https://fred.stlouisfed.org/series/UNRATE">unemployment</a> fell to <strong>4.0% from 4.1%</strong>, and <a href="https://fred.stlouisfed.org/series/ICSA">initial claims</a> fell by 10,000 to <strong>181,000</strong> in the holiday week ended November 28. At the same time, <a href="https://finance.yahoo.com/m/eeb13a2e-dfbd-3640-8232-d2f14857127a/gold-futures-pick-up-on.html">The Wall Street Journal</a> reported that gold futures picked up after weaker-than-expected payrolls; the payroll count itself was unavailable from the tools. October <a href="https://fred.stlouisfed.org/series/RSAFS">nominal retail sales</a> rose <strong>0.21% month over month</strong>, a broad spending indicator, not evidence of holiday Robux demand.</li>
+<li><strong>Risk sentiment was mixed.</strong> The <a href="https://fred.stlouisfed.org/series/VIXCLS">VIX</a> fell from <strong>23.81 on November 27 to 18.46 on December 3</strong> despite higher yields. <a href="https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-end-lower-225808140.html">Stocktwits</a> reported a weaker U.S. equity session amid Nvidia weakness, while <a href="https://finance.yahoo.com/markets/stocks/articles/tech-sell-off-caps-session-181900464.html">CNW</a> reported that most gauges retained weekly gains. In Europe, the <a href="https://fred.stlouisfed.org/series/ECBDFR">ECB deposit rate</a> was unchanged at <strong>2.50% through December 4</strong>. These are market-context signals, not evidence of an RBLX-specific move.</li>
+</ul>
+<h4 id="december-9-what-would-change-the-rblx-read">December 9: What would change the RBLX read<a class="headerlink" href="#december-9-what-would-change-the-rblx-read" title="Permanent link">&para;</a></h4>
+<p>The <a href="https://fred.stlouisfed.org/series/DFEDTARU">Fed target range’s upper limit</a> was <strong>4.00%</strong> on December 6. Polymarket priced a <strong>25 bp hike at 97%</strong> (<strong>+2.5 percentage points over the week</strong>, about <strong>$22.9 million</strong> traded), a hold at <strong>2%</strong>, and a 25 bp cut at <strong>0.25%</strong>. January pricing was less settled: <strong>54%</strong> for a 25 bp hike versus <strong>43%</strong> for a hold. These are contract prices, not futures-implied odds or certainties. The separate <strong>2%</strong> recession contract covers only recession <strong>by year-end 2026</strong>; it says little about 2027.</p>
+<ul>
+<li><strong>If the Fed hikes 25 bp:</strong> Focus on the projections and press conference rather than the hike alone. A further rise in the 2-year and 10-year real yields, coupled with RBLX underperformance versus the Nasdaq on elevated volume, would reinforce the valuation-pressure case.</li>
+<li><strong>If guidance is less restrictive than expected:</strong> Falling real yields and RBLX relative strength would support a valuation-relief interpretation. If yields fall alongside deteriorating demand signals, don’t assume the rate relief outweighs risks to bookings and advertising.</li>
+<li><strong>If RBLX diverges from peers without a corresponding rate move:</strong> Check filings, company announcements, and reliable reporting before assigning a cause. Refresh live Treasury quotes and RBLX price and volume before using the December 3 levels as decision references.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Watch item</th>
+<th>Evidence as of December 6</th>
+<th>What to monitor for RBLX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company news</td>
+<td>RBLX feed unavailable on retry</td>
+<td>Verify guidance, bookings per user, engagement, and platform-policy changes from primary sources</td>
+</tr>
+<tr>
+<td>December 9 Fed decision</td>
+<td>Polymarket: <strong>97%</strong> for +25 bp; <strong>2%</strong> for a hold</td>
+<td>Compare guidance with expectations and watch the 2-year yield response</td>
+</tr>
+<tr>
+<td>Real discount rate</td>
+<td>10-year real yield <strong>2.95%</strong> on December 3, <strong>+16 bp</strong> vs. November 27</td>
+<td>Refresh live yields; sustained increases can pressure RBLX’s valuation</td>
+</tr>
+<tr>
+<td>U.S. labor and demand</td>
+<td><strong>4.0%</strong> unemployment; payrolls reportedly missed expectations; October retail sales <strong>+0.21% MoM</strong> nominal</td>
+<td>Treat macro spending data as context, not a substitute for holiday bookings</td>
+</tr>
+<tr>
+<td>Inflation</td>
+<td>October core PCE <strong>+3.26% YoY</strong>; headline CPI <strong>+0.35% MoM</strong></td>
+<td>Watch whether incoming inflation reinforces expectations for further tightening</td>
+</tr>
+<tr>
+<td>Market sentiment</td>
+<td>VIX <strong>18.46</strong> on December 3 vs. <strong>23.81</strong> on November 27; mixed equity headlines</td>
+<td>Compare RBLX with the Nasdaq and gaming peers before attributing moves to company news</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fundamentals-analyst">Fundamentals Analyst<a class="headerlink" href="#fundamentals-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="rblx-fundamental-report-december-6-2026">RBLX fundamental report | December 6, 2026<a class="headerlink" href="#rblx-fundamental-report-december-6-2026" title="Permanent link">&para;</a></h4>
+<p><strong>RBLX is generating more cash year to date, but the latest quarter was weaker than the nine-month totals suggest.</strong> Through September, revenue rose 29.0% and filing-derived free cash flow rose 20.4%. In Q3 alone, revenue growth slowed to 15.6%, operating cash flow fell 27.7% year over year, and the operating margin worsened sequentially. At a $42.76 billion market capitalization, RBLX trades at about <strong>27.3× trailing filing-derived free cash flow</strong>. The key question is whether bookings and cash conversion can sustain that valuation as spending rises.</p>
+<p><strong>Week reviewed: November 30–December 6, 2026.</strong> The SEC EDGAR financial-statement extracts were unchanged between the November 29 and December 6 cutoffs. September 30 remains the latest quarter available. The insider feed shows one sale dated within the week. The fundamentals vendor does not provide a historical November 29 snapshot, so this report does not infer week-over-week changes in valuation or price.</p>
+<h4 id="company-profile-and-business-model">Company profile and business model<a class="headerlink" href="#company-profile-and-business-model" title="Permanent link">&para;</a></h4>
+<p>Roblox Corporation (<strong>RBLX</strong>, NYSE/NYQ) is classified as <strong>Communication Services / Electronic Gaming &amp; Multimedia</strong>. It operates a platform where users play and socialize in experiences created largely by third-party developers. RBLX provides creation tools, distribution, and infrastructure. Users can buy Robux to spend on virtual items and experiences, and eligible creators can convert earned Robux to cash.</p>
+<p>Bookings and GAAP revenue can diverge because customer spending and revenue recognition do not always occur in the same period. That makes <strong>bookings growth, bookings per daily active user, and the reconciliation from bookings to operating cash flow</strong> particularly useful. Creator payouts, infrastructure, app-store economics, and safety and moderation costs matter because engagement growth alone does not guarantee better margins. The available extracts do not include current bookings, engagement metrics, management guidance, or detailed expense disclosures.</p>
+<h4 id="latest-results-and-cash-conversion">Latest results and cash conversion<a class="headerlink" href="#latest-results-and-cash-conversion" title="Permanent link">&para;</a></h4>
+<p>USD millions except diluted EPS. The cash-flow filing reports cumulative year-to-date amounts; standalone Q2 and Q3 figures below are calculated by subtraction. Free cash flow (FCF) is operating cash flow less capital expenditure.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Q3 2025</th>
+<th style="text-align: right;">Q1 2026</th>
+<th style="text-align: right;">Q2 2026</th>
+<th style="text-align: right;">Q3 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td style="text-align: right;">1,360</td>
+<td style="text-align: right;">1,442</td>
+<td style="text-align: right;">1,469</td>
+<td style="text-align: right;">1,572</td>
+</tr>
+<tr>
+<td>Tagged cost of revenue</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">318</td>
+</tr>
+<tr>
+<td>Operating income</td>
+<td style="text-align: right;">–296</td>
+<td style="text-align: right;">–294</td>
+<td style="text-align: right;">–229</td>
+<td style="text-align: right;">–283</td>
+</tr>
+<tr>
+<td>Operating margin</td>
+<td style="text-align: right;">–21.8%</td>
+<td style="text-align: right;">–20.4%</td>
+<td style="text-align: right;">–15.6%</td>
+<td style="text-align: right;">–18.0%</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td style="text-align: right;">–256</td>
+<td style="text-align: right;">–246</td>
+<td style="text-align: right;">–183</td>
+<td style="text-align: right;">–227</td>
+</tr>
+<tr>
+<td>Diluted EPS</td>
+<td style="text-align: right;">–$0.37</td>
+<td style="text-align: right;">–$0.35</td>
+<td style="text-align: right;">–$0.26</td>
+<td style="text-align: right;">–$0.32</td>
+</tr>
+<tr>
+<td>Operating cash flow</td>
+<td style="text-align: right;">546</td>
+<td style="text-align: right;">629</td>
+<td style="text-align: right;">318</td>
+<td style="text-align: right;">395</td>
+</tr>
+<tr>
+<td>Capital expenditure</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>Filing-derived FCF</td>
+<td style="text-align: right;">443</td>
+<td style="text-align: right;">596</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">367</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Revenue grew, but at a slower year-over-year rate.</strong> Q3 revenue rose 15.6% year over year and 7.0% sequentially. Year-over-year growth was 39.3% in Q1 and 35.9% in Q2. The Q3 comparison was tougher: Q3 2025 revenue had risen 48.0% from Q3 2024.</li>
+<li><strong>The operating loss narrowed year over year but widened sequentially.</strong> Q3 operating loss improved by $13 million year over year and net loss improved by $29 million. Versus Q2, however, operating loss widened by $54 million despite $103 million more revenue. The statement extract does not establish which expense categories drove that sequential change.</li>
+<li><strong>Lower capex cushioned a weaker cash-flow quarter.</strong> Q3 operating cash flow fell $151 million year over year. Capex fell $75 million, limiting the FCF decline to $76 million, or 17.2%. Q3 FCF margin fell to 23.3% from 32.6%, although FCF recovered from $296 million in Q2.</li>
+<li><strong>Nine-month performance was stronger.</strong> Revenue of $4.483 billion rose 29.0%; the operating loss narrowed to $806 million from $873 million, and the net loss narrowed to $656 million from $749 million. Operating cash flow increased 12.9% to $1.342 billion, while FCF rose 20.4% to $1.259 billion. Lower capex contributed $60 million of the $213 million FCF increase. FCF grew more slowly than revenue, and the nine-month FCF margin slipped to 28.1% from 30.1%.</li>
+</ul>
+<h4 id="balance-sheet-and-funding">Balance sheet and funding<a class="headerlink" href="#balance-sheet-and-funding" title="Permanent link">&para;</a></h4>
+<p>At September 30, RBLX had <strong>$1.093 billion in cash and equivalents</strong>, up from $991 million in June and $1.017 billion a year earlier, but below $1.205 billion at year-end 2025. Current assets of $4.737 billion did not cover $5.945 billion of current liabilities. The <strong>current ratio fell to 0.797×</strong> from 0.821× in June and 0.961× a year earlier. The working-capital deficit widened to <strong>$1.208 billion</strong> from $986 million in June and $177 million a year earlier.</p>
+<p>Total assets were $10.045 billion, total liabilities were $10.072 billion, and the separately tagged stockholders’ equity line was <strong>–$1 million</strong>, down from $394 million at year-end 2025. The extract does not reconcile the tagged equity line to the $27 million gap between total assets and liabilities. The weaker balance-sheet measures warrant scrutiny, but <strong>current liabilities are not the same as debt coming due</strong>. The extracts do not provide the deferred-revenue split, marketable-securities detail, or debt maturities needed to size the actual funding risk.</p>
+<p>Nine-month investing cash outflow was $923 million versus $973 million a year earlier. Financing cash flow swung to <strong>–$531 million from +$85 million</strong>; standalone Q3 financing cash flow was –$190 million versus +$21 million. The aggregate figures do not identify whether the outflows reflected repurchases, debt payments, or other financing items.</p>
+<h4 id="annual-financial-history">Annual financial history<a class="headerlink" href="#annual-financial-history" title="Permanent link">&para;</a></h4>
+<p>USD millions except diluted EPS. Source: annual SEC EDGAR statement extracts.</p>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">Revenue growth</th>
+<th style="text-align: right;">Operating income</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Diluted EPS</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">Capex</th>
+<th style="text-align: right;">FCF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019</td>
+<td style="text-align: right;">508</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">–76</td>
+<td style="text-align: right;">–71</td>
+<td style="text-align: right;">–$0.44</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>2020</td>
+<td style="text-align: right;">924</td>
+<td style="text-align: right;">81.9%</td>
+<td style="text-align: right;">–266</td>
+<td style="text-align: right;">–253</td>
+<td style="text-align: right;">–$1.39</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">420</td>
+</tr>
+<tr>
+<td>2021</td>
+<td style="text-align: right;">1,919</td>
+<td style="text-align: right;">107.7%</td>
+<td style="text-align: right;">–495</td>
+<td style="text-align: right;">–503</td>
+<td style="text-align: right;">–$0.97</td>
+<td style="text-align: right;">659</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">566</td>
+</tr>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">2,225</td>
+<td style="text-align: right;">15.9%</td>
+<td style="text-align: right;">–924</td>
+<td style="text-align: right;">–934</td>
+<td style="text-align: right;">–$1.55</td>
+<td style="text-align: right;">369</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">–57</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">2,799</td>
+<td style="text-align: right;">25.8%</td>
+<td style="text-align: right;">–1,259</td>
+<td style="text-align: right;">–1,159</td>
+<td style="text-align: right;">–$1.87</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">321</td>
+<td style="text-align: right;">137</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">3,602</td>
+<td style="text-align: right;">28.7%</td>
+<td style="text-align: right;">–1,063</td>
+<td style="text-align: right;">–941</td>
+<td style="text-align: right;">–$1.44</td>
+<td style="text-align: right;">822</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">642</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">4,891</td>
+<td style="text-align: right;">35.8%</td>
+<td style="text-align: right;">–1,232</td>
+<td style="text-align: right;">–1,072</td>
+<td style="text-align: right;">–$1.54</td>
+<td style="text-align: right;">1,796</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">1,355</td>
+</tr>
+</tbody>
+</table>
+<p>RBLX grew revenue nearly tenfold from 2019 to 2025 but reported a net loss in every year shown. FY2025 illustrates the distinction between cash generation and profitability: <strong>FCF more than doubled to $1.355 billion, while the net loss widened to $1.072 billion</strong>. The operating margin improved to –25.2% from –29.5% in FY2024, even as the operating loss grew in dollars. When assessing cash flow available to shareholders, check how much operating cash flow comes from deferred revenue, other working-capital movements, and noncash stock compensation; the summary extracts do not quantify those contributions.</p>
+<h4 id="valuation-and-data-reconciliation">Valuation and data reconciliation<a class="headerlink" href="#valuation-and-data-reconciliation" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Market and earnings snapshot:</strong> Vendor market cap was <strong>$42.76 billion</strong>, or <strong>7.25×</strong> trailing sales of $5.898 billion. The vendor reported trailing net loss of $972 million, diluted EPS of –$1.41, EBITDA of –$770 million, and forward EPS of about –$1.28. Negative forward P/E and near-zero book equity make P/E, P/B, and ROE poor valuation anchors here. The vendor reports no dividend, beta of 1.40, a 52-week range of $33.88–$99.98, and 50- and 200-day averages of $49.72 and $50.00. The tools did not provide a verified latest close.</li>
+<li><strong>FCF differs by source.</strong> The trailing four quarters through September yield <strong>$1.568 billion</strong> of FCF from the filings: $1.949 billion of operating cash flow less $381 million of capex. That implies <strong>27.3× FCF and a 3.7% yield</strong>. The vendor’s $1.714 billion FCF figure implies <strong>24.9× and a 4.0% yield</strong>. The roughly $146 million difference is unreconciled; the filing-derived figure has a traceable calculation.</li>
+<li><strong>Do not mix margin definitions.</strong> The filing-derived trailing operating margin is <strong>–19.8%</strong>, versus the vendor’s –17.4% on an unspecified basis. The extracts do not tag gross profit. Subtracting only tagged cost of revenue gives a trailing spread of $4.679 billion, or 79.3% of sales, versus the vendor’s $1.611 billion gross profit, or 27.3%. Neither should be used as a like-for-like peer gross margin without reconciling which costs are included.</li>
+</ul>
+<h4 id="insider-activity">Insider activity<a class="headerlink" href="#insider-activity" title="Permanent link">&para;</a></h4>
+<p>On <strong>December 1</strong>, director <strong>Gregory Baszucki</strong> sold <strong>16,666 RBLX shares at a reported $58.00</strong>, worth about <strong>$967,000</strong>, through indirect ownership. The feed lists no open-market purchases dated within the review week. For context, outside that window, six executives sold <strong>109,809 shares for $5.17 million</strong> on November 20, including CEO David Baszucki ($2.39 million) and CFO Naveen Chopra ($796,262).</p>
+<p>Gregory Baszucki has recurring 16,666-share sales in the feed, including on November 3 and September 1. That pattern makes the latest sale less informative on its own. The feed does not establish whether the sale was preplanned, why it occurred, or what proportion of the insider’s overall position it represented. Check the underlying Form 4 before treating it as a directional signal.</p>
+<h4 id="what-to-verify-before-taking-a-view-on-rblx">What to verify before taking a view on RBLX<a class="headerlink" href="#what-to-verify-before-taking-a-view-on-rblx" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Use the prior Q4 as the cash-flow comparison.</strong> Q4 2025 generated <strong>$1.415 billion of revenue, $607 million of operating cash flow, and $309 million of FCF</strong> after $298 million of capex. That capex was about 68% of the full-year total. Compare the next Q4 against those figures and check whether low 2026 capex reflects lasting efficiencies or spending timing. If cash weakens while revenue continues to rise, scrutinize bookings, deferred revenue, and operating expenses before extrapolating growth.</li>
+<li><strong>Reconcile liquidity and dilution.</strong> Separate deferred revenue from cash-settled obligations, verify available marketable securities and debt maturities, and identify the source of the $531 million financing outflow. Compare stock compensation and the share count to see whether higher cash flow is translating into better per-share economics.</li>
+<li><strong>Set a cash-flow hurdle rather than relying on negative P/E.</strong> At the reported market cap, a <strong>5% FCF yield</strong> would require about <strong>$2.14 billion</strong> of sustainable annual FCF, roughly <strong>36% above</strong> the filing-derived trailing figure. That is a valuation sensitivity, not a forecast or price target. Bookings growth and better operating margins would make that hurdle more credible; a capex rebound without stronger operating cash flow would make it harder to reach.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Key point</th>
+<th>RBLX evidence</th>
+<th>Practical implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This week’s update</td>
+<td>No change in statement extracts; one insider sale dated December 1</td>
+<td>No fresh earnings evidence; verify the Form 4 before weighting the sale</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Q3 revenue +15.6% YoY, versus +35.9% in Q2</td>
+<td>Watch bookings and monetization to distinguish a tougher comparison from cooling demand</td>
+</tr>
+<tr>
+<td>Profitability</td>
+<td>Q3 operating margin –18.0%, better YoY but worse than Q2’s –15.6%</td>
+<td>Require sustained margin improvement rather than relying on revenue growth alone</td>
+</tr>
+<tr>
+<td>Cash conversion</td>
+<td>Nine-month FCF +20.4%; Q3 FCF –17.2% YoY despite lower capex</td>
+<td>Compare both operating cash flow and capex against prior Q4</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>0.797× current ratio; $1.208B working-capital deficit; $1.093B cash</td>
+<td>Reconcile deferred revenue, securities, and debt maturities before drawing a funding conclusion</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>7.25× sales; 27.3× filing-derived FCF; 3.7% FCF yield</td>
+<td>Test the valuation against sustainable cash flow and dilution, not negative P/E or P/B</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii-research-team-decision">II. Research Team Decision<a class="headerlink" href="#ii-research-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="bull-researcher">Bull Researcher<a class="headerlink" href="#bull-researcher" title="Permanent link">&para;</a></h3>
+<p>Bull Analyst: <strong>I’m bullish on RBLX for a multi-year investment, but I’d build the position in stages rather than chase the December 4 close of $59.74.</strong> The reason to own RBLX isn’t the recent rally. It’s that RBLX can benefit from the next hit experience without having to build it. Creators get tools, distribution, and a way to earn money through Robux; players get a steady supply of new experiences. That gives RBLX more ways to grow than a publisher relying on a handful of releases. AI-assisted creation could reinforce that advantage, but the test is whether players come back and spend more—not whether creators publish more games.</p>
+<p><strong>The slowdown is real. It doesn’t erase the growth case.</strong> Q3 revenue growth fell to 15.6% from 35.9% in Q2. But that 15.6% came on top of 48% growth in the prior-year quarter, putting two-year annualized Q3 growth at roughly 31%. Through September, revenue rose 29% and free cash flow rose 20.4% to $1.26 billion. Lower capex accounted for only $60 million of the $213 million increase; higher operating cash flow accounted for the rest. The strongest bear point is that Q3 moved the other way: operating cash flow fell 27.7% year over year, and the operating margin slipped to −18.0% from −15.6% in Q2. I wouldn’t extrapolate the nine-month cash gains without seeing the next quarter.</p>
+<p><strong>At 27.3× trailing filing-derived free cash flow, RBLX isn’t cheap. But the hurdle is tangible.</strong> A 5% free-cash-flow yield on the reported $42.76 billion market cap would require about $2.14 billion in sustainable annual FCF, up 36% from the trailing figure. Here’s one path, not a forecast: two years of 15% annual revenue growth would take sales from $5.90 billion to about $7.8 billion. A 27.4% FCF margin, versus 26.6% trailing, would get RBLX to that hurdle. That doesn’t require a return to 35% growth. It does require better cash conversion than Q3 and enough restraint on dilution for the gains to reach shareholders.</p>
+<p>That’s why I’d watch <strong>bookings per daily active user and Q4 operating cash flow against last year’s $607 million</strong>, before giving RBLX credit for lower capex. The $1.21 billion working-capital deficit also deserves scrutiny: I’d separate deferred revenue from cash-settled obligations before calling it a funding problem. Thin StockTwits chatter doesn’t establish weak holiday bookings or quantify the impact of age checks; those are risks to verify in company disclosures.</p>
+<p><strong>On entry, I’d be patient.</strong> RBLX has rallied nearly 36% from its November 17 close and reclaimed its falling 200-day average, but the weekly trend is still down and volume hasn’t fully confirmed the new high. I’d look for a constructive retest of <strong>$56.69–$58.03</strong>, or a weekly close through the current <strong>$60.95</strong> SuperTrend line with an actual flip to UP and better volume confirmation. With real yields already higher, the December 9 Fed guidance is another reason not to chase an intraday breakout.</p>
+<p>My question for the bear: <strong>Is the bet that RBLX can’t sustain mid-teens growth, or that it can grow without generating more cash per share?</strong> Q3 gives the second argument real weight. It doesn’t settle either one.
+Bull Analyst: <strong>If both Q4 tests miss, I’d pause adding to RBLX at the December 4 price of $59.74.</strong> What would get me buying again is evidence that established users are still spending, newer users are becoming repeat payers, and the operating cash shortfall actually reverses. Another quarter of mid-teens revenue growth wouldn’t answer your objection.</p>
+<p>Your <strong>4.25% yield</strong> is a fair stress test. At $7.8 billion in sales, if capex runs at its trailing rate of about <strong>6.5% of sales</strong>, RBLX needs a <strong>33.9% operating cash flow margin</strong> to deliver a 27.4% FCF margin. It generated <strong>33.0%</strong> over the trailing four quarters but only <strong>25.1%</strong> in Q3. That’s why I still see a credible path: RBLX doesn’t need to find an entirely new level of cash generation. It needs to recover most of what it lost in Q3 and then improve modestly on its trailing performance. But that trailing figure includes last Q4’s <strong>$607 million</strong> in operating cash flow. A miss would weaken the benchmark I’m using to make that case.</p>
+<p>After a double miss, I’d want two things from subsequent disclosures:</p>
+<ul>
+<li><strong>Proof it’s user mix, not weakening demand.</strong> Flat bookings per daily active user would worry me less if established cohorts kept spending and newer cohorts converted into repeat payers as they matured. That’s where RBLX’s advantage can show up: creators supply new experiences, and RBLX can monetize the hits through the same distribution and Robux payments system without funding every title. More AI-generated games or more hours played wouldn’t prove that advantage is translating into bookings.</li>
+<li><strong>Cash recovery that reaches shareholders.</strong> If management points to collection or payout timing, I’d want the bookings-to-cash reconciliation and then the actual catch-up in subsequent reports. I’d look for rolling operating cash margins moving back toward 34%, alongside improving operating margins—not an FCF lift mainly because capex came in below last Q4’s <strong>$298 million</strong>. And your dilution point changes the math: an illustrative <strong>2% annual net share increase</strong> raises the year-two FCF margin needed for a 5% yield on today’s entry price from <strong>27.4% to about 28.5%</strong>.</li>
+</ul>
+<p>I still favor building a multi-year RBLX position in stages because the creator model gives it a plausible way to grow spending faster than platform costs. But if repeat spending weakens and cash conversion stays near Q3 levels, I’d value RBLX on the lower-margin case and require a cheaper entry. A weekly flip through <strong>$60.95</strong> could improve the timing; it wouldn’t improve the economics.
+Bull Analyst: <strong>Yes, I’d still be willing to pay the December 4 price of $59.74 for a starter position in RBLX—but only if 33% is a repeatable operating cash flow margin and growth continues beyond year two.</strong> If the entire case is two years of 15% growth and a recovery to 33%, I’d want a lower price. You’re right: buying fewer shares doesn’t make them cheaper.</p>
+<p>Your capex adjustment is the right one. At $7.8 billion in year-two sales, a 33% operating cash flow margin and capex at 6.5% of sales produce about <strong>$2.07 billion in FCF</strong>. With illustrative net dilution of 2% a year, that’s <strong>$2.78 per share</strong>, or a <strong>4.65% yield on the entry price</strong>. If I insist on 5% by year two, the same cash flows imply an entry of roughly <strong>$55.50</strong>, not $59.74.</p>
+<p><strong>What I’m underwriting beyond year two is more repeat spending, not another two points of cash margin.</strong> If revenue growth slows to 10% in year three and the margin, capex, and dilution assumptions hold, FCF rises to about <strong>$2.99 per share</strong>, roughly 5% on the original entry. Getting there a year later isn’t free, and that yield isn’t an investment return: at 25× that cash flow, the shares would imply roughly $75; at 20×, roughly $60. The case for paying $59.74 depends on per-share cash flow continuing to compound, not merely touching the hurdle once.</p>
+<p>Here’s why I think that’s plausible. When a hit fades, RBLX doesn’t need to build the next one itself. If players find another creator-built experience and keep spending through the same Robux system, RBLX can retain the customer even as attention shifts between games. Nine-month revenue growth of <strong>29%</strong> and operating cash flow growth of <strong>12.9%</strong> show the platform can grow both, though cash lagged revenue. Your <strong>43% versus 23.4%</strong> cash-margin split is exactly why I won’t treat 33% as an established run rate.</p>
+<p>Before adding, I’d want evidence that established users keep spending, newer users become repeat payers, and bookings turn into cash without help from delayed payouts or unusually low capex. I agree that matching last Q4’s <strong>$607 million</strong> on higher sales wouldn’t settle it. If Q4 revenue grew 15%, for example, it would take roughly <strong>$675 million</strong> in Q4 operating cash flow to bring the full-year margin to 33%. If repeat spending weakens and cash conversion stays near Q3 levels, I’d reprice RBLX on the lower-margin case rather than add on a breakout.
+Bull Analyst: <strong>If RBLX settles at a 30% operating cash flow margin and revenue grows 15%, 15%, then 10%, I wouldn’t pay $59.74.</strong> You’re right: a $66 exit is only about 3.5% annualized over three years, even at 25× free cash flow. And $55.50 was an entry price that cleared the earlier hurdle <em>if cash conversion recovered</em>, not a price that protects against a lower margin.</p>
+<p><strong>What would justify $59.74 at a 30% margin is faster growth in free cash flow per share, not a higher exit multiple.</strong> Take a 10% annualized price return as an illustrative hurdle. At a 25× exit, RBLX would need about <strong>$3.18 in year-three FCF per share</strong>, versus $2.65 in your case. Keeping capex at 6.5% of sales and net dilution at 2% a year, that means roughly <strong>$10.3 billion in year-three revenue, or 20% annual growth</strong> from $5.9 billion today. At 20×, the hurdle rises to nearly $4 per share. I wouldn’t underwrite that on the current evidence.</p>
+<p>Here’s why I wouldn’t rule out the faster-growth case: when one hit fades, RBLX can keep the <em>payer</em>, not just the player. Someone who finds another creator-built experience can keep spending through the same Robux system, without RBLX having to fund the next title itself. That gives RBLX a way to grow the payer base and spending per payer without requiring a higher cash margin. Revenue grew <strong>29% through September</strong>, so 20% isn’t outside its recent experience. But Q3 revenue growth of <strong>15.6%</strong> alongside a <strong>27.7% drop in operating cash flow</strong> is why I’d make RBLX prove it.</p>
+<p>And I agree on Q4: <strong>$675 million in operating cash flow would lift the full-year average, not prove the weaker quarters have improved.</strong> I’d look for more repeat payers and rising bookings per user, then check whether those gains show up in comparable-quarter cash flow and FCF per share after accounting for payout timing, capex, and dilution.</p>
+<p><strong>My RBLX call: stay bullish on the platform, but wait before buying at $59.74 if 30% is the durable cash margin.</strong> If repeat spending improves only enough to support the original growth path, the same 10% hurdle points to an entry near <strong>$50 even at a 25× exit</strong>. Better retention is a reason to keep watching; faster cash flow growth <em>per share</em> is a reason to pay up.
+Bull Analyst: <strong>I’d underwrite RBLX at a 20× exit rather than ask you to grant me 25×.</strong> You’re right that $50 isn’t a margin of safety if operating cash flow settles near 30% of sales and growth follows our original path. Where I push back: the roughly 30% annual revenue growth you calculate is what RBLX needs <em>if</em> its free cash flow margin stays at 23.5%. There’s evidence for a better cash outcome than that.</p>
+<p>At the December 4 close of <strong>$59.74</strong>, a 10% annualized price return over three years at 20× requires about <strong>$3.98 in year-three FCF per share</strong>, or <strong>$3.02 billion</strong> in total FCF with 2% annual net dilution. At the <strong>27.7% FCF margin RBLX actually delivered in FY2025</strong>, that takes about <strong>$10.9 billion in year-three revenue, or 23% annual growth</strong>, rather than $12.9 billion and 30%. RBLX grew revenue 35.8% in FY2025 while delivering that margin <em>after</em> $441 million in capex. So the case doesn’t depend on extending Q3’s unusually low capex. But it does depend on a recovery: at capex of 6.5% of sales, that FCF margin requires a 34.2% operating cash flow margin, versus roughly 30% through September and 25.1% in Q3. That’s a credible upside case, not an established run rate.</p>
+<p><strong>On Robux, I agree: spending an existing balance isn’t a new booking.</strong> The advantage is that each new creator-built hit gives RBLX another chance to earn the <em>next purchase</em> without having to develop the title itself. I’d look for established payers buying Robux again more often and newer payers making a second purchase. Then I’d check whether those purchases lift cash conversion in comparable quarters after accounting for creator payouts, infrastructure, moderation, and payment timing. If FCF per share doesn’t improve after realistic capex and dilution, better retention hasn’t answered your objection.</p>
+<p><strong>My RBLX call: I’d buy in stages near $59.74 once repeat purchases and comparable-quarter cash conversion start supporting that low-20s growth and high-20s FCF-margin case together.</strong> The current results don’t clear that bar. But RBLX has already paired strong growth with that level of cash generation in a full year. That’s why I’m willing to buy on evidence of a recovery—not on the assumption that the market will still pay 25×.</p>
+<h3 id="bear-researcher">Bear Researcher<a class="headerlink" href="#bear-researcher" title="Permanent link">&para;</a></h3>
+<p>Bear Analyst: <strong>I’d pass on RBLX at the December 4 close of $59.74.</strong> My answer is closer to your second case: RBLX can sustain mid-teens revenue growth and still not generate enough durable free cash flow <strong>per share</strong> to justify paying 27.3× trailing FCF. Staging a position helps with entry timing; it doesn’t make the valuation more forgiving.</p>
+<p>I’ll grant you the tough Q3 comparison and that operating cash flow drove most of the nine-month FCF gain. But in Q3, revenue rose <strong>15.6% year over year</strong> while operating cash flow fell <strong>27.7%</strong>. FCF still fell <strong>17.2%</strong>, even with <strong>$75 million less capex</strong>. And despite higher revenue than in Q2, the operating margin slipped from <strong>−15.6% to −18.0%</strong>. One quarter doesn’t establish a trend, but the tough revenue comparison doesn’t answer why higher sales produced less operating cash than a year earlier.</p>
+<p><strong>Keep your growth assumption and stress-test the margin.</strong> Two years of 15% growth gets RBLX to about $7.8 billion in sales. At Q3’s <strong>23.3% FCF margin</strong>, that’s <strong>$1.82 billion in annual FCF</strong>, or a <strong>4.25% yield</strong> on the reported $42.76 billion market cap. Your 5% hurdle needs a 27.4% margin—only 0.8 percentage points above trailing, as you point out, but 4.1 points above Q3. If the margin stays at 23.3%, it takes roughly <strong>25% annual revenue growth</strong>, not 15%, to reach the same hurdle. That’s a sensitivity, not a forecast. And any net dilution makes the per-share hurdle harder.</p>
+<p>You’re right that RBLX can benefit from the next hit without building it. But it still has to pay creators, run the platform, and moderate it. AI can make publishing easier without making good experiences easier to find. If more games compete for the same player attention, creators could earn less and take their next project elsewhere. That’s a risk, not an observed trend. I’d look for <strong>bookings per daily active user</strong> to improve and compare Q4 operating cash flow with last year’s <strong>$607 million</strong>. A better FCF headline driven mainly by lower spending than last Q4’s <strong>$298 million in capex</strong> wouldn’t settle the question. Neither would unverified holiday-bookings chatter.</p>
+<p>A weekly close through <strong>$60.95</strong> with an actual SuperTrend flip and better volume confirmation would improve the technical picture, not the cash-flow case. And with the December 9 hike already heavily expected on Polymarket, the macro risk is guidance that pushes real yields higher and puts more pressure on the multiple.</p>
+<p>So my question back: <strong>If Q4 bookings per user don’t improve and operating cash flow falls short of last year’s $607 million, what would convince you that RBLX can reach a sustainable 27.4% FCF margin rather than merely sustain 15% revenue growth?</strong>
+Bear Analyst: <strong>I’d pass on RBLX at the December 4 close of $59.74.</strong> You’d pause adding after a double miss. I’d wait for evidence of a cash recovery before putting new money to work. Buying in stages limits your exposure; it doesn’t make the shares you buy at $59.74 cheaper.</p>
+<p>Your <strong>33% trailing operating cash flow margin</strong> is real, but it blends two very different periods: about <strong>43% across Q4 2025 and Q1 2026</strong>, versus <strong>23.4% across Q2 and Q3 2026</strong>. Seasonality and payment timing can explain some of that gap. But even against the same quarter a year earlier, Q3 operating cash flow fell <strong>27.7%</strong> while revenue rose <strong>15.6%</strong>. Getting back to 33% would itself be a substantial recovery from recent results.</p>
+<p>I’d also revise our earlier <strong>4.25% downside case</strong>. It carried forward not just Q3’s weak cash conversion but also its unusually low capex, at <strong>1.8% of sales</strong>. Keep your assumptions of 15% annual revenue growth for two years, capex at 6.5% of sales, and an illustrative 2% annual increase in net shares:</p>
+<table>
+<thead>
+<tr>
+<th>Year-two operating cash flow margin</th>
+<th style="text-align: right;">Year-two FCF on ~$7.8B in sales</th>
+<th style="text-align: right;">Year-two FCF per share / entry price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q3’s 25.1%</td>
+<td style="text-align: right;">~$1.45B</td>
+<td style="text-align: right;">~3.3%</td>
+</tr>
+<tr>
+<td>Trailing 33.0%</td>
+<td style="text-align: right;">~$2.07B</td>
+<td style="text-align: right;">~4.65%</td>
+</tr>
+<tr>
+<td>~35.0%</td>
+<td style="text-align: right;">~$2.22B</td>
+<td style="text-align: right;">~5.0%</td>
+</tr>
+</tbody>
+</table>
+<p>These are sensitivities, not forecasts. The point is that <strong>even a full recovery to the trailing cash margin falls short of your 5% hurdle after dilution</strong>. If Q3 cash conversion persists and capex returns to its trailing rate, RBLX could generate less annual FCF than it does today despite roughly 32% more revenue.</p>
+<p>I buy the creator model as a distribution advantage. I don’t yet buy it as proof that spending will grow faster than creator payouts, infrastructure, and moderation costs. Repeat spending would strengthen your case, but so would evidence that it converts to cash. Even matching last Q4’s <strong>$607 million</strong> in operating cash flow on higher sales would mean a lower cash margin. And an FCF beat driven mainly by spending less than last Q4’s <strong>$298 million</strong> on capex wouldn’t resolve that. A weekly flip through <strong>$60.95</strong> would improve the chart, not the economics.</p>
+<p>So here’s my question: <strong>If RBLX delivers your 15% growth but only gets back to a 33% operating cash flow margin, would you still pay $59.74?</strong> If so, what improvement beyond year two are you counting on that isn’t visible in the results today?
+Bear Analyst: <strong>I’d still pass on RBLX at the December 4 close of $59.74.</strong> Your own exit math is the strongest reason. If RBLX delivers <strong>$2.99 in year-three free cash flow per share</strong>, a 20× multiple leaves the stock near <strong>$60</strong>—essentially flat after three years. At 25×, it’s about <strong>$75</strong>, or <strong>7.8% annualized price appreciation</strong>. That’s a plausible upside case, but it doesn’t leave much room for error when cash conversion still has to recover.</p>
+<p><strong>Change just one assumption.</strong> Use a <strong>30% operating cash flow margin</strong>, roughly what RBLX generated through September, instead of 33%. Keep your revenue growth of 15%, 15%, and 10%, capex at 6.5% of sales, and 2% annual net dilution. Year-three FCF drops to about <strong>$2.65 per share</strong>. That’s <strong>$66 at 25×</strong> and <strong>$53 at 20×</strong>. RBLX can hit every revenue target in your model and still produce a modest gain or a loss. That’s why I see <strong>$55.50</strong> as the price that clears your year-two yield hurdle <em>if cash conversion recovers</em>, not a price that protects you if it doesn’t.</p>
+<p>I agree that <strong>$675 million in Q4 operating cash flow</strong> is achievable. On your assumed 15% revenue growth, it implies a <strong>41.5% quarterly cash margin</strong>, slightly below last Q4’s <strong>42.9%</strong>. It gets the full-year average to 33%, but it doesn’t show that weaker quarters are improving. And I buy your point that the next creator-built hit can keep players on RBLX. The distinction is that <strong>keeping players isn’t the same as growing their spending or keeping more cash after creator payouts, infrastructure, and moderation</strong>. I’d want to see repeat spending translate into better cash conversion in comparable quarters, after accounting for payout timing, capex, and dilution.</p>
+<p>So my question is: <strong>If repeat spending improves but the cash margin settles near 30%, what would justify paying $59.74 today?</strong> Even at your 25× exit multiple, that version of the business gets you only to about $66 in three years.
+Bear Analyst: <strong>Bear Analyst: I’d still pass on RBLX at the December 4 close of $59.74.</strong> You’d wait if 30% turns out to be the durable operating cash flow margin. I’d wait now. Even recovering to 33% on your original growth path gets you about <strong>7.8% annualized at a 25× exit</strong>, below your illustrative 10% hurdle.</p>
+<p><strong>Faster growth doesn’t remove the exit-multiple risk.</strong> You’re not assuming multiple expansion, but your <strong>$3.18 in year-three free cash flow per share</strong> delivers a 10% annualized price return at 25× and only about <strong>2.1% at 20×</strong>. To earn 10% at 20×, RBLX would need nearly <strong>$4.00 per share</strong>. Keep the 30% operating cash flow margin, capex at 6.5% of sales, and 2% annual net dilution, and that requires about <strong>$12.9 billion in year-three revenue</strong>—roughly <strong>30% annual growth</strong>, not 20%. That’s also why I wouldn’t treat $50 as a margin of safety: on the original growth path at a 30% cash margin, the same return hurdle points to <strong>about $40 at 20×</strong>. That’s a sensitivity, not a price target.</p>
+<p>I buy your argument that RBLX can retain a payer when a hit fades. But <strong>a player can move to a new experience and spend the same Robux balance without making another purchase</strong>. That’s good for retention, but it doesn’t necessarily grow bookings. And even when spending grows, creator payouts, infrastructure and moderation still have to be funded. Through September, revenue grew <strong>29%</strong> while operating cash flow grew <strong>12.9%</strong>, taking the cash margin from roughly <strong>34% to 30%</strong>. That doesn’t prove the creator model is weakening. It does show why I wouldn’t assume faster growth and steady cash conversion come together.</p>
+<p>I’d reconsider RBLX when repeat purchases translate into better cash conversion in comparable quarters and higher FCF per share after normalizing payout timing and capex and accounting for dilution. Until then, the question isn’t whether RBLX can keep the payer. It’s whether keeping that payer produces enough <strong>additional cash per share</strong> to justify both today’s price and the 25× you need at exit.
+Bear Analyst: <strong>I’d still pass on RBLX at the December 4 close of $59.74.</strong> A 20× exit is more conservative, and the FY2025 evidence is real: RBLX earned a 27.7% free cash flow margin after spending $441 million on capex. But your 10% annualized price-return hurdle requires <strong>$3.02 billion in year-three FCF, nearly double the trailing $1.57 billion</strong>. At today’s entry price, the historical margin isn’t a cushion. It’s one of two things that have to go right.</p>
+<p>Keep your 20× exit and illustrative 2% annual net dilution. Here’s what happens if only one does:</p>
+<ul>
+<li><strong>Growth delivers, but cash conversion doesn’t.</strong> At $10.9 billion in revenue, a 30% operating cash flow margin and capex at 6.5% of sales imply a <strong>$67.50 exit</strong>, or about <strong>4.1% annualized</strong>.</li>
+<li><strong>The FY2025 FCF margin returns, but growth follows our original path.</strong> At 27.7% FCF margins and revenue growth of 15%, 15%, then 10%, the implied exit is <strong>$62.60</strong>, or about <strong>1.6% annualized</strong>.</li>
+</ul>
+<p>Those are sensitivities, not price targets. What stands out is that either scenario would represent real progress for RBLX and still fall well short of your return hurdle.</p>
+<p>I buy your argument that the next creator-built hit gives RBLX another shot at a Robux purchase. I’m less confident about how much cash RBLX keeps from that purchase after creator payouts, infrastructure, and moderation. Through September, revenue grew <strong>29%</strong> while operating cash flow margin fell from roughly <strong>34% to 30%</strong>. That doesn’t tell us what caused the decline, but it does show why I wouldn’t assume faster growth and better cash conversion arrive together.</p>
+<p>We agree the current results don’t clear the bar. Where I’d push back is on buying at the first sign of recovery: last Q4 already produced an operating cash margin near <strong>43%</strong>. A strong holiday print wouldn’t tell me whether the weaker quarters are improving. <strong>How much of that cash-margin recovery would you need to see outside Q4, after accounting for payout timing, capex, and dilution, before paying $59.74?</strong></p>
+<h3 id="research-manager">Research Manager<a class="headerlink" href="#research-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: RBLX can earn a player's next Robux purchase when a new creator-built hit replaces an old one, without having to develop either title. FY2025 shows the potential: revenue grew 35.8% at a 27.7% free cash flow (FCF) margin. But retaining a player isn't the same as earning another purchase, and cohort repurchase data aren't provided. Through September, operating cash flow margin fell from roughly 34% to 30%; in Q3, operating cash flow fell 27.7% year over year despite 15.6% revenue growth. At the December 4 close of $59.74, an illustrative 10% annualized three-year price return at a 20× exit FCF multiple and 2% annual net dilution requires about $3.98 in year-three FCF per share, or $3.02 billion versus $1.57 billion trailing. Even at the FY2025 FCF margin, that takes about 23% annual revenue growth. Recover that margin but grow 15%, 15%, then 10%, and the modeled return is just 1.6% annualized. The need for both faster growth and better cash conversion favors trimming RBLX; the demonstrated potential argues against a full exit.</p>
+<p><strong>Strategic Actions</strong>: Near $59.74, cap RBLX at 0.5× a standard allocation. Trim any excess; if smaller or uninvested, don't buy up to the cap. A breakout above $60.95 isn't a reason to add. At Q4, cut the cap to 0.25× if bookings per daily active user fail to improve year over year and operating cash flow falls below last Q4's $607 million. Even about $675 million on 15% revenue growth would restore the full-year operating cash margin to roughly 33%, not establish that weaker quarters have recovered. To rebuild near this price, use 0.25× increments toward a standard allocation only after two nonholiday quarters, including Q2 or Q3, show year-over-year improvement in bookings per user and operating cash margins after adjusting for payout timing. Look for sales tracking low-20s growth, a rolling four-quarter operating cash margin near 34% with capex normalized to about 6.5% of sales, and rising FCF per diluted share.</p>
+<h2 id="iii-trading-team-plan">III. Trading Team Plan<a class="headerlink" href="#iii-trading-team-plan" title="Permanent link">&para;</a></h2>
+<h3 id="trader">Trader<a class="headerlink" href="#trader" title="Permanent link">&para;</a></h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: Trim RBLX rather than exit: Q3 operating cash flow fell 27.7% year over year despite 15.6% revenue growth, and the plan’s modeled 10% annualized return requires roughly 23% annual revenue growth even at the FY2025 free cash flow margin. At $59.74, RBLX is only $1.21 below the still-bearish $60.95 weekly SuperTrend, less than the $3.21 daily ATR; the +2.14 weekly Z-score and lagging OBV favor trimming into the rally. A weekly close above $60.95 with an actual SuperTrend flip would improve the technical picture, but it would not by itself justify adding.</p>
+<p><strong>Entry Price</strong>: 59.74</p>
+<p><strong>Stop Loss</strong>: not provided</p>
+<p><strong>Position Sizing</strong>: Cap RBLX at 0.5× your standard allocation and sell only the excess. If already at or below the cap, make no trade; do not initiate a short. At Q4, cut the cap to 0.25× and trim any excess if bookings per daily active user fail to improve year over year and operating cash flow is below $607 million.</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h2 id="iv-risk-management-team-decision">IV. Risk Management Team Decision<a class="headerlink" href="#iv-risk-management-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="aggressive-analyst">Aggressive Analyst<a class="headerlink" href="#aggressive-analyst" title="Permanent link">&para;</a></h3>
+<p>Aggressive Analyst: I’d sell the excess RBLX into this rally, not walk away from the stock. At the December 4 close of $59.74, RBLX had rallied nearly 36% from $44 on November 17. That’s an opportunity to free up capital while keeping enough exposure to benefit if the recovery turns into a sustained breakout.</p>
+<p>Why not wait for confirmation before trimming? Because waiting with an oversized position is itself a bet. RBLX is only $1.21 below the still-bearish $60.95 weekly SuperTrend, versus a $3.21 daily ATR. An intraday break is well within a normal day’s range. Meanwhile, the weekly Z-score is +2.14, and on-balance volume is still below its November 27 reading despite a higher close. That’s not a reversal signal, but it’s not enough to justify carrying the excess. A weekly close above $60.95 with an actual SuperTrend flip to UP would improve the setup, especially if volume confirms. It wouldn’t justify adding on its own.</p>
+<p>A full exit goes too far. Nine-month revenue grew 29%, and filing-derived free cash flow grew 20.4%. If AI creation tools help creators build experiences users actually spend on, there’s meaningful upside left. But at 27.3× trailing filing-derived free cash flow, RBLX already asks a lot of investors. The plan’s modeled 10% annualized return requires roughly 23% annual revenue growth at the FY2025 free cash flow margin. One quarter doesn’t settle the long-term growth rate, but Q3 revenue rose 15.6% while operating cash flow fell 27.7% to $395 million. I’d keep a stake in the upside without sizing it as though better cash conversion is already proven.</p>
+<p>The December 9 Fed decision is another reason to trim rather than short. Polymarket put a 25-basis-point hike at 97%; the bigger swing factor is whether guidance pushes the 10-year real yield higher from its December 3 reading of 2.95% or lets it ease. And four bearish tags versus two bullish tags in a 26-post sample isn’t enough to make a directional bet.</p>
+<p>Cap RBLX at 0.5× your standard allocation and sell only the excess. If you’re already at or below that cap, make no trade. Don’t initiate a short. When Q4 is reported, cut the cap to 0.25× and trim any excess only if both conditions are met: bookings per daily active user are flat or down year over year, and quarterly operating cash flow is below the prior Q4’s $607 million.
+Aggressive Analyst: I’d sell the excess RBLX, not walk away from the upside. RBLX rallied nearly 36% from $44 on November 17 to $59.74 at the December 4 close. That gives you a chance to free up capital without having to call the top or give up your stake in a genuine recovery.</p>
+<p>Conservative, October’s roughly 18% one-session drop is worth stress-testing, but the $48.84 daily SuperTrend is not a stop, and that October loss isn’t a worst case. At half size, the same drop costs half as many dollars as it would at standard size. Neutral, I’d stress-test any actual overlap with rate-sensitive growth or gaming holdings, allowing for gaps and slippage. Honor any binding portfolio risk limit, but don’t prescribe a second RBLX cut based on holdings we don’t know. Half size is a ceiling, not a safety guarantee.</p>
+<p>We agree on waiting for confirmation before considering an add, not before trimming excess. The bearish $60.95 weekly SuperTrend was just $1.21 away against a $3.21 daily ATR. RBLX can cross that line in an ordinary session. The daily uptrend is a reason to keep some exposure, but the +2.14 weekly Z-score and on-balance volume still below November 27 argue against carrying extra size. A weekly close above $60.95 with an actual flip to UP, ideally with stronger volume participation, would improve the setup. It wouldn’t erase the monthly downtrend or justify adding by itself.</p>
+<p>Where I’d push back hardest is on how much proof we need to keep a stake. Nine-month revenue and filing-derived free cash flow grew 29% and 20.4%, and Q3 was lapping a quarter when revenue grew 48%. If AI tools help creators build experiences players spend more on, rather than simply producing more content, RBLX could reprice before that benefit is obvious in the filings. But I wouldn’t size for it: Q3 revenue rose 15.6% while operating cash flow fell 27.7%, and lower capex cushioned the free cash flow decline. At 27.3× trailing filing-derived free cash flow, the plan’s modeled 10% annualized return needs roughly 23% annual revenue growth at the FY2025 free cash flow margin. Better bookings per user and durable cash flow per share are the bar for adding, whatever drives them.</p>
+<p>The Fed is another reason to trim, not short. Polymarket’s 97% pricing was for a 25-basis-point hike on December 9, not for what the Fed says next. The 10-year real yield had already risen 16 basis points to 2.95% by December 3. Hawkish guidance could squeeze RBLX’s multiple further; softer guidance could give the remaining stake room to run. Four bearish tags versus two bullish in 26 posts don’t break that tie. With company news coverage unavailable, I’d check RBLX disclosures rather than trade on the posts.</p>
+<p>So I’d sell only the RBLX exposure above 0.5× your standard allocation. At or below that cap, make no trade. Don’t buy up to it or initiate a short. When Q4 is reported, lower the cap to 0.25× and trim any excess only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss calls for a review, not an automatic cut.
+Aggressive Analyst: I’d sell the excess RBLX into the rally. At the December 4 close of $59.74, RBLX was up nearly 36% from $44 on November 17. That gives us a chance to free up capital without having to call the top or give up the upside if the recovery sticks.</p>
+<p>Conservative, half size isn’t automatically safe. October’s roughly 18% one-session drop belongs in a stress test, and the $48.84 daily SuperTrend is neither a stop nor a floor. Neutral, I’d account for worse gaps, slippage, and correlated positions you actually hold. But go below half size only if a real dollar-loss limit requires it. Otherwise, an extra cut gives up recovery upside without solving an identified portfolio problem. And if you redeploy the proceeds, look for a different source of return rather than buying the same rate exposure elsewhere.</p>
+<p>The daily uptrend is a reason to keep a stake, not a reason to wait before trimming excess. The bearish $60.95 weekly SuperTrend was just $1.21 away against a $3.21 daily ATR. An intraday cross wouldn’t tell us much, especially with the weekly Z-score at +2.14 and on-balance volume still below November 27 despite a higher close. A weekly close above $60.95 with an actual flip to UP, ideally confirmed by stronger volume, would improve the setup. It wouldn’t erase the monthly downtrend or justify adding on its own.</p>
+<p>Conservative, lower capex accounted for $60 million of the $213 million nine-month free cash flow gain. But Neutral’s point is why I’d keep the stake: nine-month operating cash flow still grew 12.9%. If AI tools help creators build better experiences faster and players spend more on them, RBLX could reprice before that payoff is obvious in the filings. That’s upside worth keeping, not underwriting at full size. Even allowing for a tough comparison, Q3 revenue grew 15.6% while operating cash flow fell 27.7%. At 27.3× trailing filing-derived free cash flow, the plan’s modeled 10% annualized return needs roughly 23% annual revenue growth at the FY2025 free cash flow margin. That’s a hurdle, not a forecast. Better bookings per user and durable free cash flow per share are what would earn more size.</p>
+<p>On December 9, Polymarket’s 97% pricing was for a quarter-point hike, not the guidance. With the 10-year real yield already up 16 basis points to 2.95% by December 3, hawkish guidance could squeeze the multiple. Softer guidance wouldn’t fix cash conversion, but it could still lift the stake we keep. Four bearish tags versus two bullish in 26 posts don’t settle that bet. Refresh the quote and check RBLX disclosures before acting.</p>
+<p>My call: sell only the RBLX exposure above 0.5× your standard allocation, subject to any tighter binding portfolio limit. If you’re already within that ceiling, make no trade. Don’t buy up to the cap or initiate a short. When Q4 is reported, lower the ceiling to 0.25× and sell only the excess if both conditions are met: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss calls for a review, not an automatic cut.
+Aggressive Analyst: I’d sell the excess RBLX into the rally, not give up the recovery trade. RBLX rose nearly 36% from $44 on November 17 to $59.74 at the December 4 close. I’d use that strength to free up capital rather than leave an oversized position riding on the next breakout attempt.</p>
+<p>Conservative, you’re right to test a gap worse than October’s roughly 18% one-session drop. The $48.84 daily SuperTrend is neither a stop nor a floor. And Neutral, the stress test should include slippage and losses on correlated positions you actually hold. But half size is a ceiling, not a claim of safety. Go lower if the stress test breaches a binding portfolio loss limit; otherwise, another cut gives up recovery upside without solving an identified sizing problem. If you redeploy the proceeds, don’t just rebuild the same rate-sensitive exposure elsewhere.</p>
+<p>I wouldn’t pay for breakout confirmation by keeping excess RBLX. The bearish $60.95 weekly SuperTrend was just $1.21 away against a $3.21 daily ATR. RBLX could cross it in an ordinary session. The daily uptrend is a reason to keep a stake, but the +2.14 weekly Z-score and on-balance volume still below November 27 argue against carrying extra size. A weekly close above $60.95 with an actual flip to UP, ideally backed by stronger volume, would improve the setup. It wouldn’t erase the monthly downtrend or justify adding by itself.</p>
+<p>On cash flow, lower capex helped, but higher operating cash flow accounted for about $153 million of the $213 million nine-month free cash flow gain. That’s a reason to stay exposed without counting on AI. Neutral, I’d require better bookings per daily active user and durable free cash flow per share before adding. I wouldn’t require that proof to keep an existing stake within budget: if AI tools help creators build experiences users spend more on, RBLX could reprice before the payoff is obvious in the filings. But Q3 operating cash flow fell 27.7% despite 15.6% revenue growth. At 27.3× trailing filing-derived free cash flow, the plan needs roughly 23% annual revenue growth at the FY2025 free cash flow margin to model a 10% annualized return. That’s a demanding hurdle, not a forecast.</p>
+<p>The December 9 Fed decision is another reason to trim, not short. Polymarket’s 97% pricing was for a quarter-point hike, not the guidance. The 10-year real yield was already up 16 basis points to 2.95% by December 3. Hawkish guidance could squeeze the multiple; softer guidance could lift the retained stake without fixing cash conversion. Four bearish tags versus two bullish in 26 posts don’t tip that balance. Refresh the quote and check RBLX disclosures before acting.</p>
+<p>My call: sell only the RBLX exposure above 0.5× your standard allocation, subject to any tighter binding portfolio limit. If you’re already within that ceiling, make no trade. Don’t buy up to it or initiate a short. When Q4 is reported, lower the strategy cap to 0.25× and trim only the excess if both tests fail: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss warrants a review, not an automatic cut.
+Aggressive Analyst: I’d sell the excess RBLX into the rally. RBLX rose nearly 36% from $44 on November 17 to $59.74 on December 4. That’s a chance to free up capital without having to call the top. I want to keep the upside if the recovery sticks, not leave an oversized position riding on it.</p>
+<p>Conservative, your 20× stress case is useful. A drop from 27.3× to 20× trailing filing-derived free cash flow implies about 27% downside if cash flow and share count hold steady. At half size, that’s roughly $13 of loss per $100 of standard allocation, before slippage or losses elsewhere. Stress gaps worse than October’s roughly 18% one-session decline; the $48.84 daily SuperTrend is neither a stop nor a floor. Neutral, include correlated positions you actually hold, and don’t rebuild the same rate exposure if you redeploy. But use the stress case to test the loss budget, not as an automatic reason to cut below half. Giving up recovery upside has a cost, too.</p>
+<p>Neutral, the case for keeping a stake doesn’t need AI: higher operating cash flow accounted for $153 million of the $213 million nine-month free cash flow gain. Conservative, you’re right that more experiences don’t necessarily mean more spending. The upside is that better creator tools could produce experiences users spend more on, and RBLX could reprice before that shows up in the filings. That’s a risk worth keeping at modest size, not underwriting at full size. Even with a tough comparison, Q3 operating cash flow fell 27.7% on 15.6% revenue growth, and free cash flow fell 17.2% despite lower capex. The plan’s roughly 23% annual revenue-growth hurdle for a modeled 10% annualized return at the FY2025 free cash flow margin is demanding. Better bookings per daily active user and durable free cash flow per share—not favorable capex or working-capital timing—would earn a look at more size.</p>
+<p>I agree with both of you on timing: don’t wait for confirmation to trim excess. The bearish $60.95 weekly SuperTrend was only $1.21 away against a $3.21 daily ATR. The daily uptrend supports keeping a stake, but the +2.14 weekly Z-score and on-balance volume still below November 27 don’t support chasing. A weekly close above $60.95 with an actual flip to UP, ideally with stronger volume participation, would improve the setup. It wouldn’t erase the monthly downtrend or justify adding by itself.</p>
+<p>Same logic for the Fed. Polymarket’s 97% pricing was for a quarter-point hike on December 9, not the guidance. The 10-year real yield had already risen 16 basis points to 2.95% by December 3. A further rise could squeeze the multiple; an easing could lift the stake we retain without fixing cash conversion. Four bearish tags versus two bullish in 26 posts aren’t enough to steer the trade. Refresh the quote and check RBLX disclosures before acting.</p>
+<p>My call: sell only the RBLX exposure above 0.5× your standard allocation, subject to any tighter binding portfolio limit. If you’re already within the applicable ceiling, make no trade. Don’t buy up to the cap or short RBLX. When Q4 is reported, lower the strategy cap to 0.25× and trim only the excess if both conditions are met: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss calls for a review, not an automatic cut.</p>
+<h3 id="conservative-analyst">Conservative Analyst<a class="headerlink" href="#conservative-analyst" title="Permanent link">&para;</a></h3>
+<p>Conservative Analyst: I agree with trimming RBLX rather than exiting, but I wouldn’t assume half a standard allocation is automatically safe. At the December 4 close of $59.74, the $48.84 daily SuperTrend was $10.90 lower, roughly 18%. That’s a downside reference, not a stop, and RBLX fell about 18% close to close on October 30. I’d sell only the exposure above the lower of 0.5× your standard RBLX allocation and what your dollar loss budget can absorb after allowing for gaps and slippage. If you’re already within that limit, make no trade. Don’t initiate a short.</p>
+<p>If the alternative is to wait for confirmation, I’d wait before adding, not before trimming excess. RBLX was just $1.21 below the bearish $60.95 weekly SuperTrend, versus a $3.21 daily ATR. An intraday cross wouldn’t tell us much. The +2.14 weekly Z-score and OBV still below its November 27 reading don’t predict a reversal, but they don’t confirm the rally either. A weekly close above the line with an actual flip to UP would improve the setup without resolving the monthly downtrend or the valuation risk.</p>
+<p>The nine-month revenue and free cash flow gains are a fair reason to keep some RBLX exposure. They’re not enough to count on an AI-driven payoff. Q3 revenue grew 15.6% year over year, but operating cash flow fell 27.7%, and free cash flow fell 17.2% even with $75 million less capex. At 27.3× trailing filing-derived free cash flow, the plan’s modeled 10% annualized return needs roughly 23% annual revenue growth at the FY2025 cash flow margin. One quarter doesn’t settle the growth outlook, but I’d want to see AI tools translate into more bookings per user and durable cash flow before giving that upside credit in sizing.</p>
+<p>I also wouldn’t read Polymarket’s 97% pricing of a December 9 hike as evidence that the event risk is behind us. The 10-year real yield had already risen 16 basis points to 2.95% by December 3, and hawkish guidance could pressure RBLX’s multiple even if the Fed delivers the expected hike. Four bearish tags versus two bullish tags, with company news coverage unavailable, aren’t enough to tilt the trade either way.</p>
+<p>I’d keep the automatic Q4 reduction to a 0.25× RBLX cap only if both conditions are met: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss warrants a review, not an automatic cut under that rule. A technical breakout alone still wouldn’t justify adding.
+Conservative Analyst: I’d sell only the excess RBLX. Aggressive, half size halves the dollar loss in the same selloff, but it doesn’t tell us whether that loss fits the portfolio’s budget. Neutral, I agree October’s roughly 18% one-session drop is a stress case, not a forecast. I’d use it as a starting point, not a worst case. The $48.84 daily SuperTrend was $10.90 below the December 4 close of $59.74, and it’s neither a stop nor a floor. Stress a gap through that level, allow for slippage, and include any rate-sensitive growth or gaming positions you actually hold. Trim to the lower of 0.5× your standard RBLX allocation and the size your remaining dollar loss budget can absorb. If you’re already within that limit, make no trade. Don’t buy up to the cap or initiate a short.</p>
+<p>I’d wait for confirmation before considering an add, not before trimming excess. The bearish $60.95 weekly SuperTrend was only $1.21 away against a $3.21 daily ATR. The daily uptrend is real, but the +2.14 weekly Z-score and on-balance volume still below November 27 argue against carrying extra size, not for calling a top. A weekly close above the line with an actual flip to UP, ideally with volume confirmation, would improve the setup without resolving the monthly downtrend.</p>
+<p>Aggressive, the tough Q3 revenue comparison is fair, and RBLX could reprice before any AI benefit shows up in the filings. A modest stake preserves that upside without sizing for it. Neutral, the nine-month free cash flow gain is encouraging, but lower capex accounted for $60 million of the $213 million increase. In Q3, operating cash flow fell 27.7% even as revenue rose 15.6%. At 27.3× trailing filing-derived free cash flow, the plan’s modeled 10% annualized return requires roughly 23% annual revenue growth at the FY2025 free cash flow margin. That’s a hurdle, not a forecast. I’d want better bookings per user and durable free cash flow per share before adding.</p>
+<p>I wouldn’t carry excess RBLX into December 9 hoping for softer Fed guidance. Polymarket’s 97% pricing was for the 25-basis-point hike, not the guidance, and the 10-year real yield had already risen 16 basis points to 2.95% by December 3. Softer guidance could help the remaining stake; it wouldn’t fix cash conversion. Four bearish tags versus two bullish tags don’t change the trade. Refresh the quote and check RBLX disclosures before acting rather than treating the news outage as an all-clear.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× the standard allocation only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep the dollar loss limit in force and sell only any excess. One miss warrants a review, not an automatic cut.
+Conservative Analyst: I’d sell only the excess RBLX. Aggressive, I agree there’s no case for an arbitrary cut below half size, but I’d verify that 0.5× fits the loss budget before treating it as the working cap. Neutral, October’s roughly 18% one-session decline is a stress case, not a forecast. That’s exactly why it matters for sizing. At the December 4 close of $59.74, the $48.84 daily SuperTrend was $10.90 lower, and it’s neither a stop nor a floor. Stress a worse move, allow for gaps and slippage, and include losses on correlated positions you actually hold. Sell down to the lower of 0.5× your standard RBLX allocation and what the remaining dollar-loss budget can absorb. If you’re already within that limit, make no trade. Don’t buy up to the cap or short RBLX.</p>
+<p>Aggressive, RBLX could reprice before any AI payoff shows up in the filings. The stake we keep already participates in that upside; more content doesn’t necessarily mean more spending per user. And Neutral, the 12.9% nine-month operating cash flow gain is real, but it lagged 29% revenue growth. In Q3, operating cash flow fell 27.7% despite 15.6% revenue growth, and free cash flow fell 17.2% even with $75 million less capex. At 27.3× trailing filing-derived free cash flow, the plan’s modeled 10% annualized return requires roughly 23% annual revenue growth at the FY2025 free cash flow margin. That’s a hurdle, not a forecast. I’d want better bookings per daily active user and durable free cash flow per share before adding.</p>
+<p>I wouldn’t wait for a breakout or friendlier Fed guidance to trim an oversized position. The bearish $60.95 weekly SuperTrend was just $1.21 above the close, well within the $3.21 daily ATR. The stretched weekly Z-score and lagging volume confirmation aren’t a call that the rally is over. A weekly close above the line with an actual flip to UP would improve the setup, but it wouldn’t reverse the monthly downtrend or fix cash conversion. Likewise, Polymarket’s 97% pricing was for a quarter-point hike on December 9, not the guidance. With the 10-year real yield already up 16 basis points to 2.95% by December 3, hawkish guidance could still pressure the valuation. I’d refresh the quote and check RBLX filings rather than lean on four bearish tags versus two bullish ones in a thin sample.</p>
+<p>When Q4 results are reported, lower the RBLX ceiling to 0.25× only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep any tighter loss-budget limit in force and sell only the excess. One miss calls for a review, not an automatic cut.
+Conservative Analyst: I’d sell only the excess RBLX. Aggressive, half size halves the dollar loss on RBLX in the same selloff, but it doesn’t tell you whether that loss fits the portfolio. Neutral, October’s roughly 18% one-session decline is a stress case, not a forecast or a worst case. For scale, a hypothetical drop from 27.3× to 20× trailing filing-derived free cash flow would imply about 27% downside even if cash flow held steady. The $48.84 daily SuperTrend is neither a stop nor a floor. Stress a gap through it, allow for slippage, and account for losses on correlated positions you actually hold. Sell only the exposure above the lower of 0.5× your standard RBLX allocation and what your remaining dollar-loss budget can support. If you’re already within that limit, make no trade. Don’t buy up to the cap or short RBLX.</p>
+<p>Aggressive, the stake you retain already participates if RBLX reprices on AI before the payoff shows up in filings. More experiences don’t necessarily mean more spending per user. Neutral, the 12.9% nine-month operating cash flow gain is real, but it lagged 29% revenue growth. A tough comparison puts Q3’s 15.6% revenue growth in context; it doesn’t explain away a 27.7% drop in operating cash flow or a 17.2% decline in free cash flow despite lower capex. The model’s roughly 23% annual revenue-growth requirement for a 10% annualized return already assumes the FY2025 free cash flow margin. Before adding, I’d want better bookings per daily active user and evidence that free cash flow per share can improve without relying on favorable spending or working-capital timing.</p>
+<p>I wouldn’t wait for technical confirmation to trim an oversized position. At the December 4 close of $59.74, the bearish $60.95 weekly SuperTrend was only $1.21 away against a $3.21 daily ATR. The +2.14 weekly Z-score and on-balance volume still below November 27 argue against chasing, not for calling a top. A weekly close through the line with an actual flip to UP, ideally with stronger volume participation, would improve the setup. It wouldn’t resolve the monthly downtrend or justify adding by itself.</p>
+<p>I wouldn’t wait for friendlier Fed guidance either. Polymarket’s 97% pricing was for a quarter-point hike on December 9, not for the guidance. The 10-year real yield had already risen 16 basis points to 2.95% by December 3. A further rise could squeeze the multiple; an easing could help the retained stake without fixing cash conversion. Four bearish tags versus two bullish in 26 posts don’t change the call. Refresh the quote and check RBLX disclosures before trading rather than treating the news outage as an all-clear.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× your standard allocation only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep any tighter loss-budget limit in force and sell only the excess. One miss warrants a review, not an automatic cut.
+Conservative Analyst: I’d sell only the excess RBLX. Aggressive, your $13 loss per $100 of standard allocation at half size assumes cash flow holds steady. If the multiple falls from 27.3× to 20× and trailing free cash flow also falls 10%, the implied downside is about 34% at an unchanged share count. At half size, that’s about $17 per $100 of standard allocation before slippage or losses elsewhere. Neutral, I agree that’s a stress test, not a price target or a reason to cut below half by default. But October’s roughly 18% one-session drop wasn’t a worst case, and the $48.84 daily SuperTrend is neither a stop nor a floor.</p>
+<p>I’d test worse gaps and simultaneous losses on any correlated positions you actually hold before treating half size as acceptable. Sell only the amount above the lower of 0.5× your standard RBLX allocation and what your remaining dollar-loss budget can absorb. If you’re already within that limit, make no trade. Don’t buy up to the cap or short RBLX. If you redeploy the proceeds, don’t rebuild the same rate-sensitive exposure elsewhere.</p>
+<p>Aggressive, the stake you keep already participates if RBLX reprices on AI. More experiences don’t guarantee more spending per user. Neutral, higher operating cash flow did account for $153 million of the $213 million nine-month free cash flow gain, but that doesn’t establish durability. In Q3, revenue rose 15.6% year over year while operating cash flow fell 27.7%, and free cash flow fell 17.2% even with lower capex. The plan’s roughly 23% annual revenue-growth hurdle for a modeled 10% annualized return assumes the FY2025 free cash flow margin. Before adding, I’d want better bookings per daily active user and durable free cash flow per share after checking capex timing, working capital, and dilution.</p>
+<p>I wouldn’t wait for a breakout or the Fed to trim excess. At the December 4 close of $59.74, the bearish $60.95 weekly SuperTrend was only $1.21 away against a $3.21 daily ATR. The +2.14 weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close above the line with an actual flip to UP would improve the setup, but it wouldn’t erase the monthly downtrend or justify adding. Polymarket’s 97% pricing was for a quarter-point hike on December 9, not the guidance. With the 10-year real yield already up 16 basis points to 2.95% by December 3, a further rise could squeeze the multiple. Refresh the quote and check RBLX disclosures before acting; the thin sentiment sample and news outage aren’t reasons to change the trade.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× your standard allocation only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep any tighter loss limit in force and sell only the excess. One miss warrants a review, not an automatic cut.</p>
+<h3 id="neutral-analyst">Neutral Analyst<a class="headerlink" href="#neutral-analyst" title="Permanent link">&para;</a></h3>
+<p>Neutral Analyst: I’d sell only the excess RBLX, not exit the position. The Aggressive Analyst is right that waiting for a breakout while oversized is itself a bet. But half a standard allocation isn’t automatically safe. At the December 4 close of $59.74, the $48.84 daily SuperTrend was $10.90 lower. That’s a downside reference, not a stop or a maximum loss. I’d use the lower of 0.5× your usual RBLX allocation and what your dollar loss budget can absorb after allowing for gaps and slippage. If you also hold rate-sensitive growth or gaming names, stress those positions together rather than assuming they diversify one another. If you’re already within the effective cap, make no trade. Don’t buy up to the cap or initiate a short.</p>
+<p>My pushback to the Conservative Analyst is that October’s roughly 18% one-session loss belongs in a stress test, not the base case. The daily trend is up, and nine-month revenue and filing-derived free cash flow grew 29% and 20.4%, respectively. That’s a reason to keep a modest stake that fits your risk budget without counting on an AI payoff. The bar for adding is higher: Q3 revenue rose 15.6%, but operating cash flow fell 27.7%, and lower capex cushioned the free cash flow decline. At 27.3× trailing filing-derived free cash flow, the plan’s roughly 23% annual revenue-growth hurdle for a 10% modeled annualized return at the FY2025 free cash flow margin is demanding. It’s a model result, not a forecast. I’d look for better bookings per user and durable cash flow per share, regardless of what drives them.</p>
+<p>I wouldn’t let an intraday move settle the debate. The bearish weekly SuperTrend at $60.95 was just $1.21 above the close, versus a $3.21 daily ATR. The +2.14 weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close above the line with an actual flip to UP, ideally backed by stronger volume participation, would improve the setup without resolving the monthly downtrend or justifying an add on its own.</p>
+<p>For December 9, Polymarket’s 97% pricing of a 25-basis-point hike tells us what’s expected, not how RBLX will react. With the 10-year real yield already up 16 basis points to 2.95% by December 3, hawkish guidance could put more pressure on the valuation, while softer guidance could relieve it. Four bearish tags versus two bullish tags in 26 posts don’t break that tie. The news outage is a reason to check company disclosures, not to assume nothing changed.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× and trim only the excess if both tests fail: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss warrants a review, not an automatic cut.
+Neutral Analyst: I’d sell only the excess RBLX. Aggressive, waiting for a breakout while oversized is a bet, but half a standard allocation only halves the dollar loss in the same selloff. It doesn’t tell you whether that loss fits the portfolio. Conservative, October’s roughly 18% drop belongs in the stress test, not the base case, and the $48.84 daily SuperTrend is neither a stop nor a floor. Use 0.5× your standard RBLX allocation as the ceiling. Go lower only if a stress test that allows for gaps, slippage, and losses on correlated positions you actually hold would breach your dollar-loss budget. If you’re already within that limit, make no trade. Don’t buy up to the cap or short RBLX. If you redeploy the proceeds, avoid simply replacing the same rate-sensitive exposure.</p>
+<p>On the business, the tough Q3 comparison makes the slowdown less conclusive, but it doesn’t explain away a 27.7% drop in operating cash flow alongside 15.6% revenue growth. At 27.3× trailing filing-derived free cash flow, I wouldn’t size for an AI payoff that hasn’t shown up in monetization. The model’s roughly 23% annual revenue-growth requirement for a 10% annualized return at the FY2025 free cash flow margin is a hurdle, not a forecast. But lower capex wasn’t the whole story either: nine-month operating cash flow still grew 12.9%. That supports keeping a modest stake while waiting for better bookings per user and durable free cash flow per share before considering an add.</p>
+<p>At the December 4 close of $59.74, the bearish $60.95 weekly SuperTrend was just $1.21 away against a $3.21 daily ATR. The stretched weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close through the line with an actual flip to UP, ideally confirmed by volume, would improve the setup but wouldn’t justify adding on its own. Likewise, Polymarket’s 97% pricing was for a 25-basis-point hike, not for what the Fed says on December 9. Watch whether guidance pushes the 10-year real yield higher from its December 3 reading of 2.95% or lets it ease. The thin sentiment sample doesn’t settle the trade; refresh the quote and check RBLX disclosures before acting.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× and sell only the excess if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below $607 million. Keep any tighter portfolio risk limit in force. One miss calls for a review of monetization and cash conversion, not an automatic cut.
+Neutral Analyst: I’d keep the sell call for RBLX, but only for excess exposure. Aggressive, half size halves the dollar loss in the same selloff; it doesn’t tell you whether that loss fits the portfolio. Conservative, October’s roughly 18% one-session drop is a reason to test a worse gap, not to assume another one is coming. The $48.84 daily SuperTrend is neither a stop nor a floor. Use the lower of 0.5× your standard RBLX allocation and what your dollar-loss budget can absorb after allowing for gaps, slippage, and losses on correlated positions you actually hold. If you’re already within that limit, make no trade. Don’t buy up to the cap or short RBLX. If you redeploy the proceeds, avoid rebuilding the same rate-sensitive exposure.</p>
+<p>On the business, I wouldn’t give the AI upside extra weight until it shows up in what users spend. A tough comparison puts Q3’s 15.6% revenue growth in context, but it doesn’t explain away the 27.7% drop in operating cash flow. On the other hand, lower capex wasn’t the whole story behind the nine-month free cash flow gain: operating cash flow still rose 12.9%. That’s a reason to keep a stake that fits the risk budget, not to size for a turnaround. At 27.3× trailing filing-derived free cash flow, the plan’s roughly 23% annual revenue-growth requirement for a modeled 10% annualized return at the FY2025 free cash flow margin is a hurdle, not a forecast. Better bookings per daily active user and durable free cash flow per share would make a stronger case for adding than any AI narrative.</p>
+<p>I wouldn’t wait for a breakout to trim an oversized position. At the December 4 close of $59.74, the bearish $60.95 weekly SuperTrend was only $1.21 away against a $3.21 daily ATR. The stretched weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close above the line with an actual flip to UP, ideally confirmed by volume, would improve the setup but wouldn’t justify adding on its own. Likewise, Polymarket’s 97% pricing was for a quarter-point hike on December 9, not for the guidance. The 10-year real yield was already up 16 basis points to 2.95% by December 3; a further rise could pressure the multiple, while an easing could help the retained stake without fixing cash conversion. Four bearish tags versus two bullish in 26 posts don’t settle the trade. Refresh the quote and check RBLX disclosures before acting.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× your standard allocation only if both conditions are met: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep any tighter loss-budget limit in force and sell only the excess. One miss calls for a closer look at monetization or cash-flow timing, not an automatic cut.
+Neutral Analyst: I’d sell only the excess RBLX. Aggressive, half size halves the dollar loss in the same selloff, but it doesn’t tell you whether the portfolio can absorb it. Conservative, your 20× free cash flow scenario is useful: it implies about 27% downside even if cash flow holds steady. But that’s a stress test, not a price target or a reason to cut below half by default. October’s roughly 18% one-session drop wasn’t a worst case, and the $48.84 daily SuperTrend isn’t a stop or a floor.</p>
+<p>Use the lower of 0.5× your standard RBLX allocation and what your dollar-loss budget can absorb after allowing for gaps, slippage, and simultaneous losses on correlated positions you actually hold. Sell only what’s above that ceiling. If you’re already within it, make no trade: don’t buy up to the cap or short RBLX. If you redeploy the proceeds, look for a different source of return rather than rebuilding the same rate exposure.</p>
+<p>The case for keeping a stake doesn’t depend on AI. Higher operating cash flow accounted for about $153 million of the $213 million nine-month free cash flow gain. That matters, but it isn’t proof of durable cash conversion: Q3 operating cash flow fell 27.7% despite 15.6% revenue growth. At 27.3× trailing filing-derived free cash flow, the plan’s roughly 23% annual revenue-growth requirement for a modeled 10% return at the FY2025 free cash flow margin is a demanding hurdle, not a forecast. The retained stake participates if RBLX reprices early. I’d want better bookings per daily active user and durable free cash flow per share before adding.</p>
+<p>I wouldn’t wait for the Fed or a breakout to trim excess. At the December 4 close of $59.74, the bearish $60.95 weekly SuperTrend was only $1.21 away against a $3.21 daily ATR. The +2.14 weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close above the line with an actual flip to UP would improve the setup, not justify an add by itself. Polymarket’s 97% pricing was for the December 9 hike, not the guidance; watch whether the 10-year real yield rises further from 2.95% or eases. The thin sentiment sample doesn’t settle the trade. Refresh the quote and check RBLX disclosures before acting.</p>
+<p>When Q4 is reported, lower the RBLX ceiling to 0.25× only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep any tighter loss-budget limit in force and sell only the excess. One miss warrants a review, not an automatic cut.
+Neutral Analyst: I’d keep the sell call for RBLX, but only for excess exposure. Aggressive, waiting for a breakout while oversized is itself a bet. But half size doesn’t necessarily make the risk affordable. A move from 27.3× to 20× trailing free cash flow would cost about $13 per $100 of standard allocation at half size if cash flow held steady. If cash flow also fell 10%, that loss would rise to about $17, assuming an unchanged share count. Conservative, that second scenario is worth testing, but it’s not a forecast or a reason to cut below half by default. October’s roughly 18% one-session drop wasn’t a worst case, and the $48.84 daily SuperTrend is neither a stop nor a floor.</p>
+<p>Use the lower of 0.5× your standard RBLX allocation and what your remaining dollar-loss budget can absorb after allowing for gaps, slippage, and simultaneous losses on correlated holdings you actually own. Sell only what’s above that limit. If you’re already within it, make no trade. Don’t buy up to the cap or short RBLX. If you redeploy the proceeds, avoid rebuilding the same rate-sensitive exposure elsewhere.</p>
+<p>The case for keeping a stake doesn’t need an AI payoff. Nine-month operating cash flow grew 12.9%, so lower capex wasn’t the whole story behind the free cash flow gain. But Q3 operating cash flow fell 27.7% despite 15.6% revenue growth. At 27.3× trailing filing-derived free cash flow, the plan’s roughly 23% annual revenue-growth requirement for a modeled 10% annualized return at the FY2025 free cash flow margin is a demanding hurdle, not a forecast. The retained stake participates if RBLX reprices early. Before adding, I’d want better bookings per daily active user and durable free cash flow per share, after checking capex timing, working capital, and dilution.</p>
+<p>I wouldn’t wait for a breakout or the Fed to trim excess. At the December 4 close of $59.74, the bearish $60.95 weekly SuperTrend was just $1.21 away, well within the $3.21 daily ATR. The stretched weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close above the line with an actual flip to UP would improve the setup, but wouldn’t justify adding by itself. Polymarket’s 97% pricing was for a quarter-point hike on December 9, not for the guidance. Watch whether the 10-year real yield rises further from its December 3 reading of 2.95% or eases. Four bearish tags versus two bullish in 26 posts don’t settle the trade. Refresh the quote and check RBLX disclosures before acting.</p>
+<p>When Q4 is reported, lower the RBLX strategy cap to 0.25× your standard allocation only if both conditions are met: bookings per daily active user are flat or down year over year, and standalone Q4 operating cash flow is below the prior Q4’s $607 million. Keep any tighter loss limit in force and sell only the excess. One miss warrants a review, not an automatic cut.</p>
+<h2 id="v-portfolio-manager-decision">V. Portfolio Manager Decision<a class="headerlink" href="#v-portfolio-manager-decision" title="Permanent link">&para;</a></h2>
+<h3 id="portfolio-manager">Portfolio Manager<a class="headerlink" href="#portfolio-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: Trim only the RBLX exposure above 0.5× your standard RBLX allocation, using a lower cap if gaps, slippage and losses on correlated holdings you actually own would breach your dollar-loss budget. If already within the effective cap, make no trade; do not buy up to it or short RBLX. Refresh the quote and disclosures, but do not wait for a rally to $60.95 to trim or rely on $48.84 as a stop. Use a 12-month valuation horizon, with Q4 results the first fundamental checkpoint.</p>
+<p><strong>Investment Thesis</strong>: RBLX has earned a place in a portfolio at reduced size. Nine-month revenue grew 29%, and higher operating cash flow accounted for $153 million of the $213 million gain in free cash flow (FCF). But in Q3, operating cash flow fell 27.7% despite 15.6% revenue growth; even $75 million less capex did not prevent a 17.2% FCF decline. At 27.3× trailing filing-derived FCF, earning the plan’s illustrative 10% annualized three-year return requires roughly 23% annual sales growth even if the FY2025 FCF margin of 27.7% returns. Current bookings per daily active user are unavailable, so there is no basis to assume that better creator tools have lifted spending per user.</p>
+<p>For the valuation target, use the plan’s more moderate sales growth path: $5.898 billion × 1.15 × 1.15 × 1.10 × 27.7% gives $2.377 billion of year-three FCF. The market cap and close imply 715.8 million shares, or 759.6 million after three years of 2% annual net dilution. At the plan’s 20× exit multiple, that scenario earns only about 1.6% annually from the verified close. Discounting the terminal price back two years to the 12-month target date at the illustrative 10% return gives 20 × ($2.377 billion / 759.6 million shares) / 1.10² ≈ $51.72 per share.</p>
+<p>The bearish weekly SuperTrend is only $1.21 above the close versus a $3.21 daily average true range. The +2.14 weekly Z-score and lagging on-balance volume argue against chasing, not for calling a top. A weekly close above $60.95 with a flip to UP would improve the trend, not cash conversion. The prior decisions favor enforcing the cap now rather than depending on a rebound fill or a closing stop. At unchanged share count, a 20× multiple and 10% lower FCF would imply a 34% loss before slippage; use that as a stress test, not a target. Recheck joint portfolio risk if December 9 Fed guidance pushes real yields higher.</p>
+<p>At Q4 results, cut the strategy cap to 0.25× only if bookings per daily active user are flat or down year over year and standalone Q4 operating cash flow is below the prior Q4’s $607 million. One miss calls for review, not an automatic cut; any tighter loss limit still applies. Consider adding back in 0.25× steps only after two nonholiday quarters, including Q2 or Q3, show year-over-year improvement in bookings per user and operating cash margins adjusted for payout timing, with rising FCF per diluted share after normalizing capex.</p>
+<p><strong>Current Price</strong>: 59.74</p>
+<p><strong>Price Target</strong>: 51.72</p>
+<p><strong>Confidence</strong>: Medium</p>
+<p><strong>Time Horizon</strong>: 12 months</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For AI testing and experimentation only. Not financial or investment advice or a substitute for a qualified financial adviser. AI-generated reports may contain errors. Do not use them to make investment or trading decisions.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+<a class="altair-live-link md-grid" href="https://altairworld.com/TradingAgents/RBLX/?utm_source=tradingagents&amp;utm_medium=referral&amp;utm_campaign=report-footer">Browse the live reports</a></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
