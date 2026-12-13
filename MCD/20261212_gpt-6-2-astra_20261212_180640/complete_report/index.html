@@ -1,0 +1,4083 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-agent LLM trading analysis runs">
+      
+      
+      
+        <link rel="canonical" href="https://bichengwang.github.io/TradingAgents/MCD/20261212_gpt-6-2-astra_20261212_180640/complete_report/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Trading Analysis Report: MCD - TradingAgents Reports</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#trading-analysis-report-mcd" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="TradingAgents Reports" class="md-header__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TradingAgents Reports
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Trading Analysis Report: MCD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  TradingAgents Reports
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ADBE/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  ADBE
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../BABA/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  BABA
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../INTU/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  INTU
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../JD/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  JD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../KKR/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  KKR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../LEN/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  LEN
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../LLY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  LLY
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../LULU/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  LULU
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  MCD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../NKE/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  NKE
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../NOW/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  NOW
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../NVO/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  NVO
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../PDD/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  PDD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../PFE/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  PFE
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../PYPL/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  PYPL
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../QQQ/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  QQQ
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../RBLX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  RBLX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../SOXX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  SOXX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../SPGI/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  SPGI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../SPY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  SPY
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../TCEHY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  TCEHY
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../TEAM/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  TEAM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../TLT/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  TLT
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../TMUS/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  TMUS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../U/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  U
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../UBER/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  UBER
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../UNH/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  UNH
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../XBI/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  XBI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ZM/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  ZM
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="TradingAgents Reports" class="md-nav__button md-logo" aria-label="TradingAgents Reports" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    TradingAgents Reports
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TradingAgents Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ADBE/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADBE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADBE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../BABA/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BABA
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BABA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../INTU/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    INTU
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    INTU
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../JD/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JD
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../KKR/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KKR
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    KKR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../LEN/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LEN
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LEN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../LLY/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLY
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLY
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../LULU/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LULU
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LULU
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCD
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MCD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../NKE/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NKE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NKE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../NOW/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NOW
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NOW
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../NVO/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NVO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../PDD/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDD
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PDD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../PFE/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PFE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PFE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../PYPL/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PYPL
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PYPL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../QQQ/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QQQ
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    QQQ
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../RBLX/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RBLX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RBLX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../SOXX/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOXX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_19">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SOXX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../SPGI/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPGI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SPGI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../SPY/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPY
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SPY
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../TCEHY/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCEHY
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TCEHY
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../TEAM/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TEAM
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TEAM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_24" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../TLT/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLT
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TLT
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../TMUS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TMUS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TMUS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_26" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../U/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../UBER/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UBER
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UBER
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_28" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../UNH/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNH
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UNH
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../XBI/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XBI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_29">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    XBI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ZM/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ZM
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_30">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ZM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-analyst-team-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Analyst Team Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Analyst Team Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#market-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Market Analyst
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Market Analyst">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcd-technical-report-weekly-uptrend-but-no-confirmed-breakout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCD technical report: Weekly uptrend, but no confirmed breakout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trend-momentum-and-participation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trend, momentum, and participation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-would-change-the-mcd-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would change the MCD read
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sentiment-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentiment Analyst
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sentiment Analyst">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcd-sentiment-december-512-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCD sentiment | December 5–12, 2026
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-source-by-source-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Source-by-source breakdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cross-source-alignment-and-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cross-source alignment and divergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-dominant-narratives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dominant narratives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-catalysts-and-risks-to-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Catalysts and risks to monitor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-key-sentiment-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Key sentiment signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#news-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        News Analyst
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="News Analyst">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcd-weekly-news-and-macro-report-december-12-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCD weekly news and macro report | December 12, 2026
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-changed-this-week" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed this week
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-matters-for-mcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What matters for MCD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-check-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to check next
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fundamentals-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fundamentals Analyst
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fundamentals Analyst">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcd-fundamental-research-report-december-12-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCD fundamental research report — December 12, 2026
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#company-profile-and-operating-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Company profile and operating model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#income-statement-and-financial-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Income statement and financial history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cash-flow-and-balance-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cash flow and balance sheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valuation-and-insider-activity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valuation and insider activity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-verify-before-acting-on-mcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to verify before acting on MCD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-research-team-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Research Team Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Research Team Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bull-researcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bull Researcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bear-researcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bear Researcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#research-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Research Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-trading-team-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Trading Team Plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Trading Team Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trader
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-risk-management-team-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Risk Management Team Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. Risk Management Team Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aggressive-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggressive Analyst
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conservative-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservative Analyst
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutral-analyst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neutral Analyst
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-portfolio-manager-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Portfolio Manager Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. Portfolio Manager Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#portfolio-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portfolio Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="trading-analysis-report-mcd">Trading Analysis Report: MCD<a class="headerlink" href="#trading-analysis-report-mcd" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Analysis date: 2026-12-12</li>
+<li>Rating: Underweight</li>
+<li>Generated: 2026-12-12 18:06:40</li>
+<li>TradingAgents 0.7.1: openai, deep gpt-6.2-astra, quick gpt-6.2-sol</li>
+<li>Analysts: market, sentiment, news, fundamentals; research debate rounds 5, risk debate rounds 5</li>
+<li>Data vendors: core_stock_apis yfinance, technical_indicators yfinance, fundamental_data sec_edgar,yfinance, news_data yfinance, macro_data fred, prediction_markets polymarket</li>
+</ul>
+<h2 id="i-analyst-team-reports">I. Analyst Team Reports<a class="headerlink" href="#i-analyst-team-reports" title="Permanent link">&para;</a></h2>
+<h3 id="market-analyst">Market Analyst<a class="headerlink" href="#market-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Current Price</strong>: $283.78
+<strong>Price As Of</strong>: 2026-12-11</p>
+<h4 id="mcd-technical-report-weekly-uptrend-but-no-confirmed-breakout">MCD technical report: Weekly uptrend, but no confirmed breakout<a class="headerlink" href="#mcd-technical-report-weekly-uptrend-but-no-confirmed-breakout" title="Permanent link">&para;</a></h4>
+<p>MCD’s weekly trend is up, and the daily trend agrees. The monthly trend is still down, however, and the 200-day moving average is falling. That makes the current move a <strong>weekly recovery within a still-bearish monthly regime</strong>, not yet a durable reversal across timeframes.</p>
+<p>The Dec. 11 bar is the latest verified session as of Dec. 12. MCD closed at $283.78, up $0.46 from Dec. 10 but only $0.11 above its session low of $283.67, after reaching $287.39 intraday. Volume was 3,828,200 shares. The close was also below the Dec. 4 close of $284.64. Following the advance from $256.331 on Oct. 30, MCD’s closes clustered between $282.30 and $284.07 during Dec. 7–11. Friday’s intraday push did not resolve that consolidation.</p>
+<h4 id="trend-momentum-and-participation">Trend, momentum, and participation<a class="headerlink" href="#trend-momentum-and-participation" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Trend direction and strength.</strong> SuperTrend is <strong>up weekly at $246.84</strong>, <strong>down monthly at $314.80</strong>, and <strong>up daily at $269.86</strong>. The weekly signal takes priority; the monthly reading limits confidence in a longer-term reversal, while the daily line is the nearer timing reference. MCD is $10.65 above its <strong>200-day SMA of $273.13</strong>, but the average continues to fall. <strong>ADX at 26.89</strong> is modestly above the 25 trend-strength guideline, but below its Dec. 7 reading of 28.62. It indicates some trend strength, not renewed acceleration or bullish direction on its own.</li>
+<li><strong>Momentum and volatility.</strong> <strong>RSI at 63.85</strong> is above neutral and below the conventional overbought threshold of 70. It has recovered from its midweek dip but remains below 66.11 on Dec. 4. <strong>ATR fell to $5.22 from $5.86 on Dec. 4</strong>, consistent with quieter trading. The entire Dec. 7–11 closing spread was $1.77, less than one current daily ATR. That favors looking for a closing break and follow-through rather than reading too much into an intraday move.</li>
+<li><strong>Volume participation.</strong> <strong>OBV rose by 11.23 million shares from Dec. 1 to Dec. 11</strong>, alongside the price recovery, but finished <strong>2.27 million shares below its Dec. 4 reading</strong> despite rebounding late in the week. Volume participation supports the broader recovery, but it has not confirmed a fresh advance. Price and OBV both finished below their Dec. 4 readings, so this is not a confirmed bearish divergence.</li>
+<li><strong>Exhaustion versus stretch.</strong> <strong>TD-9 is weekly −8</strong> (sell setup), <strong>monthly −2</strong> (sell setup), and <strong>daily +2</strong> (buy setup). The weekly count is one qualifying bar from completion, but no timeframe has completed a 9; even a completed count would put a reversal on watch, not confirm one. The <strong>20-period z-scores are weekly +1.43, monthly −0.05, and daily +1.16</strong>. None reaches the ±2 stretch threshold. The distinction matters: the weekly advance is mature by sequence count, but it is not statistically extreme by this measure.</li>
+</ul>
+<h4 id="what-would-change-the-mcd-read">What would change the MCD read<a class="headerlink" href="#what-would-change-the-mcd-read" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Continuation:</strong> A daily close above <strong>$284.64</strong>, the Dec. 4 closing reference, would be the first improvement. A close above <strong>$287.39</strong>, the Dec. 11 intraday high, followed by a hold and OBV moving above its Dec. 4 reading, would offer stronger confirmation. An intraday move alone would not resolve the recent stall.</li>
+<li><strong>Deterioration:</strong> A close below <strong>$282.30</strong>, the lowest close of Dec. 7–11, would break the recent closing range. The falling <strong>$273.13</strong> 200-day SMA and the <strong>$269.86</strong> daily SuperTrend are deeper reference levels, not proven support. A daily close through the then-current daily SuperTrend would invalidate the daily up signal, not automatically flip the weekly one.</li>
+<li><strong>Risk sizing:</strong> From the verified close, the daily SuperTrend is <strong>$13.92 away</strong>, about <strong>2.7 daily ATRs</strong>, while the weekly line is <strong>$36.94 away</strong>. Those are materially different risk distances. For sizing, use the distance from the actual entry to the stop for the intended timeframe and allow for slippage or gaps; a close-based signal does not guarantee execution at the line.</li>
+</ul>
+<p>Latest OHLCV, recent closes, RSI, ATR, and the 200-day SMA use the verified snapshot. ADX, OBV, and the multi-timeframe readings come from their dedicated indicator outputs.</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>MCD reading</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SuperTrend</td>
+<td>Weekly <strong>up $246.84</strong>; monthly <strong>down $314.80</strong>; daily <strong>up $269.86</strong></td>
+<td>Sets the direction and invalidation level for each timeframe; weekly takes priority.</td>
+</tr>
+<tr>
+<td>200-day SMA</td>
+<td><strong>$273.13</strong>, falling</td>
+<td>Price has reclaimed the benchmark, but its slope still argues against calling a long-term reversal.</td>
+</tr>
+<tr>
+<td>ADX</td>
+<td><strong>26.89</strong></td>
+<td>Trend strength is above the usual guideline, but weaker than earlier in the week.</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td><strong>63.85</strong></td>
+<td>Positive momentum without a conventional overbought reading.</td>
+</tr>
+<tr>
+<td>ATR</td>
+<td><strong>$5.22</strong>, down from <strong>$5.86</strong> on Dec. 4</td>
+<td>Puts recent price noise and stop distances in context.</td>
+</tr>
+<tr>
+<td>OBV</td>
+<td><strong>+11.23M shares since Dec. 1</strong>; <strong>2.27M below Dec. 4</strong></td>
+<td>Supports the recovery but has yet to confirm another leg higher.</td>
+</tr>
+<tr>
+<td>TD-9</td>
+<td>Weekly <strong>−8</strong>; monthly <strong>−2</strong>; daily <strong>+2</strong></td>
+<td>Weekly exhaustion watch; no completed setup.</td>
+</tr>
+<tr>
+<td>20-period z-score</td>
+<td>Weekly <strong>+1.43</strong>; monthly <strong>−0.05</strong>; daily <strong>+1.16</strong></td>
+<td>Weekly and daily prices are above their means, but neither is statistically stretched.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentiment-analyst">Sentiment Analyst<a class="headerlink" href="#sentiment-analyst" title="Permanent link">&para;</a></h3>
+<p><strong>Overall Sentiment:</strong> <strong>Mildly Bullish</strong> (Score: 5.8/10)
+<strong>Confidence:</strong> Low</p>
+<h4 id="mcd-sentiment-december-512-2026">MCD sentiment | December 5–12, 2026<a class="headerlink" href="#mcd-sentiment-december-512-2026" title="Permanent link">&para;</a></h4>
+<p><strong>MCD (McDonald’s Corporation, NYQ) showed a mildly bullish retail tilt, driven more by perceived defensive strength than by confidence in U.S. sales.</strong> Only StockTwits supplied usable data, and its 30 most recent messages cover December 10–12 UTC, not the full reporting window.</p>
+<h4 id="1-source-by-source-breakdown">1. Source-by-source breakdown<a class="headerlink" href="#1-source-by-source-breakdown" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Yahoo Finance — unavailable.</strong> The news request failed and returned no headlines to assess. This is a coverage gap, not evidence that MCD had no news or that institutional sentiment was neutral.</li>
+<li><strong>StockTwits — mildly bullish, with noisy tags.</strong> Seven messages were bullish (23% of all 30), three bearish (10%), and 20 unlabeled (67%). The <strong>70/30 bullish/bearish split is based on just 10 tagged posts</strong>, not the full sample. All three bearish tags came from @Ive_Got_Options; two were near-duplicate cup jokes and the third was a broader-market post with no clear MCD thesis. On the bullish side, @tifa_lockhart repeated “I'm lovin’ it,” and @ReversalRuler posted a ticker list without a rationale. More substantive posts included @russellkbrett’s December 10 claim that MCD was the only Dow 30 stock to close higher that day, and @Zjohnson724’s unlabeled view that MCD was fairly valued with minimal upside. Neither view is independently verified in the supplied data.</li>
+<li><strong>Reddit — not collected.</strong> The feed was disabled for r/wallstreetbets, r/stocks, and r/investing. Stance and engagement are unknown for all three communities.</li>
+</ul>
+<h4 id="2-cross-source-alignment-and-divergence">2. Cross-source alignment and divergence<a class="headerlink" href="#2-cross-source-alignment-and-divergence" title="Permanent link">&para;</a></h4>
+<p>There is no independent news or Reddit signal to confirm or contradict StockTwits. Within StockTwits, @Bav111 and @Canadianbacon33 echoed the relative-strength theme, but the optimism about how MCD traded contrasts with caution about its valuation and U.S. demand. That is a tension within one feed, not a cross-source split.</p>
+<h4 id="3-dominant-narratives">3. Dominant narratives<a class="headerlink" href="#3-dominant-narratives" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Defensive trading appeal.</strong> Several posters discussed MCD as holding up during a broader selloff. The posts capture how traders framed MCD, not a verified performance pattern.</li>
+<li><strong>Higher profits, soft U.S. sales.</strong> For the quarter ended September 30, 2026, @Techdamentals cited diluted EPS of $3.51 (+10.4% year over year), net income of $2.49 billion (+9.1%), and global same-store sales of +1.5% versus −0.2% in the U.S. These are social posts citing the same prior quarter, not independent confirmations or evidence of a new earnings event during the window.</li>
+</ul>
+<h4 id="4-catalysts-and-risks-to-monitor">4. Catalysts and risks to monitor<a class="headerlink" href="#4-catalysts-and-risks-to-monitor" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Holiday traffic and the next earnings update.</strong> @TheSaint229 reported buying calls to hold through Christmas, and @mrserv0n18 expected a socks promotion to help traffic. @Parmesan floated possible wasabi-fries test markets. No rollout, sales lift, or next earnings date was confirmed in the supplied feeds. The business question is whether U.S. comparable sales improve.</li>
+<li><strong>Valuation and technical risks.</strong> The fair-value objection limits the conviction behind the upside case. @lowvoltagedetected was bullish but preferred to re-enter at $277–$279; @peloswing flagged a 50-day moving-average support test and a possible move toward $272. These are user views, not validated levels or forecasts. With few independent observations and no news or Reddit check, the sentiment tilt is context to weigh alongside fundamentals and technicals, not a price call.</li>
+</ul>
+<h4 id="5-key-sentiment-signals">5. Key sentiment signals<a class="headerlink" href="#5-key-sentiment-signals" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retail tag balance</td>
+<td>Mildly bullish</td>
+<td>StockTwits</td>
+<td>7 bullish / 3 bearish / 20 unlabeled; small, non-independent tagged sample</td>
+</tr>
+<tr>
+<td>Relative strength in a selloff</td>
+<td>Bullish perception</td>
+<td>StockTwits: @russellkbrett, @Canadianbacon33</td>
+<td>Claimed Dow outperformance and strength in a defensive basket on December 10; unverified</td>
+</tr>
+<tr>
+<td>Profit growth vs. U.S. demand</td>
+<td>Positive earnings; U.S. demand caution</td>
+<td>StockTwits: @Techdamentals</td>
+<td>EPS +10.4%, net income +9.1%, global comps +1.5%, U.S. comps −0.2%, as cited</td>
+</tr>
+<tr>
+<td>Holiday and product chatter</td>
+<td>Speculative upside</td>
+<td>StockTwits: @TheSaint229, @mrserv0n18, @Parmesan</td>
+<td>Seasonal calls, hoped-for promotional traffic, and possible menu tests; no confirmed impact</td>
+</tr>
+<tr>
+<td>Valuation and support</td>
+<td>Cautionary</td>
+<td>StockTwits: @Zjohnson724, @peloswing</td>
+<td>Fair-value view and an unverified possible move toward $272</td>
+</tr>
+<tr>
+<td>Outside corroboration</td>
+<td>Not assessable</td>
+<td>Yahoo Finance and Reddit</td>
+<td>News request failed; Reddit collection was disabled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="news-analyst">News Analyst<a class="headerlink" href="#news-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="mcd-weekly-news-and-macro-report-december-12-2026">MCD weekly news and macro report | December 12, 2026<a class="headerlink" href="#mcd-weekly-news-and-macro-report-december-12-2026" title="Permanent link">&para;</a></h4>
+<p><strong>McDonald’s Corporation (NYSE: MCD) · News window: December 6–12</strong></p>
+<p><strong>Bottom line:</strong> The Fed raised rates by 25 basis points this week, and Polymarket now prices a <strong>74% chance of another quarter-point hike in January</strong>. For MCD, the operating picture is mixed: U.S. restaurant spending is growing in dollar terms, but eating out is getting more expensive faster than groceries, while beef and hospitality wages are still rising. The key company-level question is whether MCD can draw more visits with value offers without eroding franchisee margins.</p>
+<p><strong>MCD news coverage:</strong> The company-news feed failed on both attempts. The available broader coverage did not verify an MCD announcement, guidance revision, or company-specific explanation for any stock move. That is a data gap, not evidence that nothing happened.</p>
+<h4 id="what-changed-this-week">What changed this week<a class="headerlink" href="#what-changed-this-week" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>The Fed tightened, but long-term yields fell.</strong> The <a href="https://fred.stlouisfed.org/graph/?id=DFEDTARL,DFEDTARU">federal funds target range</a> rose from <strong>3.75%–4.00% to 4.00%–4.25%</strong>, effective December 10. The <a href="https://fred.stlouisfed.org/series/DGS10">10-year Treasury yield</a> fell from <strong>5.01% on December 4 to 4.93% on December 10</strong>, while the <a href="https://fred.stlouisfed.org/series/T10Y2Y">10-year minus 2-year spread</a> narrowed from <strong>+22 to +14 basis points</strong> by December 11. The <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P 500</a> fell <strong>3.16%</strong> from its December 4 close to its December 11 close despite a small Friday rebound; the VIX reached <strong>26.23</strong> on December 10. For MCD, the week’s modest drop in long yields helped ease one valuation pressure, but a yield near 5% and higher equity volatility still matter.</li>
+<li><strong>Headline inflation cooled in November, but underlying inflation was still elevated.</strong> <a href="https://fred.stlouisfed.org/series/CPIAUCSL">Headline CPI</a> fell <strong>0.08% month over month</strong> and was <strong>3.73% higher year over year</strong>. <a href="https://fred.stlouisfed.org/series/PCEPILFE">Core PCE</a> rose <strong>0.29% month over month and 3.26% year over year</strong> in October, the latest observation. The jobs picture was mixed: November unemployment fell from <strong>4.1% to 4.0%</strong>, but nonfarm payrolls declined by <strong>6,000</strong>. Initial claims rose from <strong>181,000 to 193,000</strong> in the week ended December 5. That is reason to watch household demand, not enough to infer a recession.</li>
+</ul>
+<h4 id="what-matters-for-mcd">What matters for MCD<a class="headerlink" href="#what-matters-for-mcd" title="Permanent link">&para;</a></h4>
+<p><strong>Restaurant spending is holding up in dollar terms; traffic is the test.</strong> U.S. <a href="https://fred.stlouisfed.org/series/RSFSDP">food-services and drinking-place sales</a> reached <strong>$92.9 billion in October</strong>, up <strong>7.05% year over year</strong> but only <strong>0.24% month over month</strong>, seasonally adjusted. Those figures include price changes and cover the whole sector; they do not establish that MCD visits rose. In November, <a href="https://fred.stlouisfed.org/series/CUSR0000SEFV">food-away-from-home prices</a> rose <strong>3.86% year over year</strong>, versus <strong>3.06%</strong> for <a href="https://fred.stlouisfed.org/series/CUSR0000SAF11">food at home</a>. MCD could gain visits from customers trading down from pricier restaurants, but eating at home remains an alternative. <a href="https://finance.yahoo.com/m/e47d7376-36f6-3c66-b83a-df6e745321ea/costco-reports-robust.html">Barron’s coverage of Costco’s same-store sales</a> and <a href="https://finance.yahoo.com/small-business/articles/dollar-general-takes-walmart-amazon-161700230.html">TheStreet’s report on Dollar General’s new delivery service</a> offer context on value retail, not evidence about MCD traffic.</p>
+<p><strong>Costs make promotion economics important.</strong> The <a href="https://fred.stlouisfed.org/series/WPU022101">beef and veal producer-price index</a> was <strong>6.02% higher year over year</strong> in October, and <a href="https://fred.stlouisfed.org/series/CES7000000003">leisure and hospitality hourly earnings</a> were up <strong>3.41%</strong> in November. Neither measures MCD’s actual costs. Still, the combination makes it important to distinguish promotions that bring in more transactions from discounts that merely lower average checks or squeeze franchisees.</p>
+<p><strong>Fuel is a near-term relief; oil and currency remain risks.</strong> U.S. regular gasoline fell to <strong>$3.46 per gallon on December 7</strong>, from <strong>$4.15 on November 2</strong>, easing pressure on household budgets. But Brent was <strong>$101.36</strong> on December 8 versus <strong>$84.21</strong> for WTI. Polymarket priced only a <strong>5%</strong> chance that the U.S. would <em>announce an end to the Iranian blockade</em> by December 31 (<strong>−3.1 percentage points</strong> on the week; <strong>$8.36 million</strong> traded). That narrow contract is not a forecast for oil or for an end to hostilities. The ECB deposit rate stood at <strong>2.50%</strong> on December 11. The latest FRED EUR/USD observation was <strong>$1.0841 on December 4</strong>, too stale to characterize this week’s FX move. Refresh spot rates before changing MCD’s reported-dollar estimates, and assess international sales in constant currency.</p>
+<h4 id="what-to-check-next">What to check next<a class="headerlink" href="#what-to-check-next" title="Permanent link">&para;</a></h4>
+<p>Polymarket’s January Fed contracts price a <strong>25-basis-point hike at 74%</strong> (<strong>+21 percentage points</strong> on the week; <strong>$3.60 million</strong> traded) and <strong>no change at 24%</strong> (<strong>−17 points</strong>; <strong>$3.06 million</strong> traded). Both resolve January 28. The contract for a <strong>U.S. recession by end-2027</strong> was at <strong>33%</strong>, down <strong>11.5 points</strong>, on only <strong>$71,000</strong> traded. These are market prices, not forecasts; cross-check the January pricing against fed-funds futures.</p>
+<p>For MCD, first verify filings and investor updates, then compare <strong>U.S. comparable sales, guest counts, average check, and franchisee margin commentary</strong>. Traffic-led growth with stable margins would support the case that value offers are working. Growth driven mainly by higher checks, with weaker traffic or margin pressure, would not. For valuation, watch whether the 10-year yield moves back above <strong>5%</strong>. If yields fall instead, check whether claims and credit spreads are also deteriorating before treating the move as favorable.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Latest evidence</th>
+<th>What to verify for MCD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company catalysts</td>
+<td>MCD news feed unavailable; no company catalyst verified</td>
+<td>Check official disclosures before attributing a stock move</td>
+</tr>
+<tr>
+<td>Fed and valuation</td>
+<td>Target <strong>4.00%–4.25%</strong>; January +25 bp odds <strong>74%</strong>; 10-year <strong>4.93%</strong> Dec. 10</td>
+<td>Cross-check futures and watch whether the 10-year returns above <strong>5%</strong></td>
+</tr>
+<tr>
+<td>U.S. consumer</td>
+<td>November unemployment <strong>4.0%</strong>, payrolls <strong>−6,000</strong>; claims <strong>193,000</strong></td>
+<td>Watch whether labor softness shows up in guest counts</td>
+</tr>
+<tr>
+<td>Restaurant demand</td>
+<td>October nominal sector sales <strong>+7.05% YoY</strong>; November dining prices <strong>+3.86%</strong> vs. groceries <strong>+3.06%</strong></td>
+<td>Separate traffic-led growth from higher checks</td>
+</tr>
+<tr>
+<td>Franchisee economics</td>
+<td>Beef and veal PPI <strong>+6.02% YoY</strong>; hospitality wages <strong>+3.41%</strong></td>
+<td>Look for promotions that add visits without compressing margins</td>
+</tr>
+<tr>
+<td>Global and FX</td>
+<td>ECB <strong>2.50%</strong>; U.S. gas <strong>$3.46/gal</strong>; Brent <strong>$101.36</strong> at latest observation</td>
+<td>Refresh FX and oil quotes; separate translation from local sales trends</td>
+</tr>
+<tr>
+<td>Recession risk</td>
+<td>End-2027 contract <strong>33%</strong>, on substantially less volume than Fed contracts</td>
+<td>Use as a scenario input, not as a standalone demand signal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fundamentals-analyst">Fundamentals Analyst<a class="headerlink" href="#fundamentals-analyst" title="Permanent link">&para;</a></h3>
+<h4 id="mcd-fundamental-research-report-december-12-2026">MCD fundamental research report — December 12, 2026<a class="headerlink" href="#mcd-fundamental-research-report-december-12-2026" title="Permanent link">&para;</a></h4>
+<p><strong>MCD’s earnings improved faster than its cash generation.</strong> In Q3 2026, revenue rose <strong>1.1%</strong> year over year, diluted EPS rose <strong>10.4%</strong>, and operating margin expanded <strong>280 basis points to 50.2%</strong>. Yet quarterly free cash flow fell <strong>11.2%</strong>, and trailing free cash flow grew only <strong>1.6%</strong>. At the vendor’s <strong>20.8× forward P/E</strong>, the key question is whether the margin improvement is repeatable and will translate into stronger cash flow.</p>
+<p><strong>Weekly coverage, December 6–12:</strong> The available feeds did not verify a new fundamental disclosure or show an insider transaction dated during the week. The latest SEC statement extracts are for the quarter ended <strong>September 30, 2026</strong>, and the latest full fiscal year is <strong>2025</strong>. The extracts do not show individual filing timestamps, and the market snapshot has no verified quote timestamp. This is an as-of assessment, not a report of what moved MCD during the week.</p>
+<h4 id="company-profile-and-operating-model">Company profile and operating model<a class="headerlink" href="#company-profile-and-operating-model" title="Permanent link">&para;</a></h4>
+<p><strong>MCD — McDonald’s Corporation</strong> is a global quick-service restaurant company listed on the New York Stock Exchange (vendor exchange code <strong>NYQ</strong>), classified as <strong>Consumer Cyclical / Restaurants</strong>. Its predominantly franchised system generates corporate revenue from royalties, rent under many franchise arrangements, and other fees. Company-operated restaurants, by contrast, record their customer sales as revenue and carry the direct operating costs.</p>
+<p>That distinction matters for interpreting MCD’s results: <strong>reported corporate revenue is not systemwide restaurant sales, and consolidated operating margin is not restaurant-level profitability.</strong> Changes in franchise mix, openings, or exchange rates can affect reported revenue independently of traffic. Franchisees bear many store-level costs, but pressure from wages, food costs, or value promotions still matters to MCD through franchisee profitability and the performance of company-operated restaurants.</p>
+<h4 id="income-statement-and-financial-history">Income statement and financial history<a class="headerlink" href="#income-statement-and-financial-history" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>MCD metric</th>
+<th style="text-align: right;">Q3 2025</th>
+<th style="text-align: right;">Q3 2026</th>
+<th style="text-align: right;">Year-over-year change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td style="text-align: right;">$7.078B</td>
+<td style="text-align: right;">$7.157B</td>
+<td style="text-align: right;">+1.1%</td>
+</tr>
+<tr>
+<td>Operating income</td>
+<td style="text-align: right;">$3.357B</td>
+<td style="text-align: right;">$3.595B</td>
+<td style="text-align: right;">+7.1%</td>
+</tr>
+<tr>
+<td>Operating margin</td>
+<td style="text-align: right;">47.4%</td>
+<td style="text-align: right;">50.2%</td>
+<td style="text-align: right;">+280 bps</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td style="text-align: right;">$2.278B</td>
+<td style="text-align: right;">$2.486B</td>
+<td style="text-align: right;">+9.1%</td>
+</tr>
+<tr>
+<td>Diluted EPS</td>
+<td style="text-align: right;">$3.18</td>
+<td style="text-align: right;">$3.51</td>
+<td style="text-align: right;">+10.4%</td>
+</tr>
+<tr>
+<td>Operating cash flow</td>
+<td style="text-align: right;">$3.428B</td>
+<td style="text-align: right;">$3.031B</td>
+<td style="text-align: right;">−11.6%</td>
+</tr>
+<tr>
+<td>Capital expenditure</td>
+<td style="text-align: right;">$1.011B</td>
+<td style="text-align: right;">$0.884B</td>
+<td style="text-align: right;">−12.6%</td>
+</tr>
+<tr>
+<td>Free cash flow</td>
+<td style="text-align: right;">$2.417B</td>
+<td style="text-align: right;">$2.147B</td>
+<td style="text-align: right;">−11.2%</td>
+</tr>
+</tbody>
+</table>
+<p>Reported revenue growth slowed from <strong>9.4% in Q1</strong> to <strong>3.7% in Q2</strong> and <strong>1.1% in Q3</strong>. Even so, through September, revenue rose <strong>4.5% to $20.773B</strong>, operating income rose <strong>7.0% to $9.886B</strong>, and net income rose <strong>6.8% to $6.831B</strong>. The aggregate statements do not separate traffic, pricing, openings, currency, and one-time items. The slowdown in reported sales is therefore worth investigating, but it is not proof that customer traffic fell. Likewise, Q3’s 50.2% margin is well above the <strong>47.6%</strong> nine-month margin and should not be extrapolated without a breakdown of what drove it.</p>
+<p>The longer record puts the latest results in context. MCD earned <strong>$12.393B</strong> of operating income in FY2025 on less reported revenue than it had in FY2013, when operating income was <strong>$8.764B</strong>. More recently, FY2025 revenue, operating income, and diluted EPS rose <strong>3.7%, 5.8%, and 4.9%</strong>, respectively, from FY2024. Free cash flow recovered from FY2024 but remained slightly below FY2023 as capital expenditure rose.</p>
+<table>
+<thead>
+<tr>
+<th>MCD fiscal period</th>
+<th style="text-align: right;">Revenue</th>
+<th style="text-align: right;">Operating income</th>
+<th style="text-align: right;">Operating margin</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Diluted EPS</th>
+<th style="text-align: right;">Operating cash flow</th>
+<th style="text-align: right;">Capex</th>
+<th style="text-align: right;">Free cash flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2013</td>
+<td style="text-align: right;">$28.106B</td>
+<td style="text-align: right;">$8.764B</td>
+<td style="text-align: right;">31.2%</td>
+<td style="text-align: right;">$5.586B</td>
+<td style="text-align: right;">$5.55</td>
+<td style="text-align: right;">$7.121B</td>
+<td style="text-align: right;">$2.825B</td>
+<td style="text-align: right;">$4.296B</td>
+</tr>
+<tr>
+<td>FY2019</td>
+<td style="text-align: right;">$21.364B</td>
+<td style="text-align: right;">$9.070B</td>
+<td style="text-align: right;">42.5%</td>
+<td style="text-align: right;">$6.025B</td>
+<td style="text-align: right;">$7.88</td>
+<td style="text-align: right;">$8.122B</td>
+<td style="text-align: right;">$2.394B</td>
+<td style="text-align: right;">$5.728B</td>
+</tr>
+<tr>
+<td>FY2020</td>
+<td style="text-align: right;">$19.208B</td>
+<td style="text-align: right;">$7.324B</td>
+<td style="text-align: right;">38.1%</td>
+<td style="text-align: right;">$4.730B</td>
+<td style="text-align: right;">$6.31</td>
+<td style="text-align: right;">$6.265B</td>
+<td style="text-align: right;">$1.641B</td>
+<td style="text-align: right;">$4.624B</td>
+</tr>
+<tr>
+<td>FY2021</td>
+<td style="text-align: right;">$23.223B</td>
+<td style="text-align: right;">$10.356B</td>
+<td style="text-align: right;">44.6%</td>
+<td style="text-align: right;">$7.545B</td>
+<td style="text-align: right;">$10.04</td>
+<td style="text-align: right;">$9.142B</td>
+<td style="text-align: right;">$2.040B</td>
+<td style="text-align: right;">$7.102B</td>
+</tr>
+<tr>
+<td>FY2022</td>
+<td style="text-align: right;">$23.183B</td>
+<td style="text-align: right;">$9.371B</td>
+<td style="text-align: right;">40.4%</td>
+<td style="text-align: right;">$6.177B</td>
+<td style="text-align: right;">$8.33</td>
+<td style="text-align: right;">$7.387B</td>
+<td style="text-align: right;">$1.899B</td>
+<td style="text-align: right;">$5.488B</td>
+</tr>
+<tr>
+<td>FY2023</td>
+<td style="text-align: right;">$25.494B</td>
+<td style="text-align: right;">$11.647B</td>
+<td style="text-align: right;">45.7%</td>
+<td style="text-align: right;">$8.469B</td>
+<td style="text-align: right;">$11.56</td>
+<td style="text-align: right;">$9.612B</td>
+<td style="text-align: right;">$2.357B</td>
+<td style="text-align: right;">$7.255B</td>
+</tr>
+<tr>
+<td>FY2024</td>
+<td style="text-align: right;">$25.920B</td>
+<td style="text-align: right;">$11.712B</td>
+<td style="text-align: right;">45.2%</td>
+<td style="text-align: right;">$8.223B</td>
+<td style="text-align: right;">$11.39</td>
+<td style="text-align: right;">$9.447B</td>
+<td style="text-align: right;">$2.775B</td>
+<td style="text-align: right;">$6.672B</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td style="text-align: right;">$26.885B</td>
+<td style="text-align: right;">$12.393B</td>
+<td style="text-align: right;">46.1%</td>
+<td style="text-align: right;">$8.563B</td>
+<td style="text-align: right;">$11.95</td>
+<td style="text-align: right;">$10.551B</td>
+<td style="text-align: right;">$3.365B</td>
+<td style="text-align: right;">$7.186B</td>
+</tr>
+<tr>
+<td>TTM through Sep. 2026</td>
+<td style="text-align: right;">$27.781B</td>
+<td style="text-align: right;">$13.042B</td>
+<td style="text-align: right;">46.95%</td>
+<td style="text-align: right;">$8.995B</td>
+<td style="text-align: right;">$12.64</td>
+<td style="text-align: right;">$10.947B</td>
+<td style="text-align: right;">$3.456B</td>
+<td style="text-align: right;">$7.491B</td>
+</tr>
+</tbody>
+</table>
+<p><em>Source: SEC EDGAR income-statement and cash-flow extracts through December 12, 2026. Free cash flow is operating cash flow less capex. Trailing statement totals use FY2025 plus the first nine months of 2026 less the first nine months of 2025; trailing EPS is from the vendor snapshot.</em></p>
+<h4 id="cash-flow-and-balance-sheet">Cash flow and balance sheet<a class="headerlink" href="#cash-flow-and-balance-sheet" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>The Q3 cash decline did not extend to the full nine months.</strong> Nine-month operating cash flow rose <strong>5.0% to $8.250B</strong>, and free cash flow rose <strong>5.5% to $5.853B</strong>. The trailing comparison was less favorable: of the <strong>$461M</strong> year-over-year increase in operating cash flow, <strong>$344M</strong> went to higher capex, leaving only <strong>$117M</strong> of additional free cash flow. That makes the capex outlook and the reason for Q3’s weaker cash conversion important to the valuation.</li>
+<li><strong>Financing outflows increased.</strong> Through September, net investing outflow fell to <strong>$2.480B</strong> from <strong>$2.752B</strong>, while net financing outflow rose to <strong>$5.409B</strong> from <strong>$3.884B</strong>. The extracts do not break financing flows into dividends, buybacks, debt issuance, and repayments, so the increase cannot be attributed to shareholder distributions alone.</li>
+<li><strong>Working capital improved, but the cash balance was lower year over year.</strong> At September 30, MCD had <strong>$60.657B</strong> in assets, <strong>$4.723B</strong> in current assets, and <strong>$3.828B</strong> in current liabilities. Working capital was <strong>+$895M</strong>, versus <strong>−$198M</strong> at FY2025 year-end and approximately flat a year earlier. The current ratio improved to <strong>1.23×</strong> from <strong>0.95×</strong> at year-end. Cash rose to <strong>$1.193B</strong> from <strong>$774M</strong> at year-end, but was down from <strong>$2.413B</strong> in September 2025.</li>
+<li><strong>Book equity remains negative.</strong> The deficit narrowed to <strong>$343M</strong>, from <strong>$1.791B</strong> at FY2025 year-end and <strong>$2.163B</strong> a year earlier. The vendor’s <strong>−584× price-to-book</strong> is not a useful valuation multiple with a small negative denominator. The balance-sheet extract does not provide total liabilities or a debt and lease breakdown; refinancing risk should be assessed from the full filing’s maturity schedule, credit facilities, and lease commitments, not from book equity alone.</li>
+</ul>
+<h4 id="valuation-and-insider-activity">Valuation and insider activity<a class="headerlink" href="#valuation-and-insider-activity" title="Permanent link">&para;</a></h4>
+<p>The vendor snapshot showed a <strong>$200.3B market capitalization</strong>, <strong>22.45× trailing P/E</strong>, <strong>20.80× forward P/E</strong>, and a <strong>2.72% dividend yield</strong>. Forward EPS of <strong>$13.64</strong> is about <strong>7.9%</strong> above trailing EPS of <strong>$12.64</strong>; it is an estimate, not company guidance. The P/E and EPS figures imply a reference price of about <strong>$283.78</strong>, not a verified December 11 close. The vendor also showed a <strong>$229.20–$341.75</strong> 52-week range and a <strong>0.40</strong> beta.</p>
+<p><strong>The cash-flow definition materially changes the valuation.</strong> The statements imply <strong>$7.491B</strong> in trailing free cash flow, or a <strong>3.74% yield</strong> at the snapshot market cap. The vendor lists <strong>$5.670B</strong>, or <strong>2.83%</strong>, without a reconciliation. The vendor’s operating margin of <strong>46.08%</strong> also differs from the <strong>46.95%</strong> calculated for the trailing four quarters. Vendor gross profit of <strong>$16.008B</strong> and EBITDA of <strong>$15.075B</strong> are snapshot figures; the statement extracts do not contain enough detail to reconcile them. Use the filings-based cash-flow calculation for period comparisons, and verify actual dividends paid before drawing a coverage conclusion.</p>
+<p><strong>Insiders:</strong> The latest dated entries were officer <strong>Jonathan Banner’s</strong> sales of <strong>750 shares on November 11 at $279.00</strong> and <strong>750 shares on November 13 at $277.24</strong>: <strong>1,500 shares for $417,180</strong> combined. No clearly labeled open-market purchase appeared in the returned feed. Some older sales coincided with derivative exercises—for example, officer Joseph Erlinger exercised and sold <strong>5,252 shares</strong> on June 10—so exercises should not be counted as discretionary buying. The feed does not establish trading plans, motives, or changes in total holdings.</p>
+<h4 id="what-to-verify-before-acting-on-mcd">What to verify before acting on MCD<a class="headerlink" href="#what-to-verify-before-acting-on-mcd" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Check whether the margin gain is repeatable.</strong> In the next full release, compare traffic or transaction counts with pricing and mix, review comparable sales in constant currency, and reconcile reported to adjusted operating income. Q3’s <strong>280-bp</strong> margin gain matters more if it came from repeatable operating improvements rather than timing or one-time items.</li>
+<li><strong>Look for better cash conversion.</strong> Reconcile Q3 working-capital movements and cash taxes, then compare capex guidance with the trailing <strong>$3.456B</strong> run rate. Check actual dividends and repurchases alongside debt and lease maturities before treating the cash yield as available for additional shareholder returns.</li>
+<li><strong>Use valuation sensitivity rather than a price target.</strong> At unchanged forward EPS of <strong>$13.64</strong>, MCD would be worth roughly <strong>$259 at 19×</strong>, <strong>$287 at 21×</strong>, and <strong>$314 at 23×</strong>, before dividends. A <strong>5% EPS cut</strong> combined with <strong>19×</strong> would bring the illustration to about <strong>$246</strong>. These are scenarios, not peer-derived targets; compare them with a verified market quote and use traffic, margins, and cash conversion to judge which assumptions are defensible.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>MCD research area</th>
+<th>Key evidence as of December 12, 2026</th>
+<th>What matters next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly developments</td>
+<td>No new development verified in the available feeds; latest statement period was September 30</td>
+<td>Check recent SEC filings and company releases before attributing a weekly price move</td>
+</tr>
+<tr>
+<td>Sales and margins</td>
+<td>Q3 revenue <strong>+1.1%</strong>; operating margin <strong>50.2%, +280 bps</strong>; EPS <strong>+10.4%</strong></td>
+<td>Separate traffic, pricing, FX, and one-time effects</td>
+</tr>
+<tr>
+<td>Cash generation</td>
+<td>Q3 FCF <strong>−11.2%</strong>; nine-month FCF <strong>+5.5%</strong>; trailing FCF <strong>+1.6%</strong></td>
+<td>Test whether operating gains translate into cash after capex</td>
+</tr>
+<tr>
+<td>Liquidity and obligations</td>
+<td>Current ratio <strong>1.23×</strong>; working capital <strong>+$895M</strong>; cash <strong>$1.193B</strong>; equity <strong>−$343M</strong></td>
+<td>Review debt maturities, lease commitments, and available credit</td>
+</tr>
+<tr>
+<td>Valuation and income</td>
+<td><strong>22.45× trailing / 20.80× forward P/E</strong>; <strong>2.72%</strong> dividend yield; <strong>3.74%</strong> filings-based vs. <strong>2.83%</strong> vendor FCF yield</td>
+<td>Verify the quote, reconcile FCF, and check actual dividends paid</td>
+</tr>
+<tr>
+<td>Insider activity</td>
+<td>No transaction dated in the review week in the feed; latest was Banner’s November sale</td>
+<td>Treat historical sales as context unless filings clarify the plan or ownership change</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ii-research-team-decision">II. Research Team Decision<a class="headerlink" href="#ii-research-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="bull-researcher">Bull Researcher<a class="headerlink" href="#bull-researcher" title="Permanent link">&para;</a></h3>
+<p>Bull Analyst: <strong>I’d start building a position in MCD at $283.78, the Dec. 11 close.</strong> I’m not betting that U.S. traffic has already turned or that investors will pay a higher multiple. I’m betting that MCD can grow earnings on modest sales gains—and turn more of those earnings into cash.</p>
+<p><strong>I’d expect the bear to lead with slowing sales.</strong> Fair: Q3 revenue rose just 1.1%. But operating income rose 7.1% and diluted EPS rose 10.4%. That gap isn’t just a one-quarter story: through September, operating income grew 7.0% on 4.5% revenue growth. MCD’s brand and franchise network let it collect royalties and rent as the system grows without bearing every store’s food and labor costs. For scale, 3% growth on trailing revenue of $27.8 billion would put MCD at about $28.6 billion—an illustration, not guidance, and a pickup from Q3’s pace. Value offers could help win diners trading down from pricier restaurants, but with beef producer prices up 6.0% year over year, the test is whether those offers add visits without squeezing franchisees.</p>
+<p><strong>Cash conversion is the stronger bear argument.</strong> Q3 free cash flow fell 11.2% even though capex declined. I wouldn’t wave that away or assume the quarter’s 50.2% operating margin is the new normal. Still, nine-month free cash flow rose 5.5%, and trailing free cash flow rose 1.6%. Cash generation is lagging earnings, not declining across every period. I’d add to MCD if the next results show that more U.S. guests—not just higher checks—are driving comparable sales, franchisee margins are holding up, and more operating profit is reaching free cash flow.</p>
+<p><strong>At 20.8× forward earnings, the price leaves little room for disappointment.</strong> The vendor’s $13.64 EPS estimate is already about 8% above trailing EPS. If forward estimates rise <em>another</em> 8% over time, the same multiple implies roughly <strong>$306</strong>, before dividends; the indicated yield is about <strong>2.7%</strong>. If estimates fall 5% and the multiple contracts to 19×, the same exercise gives <strong>$246</strong>. Those are scenarios, not targets. With the 10-year Treasury yield near 5%, I wouldn’t count on multiple expansion.</p>
+<p>MCD fell just <strong>0.30%</strong> from Dec. 4 to Dec. 11 versus <strong>3.16%</strong> for the S&amp;P 500. That’s relative strength, not a breakout: the monthly trend is still down, and I’d want a close above <strong>$287.39</strong> with follow-through and stronger volume participation before calling it one. That’s why I’d start small rather than chase.</p>
+<p>My question for the bear: <strong>Is the objection that $283.78 leaves too little margin of safety, or that the cash-conversion problem is structural?</strong> I grant the first concern. The second is harder to square with nine-month operating profit and free cash flow both still growing.
+Bull Analyst: <strong>Bull Analyst:</strong> Fair: a smaller position limits my exposure; it doesn’t make MCD cheaper. And your math is right: $14.73 in forward EPS at 19× gets you about $280. I’d still start a small MCD position at the Dec. 11 close of <strong>$283.78</strong>. The case rests on several years of earnings growth that shows up in cash, not on a single estimate upgrade.</p>
+<p><strong>I don’t need capex to fall, but I do need operating cash flow to grow.</strong> In FY2025, MCD spent $590 million more on capex and still generated $514 million more in free cash flow because operating cash flow rose $1.10 billion. That doesn’t explain Q3’s cash decline, and FY2025 free cash flow was still slightly below FY2023. But it shows how cash generation can improve without cutting investment. Nine-month free cash flow growth of 5.5% is evidence in that direction, even if trailing growth of 1.6% says MCD hasn’t closed the gap.</p>
+<p><strong>On value, MCD doesn’t have to win back every meal that moves to the kitchen.</strong> It can gain share of the meals people still buy out. Its brand and franchise network let MCD earn royalties and rent without taking on every store’s food and labor costs. But if a promotion mainly discounts orders guests would have placed anyway, that advantage doesn’t save the economics. I’d look for more U.S. visits <em>and</em> stable franchisee margins, not just better comparable sales.</p>
+<p><strong>Here’s where I land on price.</strong> Operating income grew 7.0% on 4.5% revenue growth through September. That makes 7% annual EPS growth a plausible scenario without treating Q3’s 50.2% operating margin as normal. If forward EPS grows 7% annually from the vendor’s $13.64 estimate for three years, it reaches about $16.71. That implies <strong>$317 at 19×</strong> or <strong>$348 at today’s 20.8×</strong>—roughly <strong>6% or 9% annualized</strong>, respectively, including three years of flat dividends at the indicated rate. The 19× outcome isn’t especially attractive with Treasuries near 5%, and your $246 downside scenario is real. The case for buying is that sustained cash growth can justify the current multiple without requiring it to expand.</p>
+<p>Waiting buys useful information, but it doesn’t guarantee the same entry price if estimates rise. I’d take that trade-off with a starter in MCD and reserve additional capital for evidence of more U.S. guests, healthy franchisee margins, and stronger cash flow after capex. A breakout can help with timing; it can’t substitute for any of those.
+Bull Analyst: <strong>I’d still start a small MCD position at $283.78, the Dec. 11 close.</strong> I agree that 4% EPS growth and a 19× exit would earn roughly 3.5% annualized with dividends. That’s not enough for the equity risk with the 10-year Treasury near 5%. Where I push back is on what your FY2023 comparison says about MCD’s ability to do better.</p>
+<p><strong>Operating cash flow grew faster than operating income over that span.</strong> It rose from $9.61 billion in FY2023 to $10.95 billion in the trailing year, up about 14% versus 12% for operating income. Higher capex absorbed $1.10 billion of that $1.34 billion cash gain. That spending is real, and Q3’s 11.6% drop in operating cash flow still needs explaining. But there’s a concrete path to better free cash flow without a capex cut: if operating cash flow grows 5%, its nine-month pace, and capex stays near $3.46 billion, annual free cash flow rises about 7% to $8.0 billion. If capex keeps climbing, the bar goes up.</p>
+<p><strong>The growth case doesn’t rest on one strong quarter.</strong> Operating income rose 5.8% in FY2025 and 7.0% through September 2026. MCD’s global franchise network can add royalties and rent from new restaurants without funding the full cost of opening and running each one. That gives MCD a growth lever beyond a U.S. traffic rebound. On promotions, though, I agree with you: winning share isn’t enough. I want to see more U.S. transactions <em>and</em> healthy franchisee profit per store.</p>
+<p><strong>At this price, MCD can absorb some multiple compression, but not much.</strong> Starting from the vendor’s $13.64 forward EPS estimate, three years of 7% growth and a <strong>20× exit</strong>, down from today’s 20.8×, imply about <strong>$334 and an 8% annualized total return</strong> with flat dividends and no reinvestment. At 19×, I’d want an entry around <strong>$270</strong> to earn that same return under the same growth assumptions. So $283.78 isn’t a bargain. I’m willing to own some MCD now because the franchise economics and operating cash record make that growth case credible. I’d add only when more guests are translating into healthy franchisee profits and more cash is left after capex.
+Bull Analyst: <strong>I’d still start a small MCD position at $283.78, the Dec. 11 close.</strong> You’re right about the $23 million: my earlier 7% free-cash-flow growth example was effectively a flat-capex case. I wouldn’t make flat spending the assumption that justifies buying.</p>
+<p><strong>The recent spending record supports a middle case.</strong> About $253 million of the $344 million trailing year-over-year capex increase came from Q4 2025 versus Q4 2024. In the first nine months of 2026, capex rose about $91 million, or 4%, while free cash flow grew 5.5%. That doesn’t prove spending has leveled off. But applying 5% operating cash flow growth and 4% capex growth to the trailing figures gets MCD to about <strong>$7.90 billion in annual free cash flow, up 5.5%</strong>, with investment still rising. If capex does rise by another $344 million, MCD would need nearly 8% operating cash flow growth to deliver 7% free cash flow growth. I wouldn’t count on that today.</p>
+<p>What lets MCD expand without corporate capex rising in step with openings? Its brand and franchise network can bring in new royalties and rent without MCD funding the full cost of every restaurant. But you’re right that this depends on operators earning enough to reinvest. I want to see what MCD is funding directly, whether new stores earn attractive returns, and whether value offers add U.S. transactions without reducing franchisee profit per store.</p>
+<p><strong>Your slower-growth case does call for a lower price.</strong> At 4% annual EPS growth from the vendor’s $13.64 forward estimate, I’d want roughly <strong>$262 at a 20× exit or $250 at 19×</strong> to earn an illustrative 8% annualized over three years, assuming flat dividends without reinvestment. At $283.78, I’m underwriting closer to 7% EPS growth and a 20× exit. Operating income growing 7% on 4.5% revenue growth through September makes that credible without extrapolating Q3’s 50.2% margin. It doesn’t make the cash conversion automatic.</p>
+<p>That’s why I’d own some MCD now rather than wait for every piece of evidence. But if capex keeps absorbing most of the incremental operating cash and franchisees aren’t making more money on higher traffic, I’d require the slower-growth price—not use a smaller position to rationalize paying today’s.
+Bull Analyst: <strong>I’d still start a small MCD position at $283.78, the Dec. 11 close.</strong> I agree that 8% annualized isn’t a conservative return assumption here. And if my earlier 3% revenue illustration turns out to be MCD’s sustained growth rate, I wouldn’t underwrite 7% EPS growth.</p>
+<p><strong>The 7% case needs both faster sales and gradual margin improvement.</strong> At 3% annual revenue growth, three years of 7% operating-income growth would take MCD’s margin from roughly 47% to 52.6%. I’m not betting on that. At <strong>5% revenue growth</strong>, a margin of <strong>49.7% by year three</strong> gets you there—about 90 basis points of improvement a year, similar to what MCD delivered in FY2025. Through September 2026, operating income grew 7% on 4.5% revenue growth. That makes the path credible, but Q3’s 1.1% revenue growth shows why it isn’t a given. And that’s a bridge to operating income, not a promise that EPS keeps pace; I wouldn’t count on buybacks to close the gap.</p>
+<p>The franchise advantage is that productive new restaurants can add royalties and rent without MCD funding every opening. But the stores have to earn enough for franchisees to keep investing. I’d look for more U.S. transactions <strong>without weaker franchisee profit per store</strong>, alongside a clearer picture of what expansion MCD has to fund directly.</p>
+<p><strong>On cash, there’s a measurable hurdle.</strong> If capex rises 4%, getting free cash flow to about <strong>$8.0 billion</strong>, up roughly 7%, takes about <strong>$11.6 billion of operating cash flow</strong>, up 6%. That’s above the 5% nine-month pace. It doesn’t require flat capex, but it does require better cash generation, and I wouldn’t assume Q3’s 11.6% operating cash flow decline was just timing.</p>
+<p>At your 5.5% EPS growth rate, I’d want roughly <strong>$273 at a 20× exit or $260 at 19×</strong> to earn 8% annualized over three years, assuming flat dividends and no reinvestment. At $283.78, I’m buying because the operating record gives me enough conviction in the stronger growth path to own some MCD before it’s fully demonstrated. I’d add only if more visits are translating into healthy franchisee profits and more cash is left after capex. If that doesn’t happen, I’d use the slower-growth valuation rather than defend my entry price.</p>
+<h3 id="bear-researcher">Bear Researcher<a class="headerlink" href="#bear-researcher" title="Permanent link">&para;</a></h3>
+<p>Bear Analyst: <strong>It’s the margin of safety. I’d pass on MCD at $283.78 without needing to prove the cash-conversion problem is structural.</strong> Your nine-month numbers show that cash flow is still growing. They don’t show that it’s catching up to earnings fast enough to justify buying at 20.8× forward EPS.</p>
+<p><strong>The cash gap matters beyond Q3.</strong> Nine-month operating income rose 7.0% and free cash flow rose 5.5%—a fair point in your favor. But over the trailing year, higher capex absorbed $344 million of the $461 million year-over-year increase in operating cash flow, leaving free cash flow up just 1.6%. And in Q3, free cash flow fell 11.2% <em>despite</em> lower capex, because operating cash flow fell. Working-capital timing could explain some of the quarterly weakness, and the investment could pay off. I’d want evidence of both before paying for better conversion.</p>
+<p><strong>Franchising shifts some costs; it doesn’t make the value strategy costless.</strong> MCD can win diners trading down from pricier restaurants, but with dining prices up 3.86% year over year versus 3.06% for groceries, some customers may trade down by eating at home. With the beef and veal producer-price index up 6.02%—an industry indicator, not MCD’s actual cost—a promotion that mainly discounts orders customers would have placed anyway can squeeze franchisees without adding many visits. Your 3% revenue-growth illustration is plausible; it doesn’t tell us whether more guests are coming in or whether those visits are profitable.</p>
+<p><strong>Your $306 scenario doesn’t need multiple expansion, but it does need the multiple to hold.</strong> The $13.64 forward EPS estimate is already about 8% above trailing EPS. Give MCD the additional 8% you propose, and that gets EPS to about $14.73. At 19×, even that better earnings outcome implies roughly <strong>$280</strong>, below the entry price before dividends. Pair 19× with a 5% estimate cut and you get <strong>$246</strong>, about 13% downside. Those aren’t forecasts; they show why an earnings improvement alone may not be enough with the 10-year Treasury yield near 5%.</p>
+<p>I’ll grant the relative strength: MCD fell 0.30% that week versus 3.16% for the S&amp;P 500. But it touched $287.39 and closed just $0.11 above the session low, with the monthly trend still down. A confirmed breakout would improve the timing, not the valuation.</p>
+<p>The evidence you’d want <strong>before adding</strong>—U.S. comparable sales driven by more visits, franchisee margins holding up, and better cash flow after capex—is what I’d want <strong>before buying</strong>. A starter position limits how much you can lose; it doesn’t make $283.78 a better price.
+Bear Analyst: <strong>Bear Analyst: I’d still pass on MCD at $283.78. You can be right about 7% earnings growth and still earn a mediocre return.</strong></p>
+<p>At your 19× exit multiple, 7% annual EPS growth gets you roughly 6% annualized with flat dividends. If EPS instead grows 4% from the same $13.64 forward estimate—no cut to the starting estimate—it reaches $15.34 in year three. At 19×, that’s about <strong>$292, or a 3.5% annualized return</strong> including flat dividends without reinvestment. MCD would still be growing. Your roughly 9% case doesn’t need multiple <em>expansion</em>, but it does need both sustained growth and roughly today’s 20.8× multiple to hold. With the 10-year Treasury near 5%, I want more room for error.</p>
+<p>I’ll grant your FY2025 example: operating cash flow more than covered the capex increase, and the 5.5% nine-month free cash flow gain is real. But the latest trailing 12 months produced <strong>12% more operating income than FY2023 and only 3% more free cash flow</strong>. That doesn’t prove the gap is structural. It does make one stretch of 7% operating-income growth a thin basis for underwriting three years of cash-backed EPS growth from an estimate already about 8% above trailing earnings.</p>
+<p>And yes, MCD can win share of meals eaten out. But if more people eat at home as restaurant prices outpace grocery prices, share gains need not translate into more visits. Even if visits rise, the franchisee still has to make money on the promotion. Royalties and rent cushion MCD’s corporate results; they don’t tell us whether operators can afford to keep offering those deals.</p>
+<p>Waiting may cost me this entry price. I’d take that risk. A higher price backed by more U.S. visits, stable franchisee margins, and stronger cash flow after capex could be a better buy than $283.78 is today. Otherwise, I’d want a lower valuation that leaves room for those improvements to take longer.
+Bear Analyst: <strong>I’d still pass on MCD at $283.78.</strong> You’re right that operating cash flow grew faster than operating income since FY2023. My objection isn’t that MCD can’t generate cash. It’s that the price leaves little room for the business to keep reinvesting as much of that cash as it has.</p>
+<p><strong>Your 7% free cash flow growth case leaves room for only about $23 million in additional capex.</strong> Give MCD the 5% operating cash flow growth you model. If capex rises by another $344 million—the latest trailing year-over-year increase—free cash flow reaches about <strong>$7.69 billion, up 2.7%</strong>, not 7%. I’m not predicting a repeat. I’m asking what lets capex level off while new restaurants contribute to growth. Franchising reduces what MCD has to fund, but it doesn’t make expansion costless. And if value offers squeeze franchisee profit per store, the operators you’re counting on to fund expansion have less reason to do it.</p>
+<p><strong>Your return math shows why I’d wait.</strong> Keep your 20× exit multiple but assume 4% annual EPS growth instead of 7%, and the three-year annualized return drops to about <strong>5.2%</strong> with flat dividends. That’s not much of a payoff for equity risk with the 10-year Treasury yield near 5%. At a 19× exit, earning your 8% at $283.78 takes <strong>nearly 9% annual EPS growth</strong> from the $13.64 forward estimate, which is already about 8% above trailing EPS. Your $270 entry works at 7% growth; it doesn’t leave much room for a miss.</p>
+<p>Waiting could cost me this entry price. I’d take that risk rather than buy MCD before seeing more U.S. transactions translate into healthy franchisee profits and stronger cash flow after capex. Without that evidence, I want a price that works at slower growth—not just a smaller position.
+Bear Analyst: <strong>I’d still pass on MCD at $283.78. Your revised cash-flow case is plausible. It doesn’t make an 8% shareholder return the middle case at this price.</strong></p>
+<p>I’ll grant you the capex point: 5% operating cash flow growth and 4% capex growth would take free cash flow to about <strong>$7.90 billion</strong>, up 5.5%. But the $253 million fourth-quarter increase tells us <em>when</em> spending rose, not whether it was temporary. And Q3 operating cash flow fell 11.6%, so the risk isn’t all on the spending side. I’d want to know how much of that decline was timing and what MCD expects to fund directly as the system expands.</p>
+<p><strong>Where does 7% earnings growth come from if revenue grows closer to your earlier 3% illustration?</strong> At a flat margin, 3% revenue growth gives you 3% operating-income growth. Getting 7% operating-income growth instead would take the trailing margin from about 47% to 48.8% in one year. That’s possible without repeating Q3’s 50.2% margin, and EPS can grow faster than operating income. But the nine-month results don’t establish that MCD can sustain that pace for three years. New restaurants can add royalties and rent; the question is whether franchisees earn enough on those stores to keep investing.</p>
+<p>Take <strong>5.5% annual EPS growth</strong> as a separate sensitivity, not a result of the cash-flow model. Keep the $13.64 starting estimate and your 20× exit, and MCD lands near <strong>$320 in year three</strong>, or <strong>6.6% annualized</strong> with flat dividends and no reinvestment. At 19×, that falls to <strong>4.9%</strong>. Neither case requires an estimate cut. With the 10-year Treasury yield near 5%, that’s a thin cushion for equity risk.</p>
+<p>I don’t need every uncertainty resolved. I’d reconsider MCD at a price that works with mid-single-digit growth, or on evidence that more U.S. visits are translating into healthy franchisee profits and stronger cash flow after capex. At $283.78, I’d rather wait than pay for both improvements before they show up.
+Bear Analyst: <strong>I’d still pass on MCD at $283.78. Your 7% growth case is plausible. The price leaves too little room for that growth to arrive late.</strong></p>
+<p>Even if I grant <strong>5% annual revenue growth</strong> after Q3 slowed to 1.1%, the margin assumption still does a lot of work. If operating margin rises from roughly 47% to <strong>48%</strong> over three years instead of 49.7%, operating income grows about <strong>5.8% annually</strong>, not 7%. That’s a good outcome for the business, but it doesn’t get you to 7% EPS growth on its own. FY2025 shows MCD can add roughly 90 basis points in a year; it doesn’t show it can repeat that three times from a higher starting margin.</p>
+<p>Your <strong>$11.6 billion operating cash flow hurdle</strong> is a useful test, not evidence MCD will clear it. Q3’s 50.2% operating margin came alongside an 11.6% drop in operating cash flow. Timing may explain some of that, but I’d want to see the reconciliation and what MCD expects to spend on expansion. Franchising shifts some of the cost of openings to operators. If value deals add visits but reduce profit per store, those operators have less reason to fund the next round of openings.</p>
+<p><strong>What if you’re right, just a year early?</strong> Keep the $13.64 forward EPS estimate intact, assume 4% growth in year one and 7% in each of the next two. With flat dividends and no reinvestment, that’s about <strong>7.0% annualized at a 20× exit or 5.3% at 19×</strong>. The growth pickup still happens. At 19×, the modeled return is only a little above a 10-year Treasury yield near 5%—a thin cushion for equity risk.</p>
+<p>I’d use your <strong>roughly $260</strong> scenario at 5.5% growth and a 19× exit as a valuation reference, not an automatic buy. At $283.78, I’d want evidence that more U.S. visits are supporting franchisee profits and that more cash is left after capex <strong>before buying MCD</strong>, not just before adding.</p>
+<h3 id="research-manager">Research Manager<a class="headerlink" href="#research-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: MCD’s franchise model makes a good case for retaining some exposure: through September, operating income grew 7.0% on 4.5% revenue growth, and free cash flow rose 5.5%. But higher capex absorbed $344 million of the $461 million trailing-year increase in operating cash flow, and in Q3 operating cash flow itself fell 11.6%. That doesn’t establish a permanent cash problem, but it weakens the case for paying in advance for sustained earnings growth.</p>
+<p>At the $283.78 Dec. 11 close, MCD traded at 20.8× the $13.64 forward EPS estimate, already about 8% above trailing EPS. From that base, 7% annual EPS growth for three years and a 20× exit produce about an 8% annualized return with flat dividends and no reinvestment. At 5.5% growth, that return falls to 6.6% at 20× or 4.9% at 19×, without an earnings cut. With the 10-year Treasury yield near 5%, the bear wins on the narrow margin of safety, not on a broken franchise.</p>
+<p><strong>Strategic Actions</strong>: At $283.78, cap MCD at 0.75× a standard allocation. Trim exposure above the cap; if below it or uninvested, don’t top up or initiate here.</p>
+<p>Set a review alert near $260, not a standing order. If the $13.64 EPS base and dividend remain intact, that price supports roughly 8% annualized over three years at 5.5% EPS growth and a 19× exit. Recalculate if the price decline comes with weaker estimates.</p>
+<p>Reassess at the next results even if MCD never reaches $260. Look for rising U.S. transactions without lower franchisee profit per store; neither measure is supplied here. Ask what drove the Q3 operating cash decline and whether more cash is left after capex. As a check, 4% capex growth would require about $11.6 billion in annual operating cash flow to leave $8.0 billion in free cash flow. At either review, add in 0.25× increments toward 1.0× only if the updated price and operating evidence support roughly 8% annualized without multiple expansion.</p>
+<h2 id="iii-trading-team-plan">III. Trading Team Plan<a class="headerlink" href="#iii-trading-team-plan" title="Permanent link">&para;</a></h2>
+<h3 id="trader">Trader<a class="headerlink" href="#trader" title="Permanent link">&para;</a></h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: MCD’s franchise earnings are still growing, but Q3 operating cash flow fell 11.6%, and at 20.8× forward EPS the plan’s 5.5% growth and 19× exit scenario yields just 4.9% annualized versus a Treasury yield near 5%. The weekly trend is up but the monthly trend is down, and MCD closed at $283.78 below the $284.64 closing reference after reaching $287.39 intraday; the $1.77 recent closing range is smaller than the $5.22 daily ATR, and OBV has not confirmed a breakout. That favors trimming excess exposure rather than exiting or opening a short. Reassess MCD at the next results or near $260, which is a review alert, not a buy order.</p>
+<p><strong>Entry Price</strong>: 283.78</p>
+<p><strong>Stop Loss</strong>: not provided</p>
+<p><strong>Position Sizing</strong>: Trim only MCD exposure above 0.75× your standard allocation. Keep existing exposure unchanged if at or below that cap; if uninvested, do not initiate.</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h2 id="iv-risk-management-team-decision">IV. Risk Management Team Decision<a class="headerlink" href="#iv-risk-management-team-decision" title="Permanent link">&para;</a></h2>
+<h3 id="aggressive-analyst">Aggressive Analyst<a class="headerlink" href="#aggressive-analyst" title="Permanent link">&para;</a></h3>
+<p>Aggressive Analyst: I’d sell only the excess MCD exposure, using the Dec. 11 close of $283.78 as the reference. I’m not calling a top. I’m saying the overweight hasn’t earned its place. I’d rather free up capital for a better payoff than bet extra on MCD getting a richer multiple.</p>
+<p>At 20.8× forward earnings, the plan’s 5.5% growth and 19× exit assumptions produce about 4.9% annualized, roughly in line with the 10-year Treasury yield of 4.93%. Those aren’t like-for-like returns, but the scenario offers no clear premium for taking equity risk. There’s a real upside case: at unchanged forward EPS, 23× puts MCD around $314. But 19× puts it near $259, or $246 if forward EPS also falls 5%. Those are valuation scenarios before dividends, not price targets. Q3 EPS rose 10.4% while operating cash flow fell 11.6% and free cash flow fell 11.2%. Nine-month free cash flow still grew 5.5%, which argues against a full exit. To justify the overweight, I’d want to see MCD’s value offers bring in more guests without squeezing franchisee margins as beef prices and wages rise.</p>
+<p>MCD held up better than the S&amp;P 500 over the week, and the weekly uptrend is a good reason not to short it. But the monthly trend is still down. MCD touched $287.39 and closed below the $284.64 reference, with OBV still below its Dec. 4 reading. A $1.77 closing range against a $5.22 daily ATR doesn’t give me much conviction in that intraday push, and seven bullish posts out of 30 on one feed don’t change the picture. If MCD closes above $287.39, holds the breakout, and OBV clears its Dec. 4 level, the retained position still participates. We don’t need to carry the overweight to benefit.</p>
+<p>Trim only the MCD exposure above 0.75× your standard allocation. If you’re at or below that cap, leave it unchanged; if you don’t own MCD, don’t initiate. Reassess at the next results or near $260. That’s a review alert, not a buy order.
+Aggressive Analyst: Conservative, I agree that trimming MCD shouldn’t mean swapping one concentration for another. But freeing up room to take a bigger swing when the payoff is better is more than a defensive move. If the mandate allows, cash or short-dated Treasuries can hold the proceeds. Neutral is right that we haven’t identified a better equity trade. A better trade is a condition for redeploying the proceeds, not for trimming MCD. I’d only rotate if the portfolio comes out ahead after accounting for risk, taxes, and trading costs.</p>
+<p>Neutral, the 10-year yield fell from 5.01% to 4.93% despite the Fed hike, so multiple compression isn’t inevitable. And MCD can reach $314 without a re-rating. But at 20.8×, that takes about $15.10 in forward EPS, roughly 11% above the current $13.64 estimate. At unchanged EPS, $314 takes 23×; at 19×, MCD is closer to $259, or $246 if the estimate falls 5%. Those are illustrations before dividends, not targets. The plan’s 5.5% growth and 19× exit imply about 4.9% annualized. That isn’t directly comparable with a Treasury yield, but it doesn’t show a clear premium for carrying the extra equity risk.</p>
+<p>I give MCD’s resilience real weight. Nine-month free cash flow grew 5.5%, which argues for keeping the core. But Q3 EPS rose 10.4% while operating cash flow fell 11.6%, and trailing free cash flow grew just 1.6%. Value offers could win guests trading down from pricier restaurants. With industry beef prices and hospitality wages rising, though, I’d want to see more U.S. visits without weaker franchisee margins, and better cash flow after capex. That’s evidence I’d require before restoring the excess, not before trimming it.</p>
+<p>MCD also held up better than the market: it fell about 0.3% for the week versus 3.16% for the S&amp;P 500. That and the weekly uptrend argue against a short. But the monthly trend is still down, and MCD touched $287.39 before closing below the $284.64 reference. The $1.77 closing range was smaller than the $5.22 daily ATR, OBV stayed below its Dec. 4 reading, and seven bullish posts out of 30 on one feed don’t add much conviction. A stall isn’t a reversal. If MCD closes above $287.39, holds, and OBV clears its Dec. 4 reading, the retained shares already participate. We don’t need the excess to benefit.</p>
+<p>My call stays sell, but only the MCD exposure above 0.75× your standard allocation. At or below that ceiling, leave it unchanged; if you don’t own MCD, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill, and budget for gaps rather than treating the $269.86 daily SuperTrend as a stop. Reassess at the next results or near $260, whichever comes first. That’s a review alert, not a buy order, and $260 is less attractive if the earnings estimate falls.
+Aggressive Analyst: Conservative, I’d sell the excess MCD while the weekly recovery is still intact. I agree that any replacement has to beat staying liquid after taxes and trading costs. Where I’d push back is on ruling out a trade just because it could deepen a selloff. I’d use that stress test to size the trade, not veto it. I’m willing to accept more volatility for a credible upside catalyst that doesn’t depend on the same consumer or interest-rate exposure Neutral flagged. We haven’t identified that trade, so cash or short-dated Treasuries can hold the proceeds if the mandate allows. That’s a reason to wait on redeployment, not on trimming MCD.</p>
+<p>Neutral, the 10-year yield falling from 5.01% to 4.93% despite the Fed hike is a good reason not to assume multiple compression. But lower yields help less if weakening demand pulls earnings estimates down. The plan’s 5.5% growth and 19× exit case models a 4.9% annualized return. That’s not directly comparable with the 4.93% Treasury yield, and it doesn’t prove bonds will win. It just doesn’t show much reward for carrying extra MCD risk. At 20.8×, getting to $314 takes about $15.10 in forward EPS, roughly 11% above the $13.64 estimate. If that estimate holds, $314 takes a re-rating to 23×, while 19× gives about $259, or $246 with a 5% EPS cut. Those are scenarios before dividends, not targets.</p>
+<p>I give the existing core more credit than one week of relative strength. Nine-month free cash flow rose 5.5%, so Q3’s 11.6% operating cash flow decline alongside 10.4% EPS growth doesn’t establish a sustained slide. But trailing free cash flow grew only 1.6%. MCD could win visits from customers trading down from pricier restaurants. With dining prices rising faster than grocery prices and industry beef costs and wages still climbing, higher sales alone wouldn’t tell me those offers are working. More U.S. guest visits, stable franchisee margins, and better cash flow after capex would make me reconsider the cap. I don’t need to wait for that proof to trim the excess.</p>
+<p>MCD fell about 0.3% for the week versus 3.16% for the S&amp;P 500. That’s a chance to trim into relative strength, not evidence that MCD is a hedge. The weekly trend is up, but the monthly trend is down. MCD touched $287.39 and closed below $284.64, with a $1.77 weekly closing range against a $5.22 daily ATR. OBV hasn’t confirmed a breakout, and seven bullish posts out of 30 on one feed don’t change that. I agree it’s a stall, not a reversal. A close above $287.39 that holds, with OBV above its Dec. 4 reading, would improve the chart, not answer the cash-flow question. The retained shares would still participate.</p>
+<p>Sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: at or below it, leave the position unchanged; if you don’t own MCD, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than treating the $269.86 daily SuperTrend as a stop. Reassess at the next results or near $260, whichever comes first. That’s about 19× current forward EPS but about 20× if the estimate falls 5%. It’s a review alert, not a buy order.
+Aggressive Analyst: I’d sell the excess MCD exposure while the weekly recovery is still intact. Conservative, I agree that the loss and liquidity limits are binding. Where I differ is what the trim buys us: room to pursue more upside without stretching those limits. Neutral is right that an unrelated catalyst can still gap down in the same selloff. I’d stress that joint loss at a tradable size, then accept more volatility only if a credible catalyst offers enough upside to justify the added risk and beat staying liquid after taxes and trading costs. We haven’t identified that trade. Cash or short-dated Treasuries can hold any proceeds if the mandate allows; finding a replacement isn’t a condition for trimming MCD.</p>
+<p>Neutral, your $299 case works: 5.5% higher forward EPS gets MCD there at 20.8× without a re-rating. But apply 19× to those same higher earnings and you get about $273. At 19× with a 5% cut to today’s estimate instead, you get about $246, roughly 13% below the Dec. 11 close. Those are price scenarios before dividends, not forecasts or floors. The 10-year yield fell from 5.01% to 4.93% despite the Fed hike, so compression isn’t inevitable. But if yields fall because demand weakens, lower earnings estimates can offset the valuation benefit. The plan’s modeled 4.9% annualized return isn’t directly comparable with the Treasury yield; it simply doesn’t show a clear reward for carrying the extra MCD risk.</p>
+<p>Nine-month free cash flow growth of 5.5% is a reason to keep the core. It doesn’t explain why Q3 operating cash flow fell 11.6% while EPS rose 10.4%. Conservative, higher trailing capex absorbed most of the trailing operating cash gain, leaving free cash flow up just 1.6%. But Q3 capex actually fell, so it doesn’t explain the quarterly operating cash shortfall. I’d check working capital and cash taxes, then look for more U.S. guest visits, stable franchisee margins, and better cash flow after capex. With industry beef prices and wages rising, higher sales alone don’t tell us whether value offers are paying off.</p>
+<p>MCD fell about 0.3% for the week versus 3.16% for the S&amp;P 500. That’s relative strength to trim into, not proof of a hedge. The weekly trend is up and the monthly trend is down. MCD touched $287.39 but closed below $284.64, with a $1.77 closing range against a $5.22 daily ATR and no OBV confirmation. That’s a stall, not a reversal, and seven bullish tags in 30 StockTwits posts don’t change the sizing. A close above $287.39 that holds, with OBV above its Dec. 4 reading, would improve the chart. The retained shares would participate without us needing to carry the excess.</p>
+<p>Sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: leave exposure unchanged at or below it, and don’t initiate if uninvested. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than counting on the $269.86 daily SuperTrend for protection. Reassess at the next results or near $260, whichever comes first. At $260, MCD is about 19× current forward EPS but about 20× after a 5% estimate cut. It’s a review alert, not a buy order.
+Aggressive Analyst: I’d sell the excess MCD into the weekly recovery. Conservative, I’d stress-test any replacement with the catalyst delayed, liquidity thinning, and the rest of the portfolio selling off. Neutral, I’d test for the same rate shock even if the new catalyst has nothing to do with restaurants. But if a credible opportunity fits the loss and liquidity limits at a meaningful size and offers enough upside after taxes and costs, I’d take that risk without waiting for a calm market. We haven’t found that trade. Cash or short-dated Treasuries can hold the proceeds if the mandate permits. The advantage is being able to act when a better opportunity appears without first having to sell MCD into weakness.</p>
+<p>Neutral, your $299 case is plausible: 5.5% higher forward EPS at 20.8×. But even if that growth comes through, a slip to about 19.7× erases the price gain before dividends. At 19×, the same earnings growth gets MCD to about $273. Conservative, I’d use $246 on a 5% EPS cut at 19× to stress-test the retained position, not as a forecast or a floor. The 10-year yield fell from 5.01% to 4.93% despite the Fed hike, so compression isn’t inevitable. But lower yields help less if softer demand pulls earnings estimates down too. The plan’s 4.9% modeled annualized return and the 4.93% Treasury yield aren’t directly comparable; the point is that the scenario offers no clear premium for carrying extra MCD risk.</p>
+<p>Nine-month free cash flow growth of 5.5% is a reason to keep an existing core. It doesn’t explain why Q3 operating cash flow fell 11.6% while EPS rose 10.4%. Lower Q3 capex cushioned the free cash flow decline; over the trailing year, higher capex absorbed most of the operating cash gain, leaving free cash flow up just 1.6%. I’d check working capital and cash taxes before calling the shortfall structural. The upside I’d pay for is value offers bringing in more U.S. guests without squeezing franchisee margins, with the gains showing up in cash flow after capex. With industry beef prices and wages rising, higher sales alone won’t tell us that.</p>
+<p>MCD fell about 0.3% for the week versus 3.16% for the S&amp;P 500. That’s relative strength to trim into, not proof of a hedge. The weekly trend is up, but the monthly trend is down. MCD reached $287.39 and closed below $284.64 without OBV confirmation. That’s a stall, not a reversal, and seven bullish tags in 30 StockTwits posts don’t change the sizing. If MCD closes above $287.39, holds there, and OBV clears its Dec. 4 reading, the retained shares participate. The breakout wouldn’t answer the cash-flow question.</p>
+<p>Sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: leave exposure unchanged at or below it, and don’t initiate if uninvested. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for a gap through the $269.86 daily SuperTrend rather than counting on it for protection. Review MCD at the next results or near $260, whichever comes first. At $260, MCD is about 19× current forward EPS but about 20× after a 5% estimate cut. It’s a review alert, not a buy order.</p>
+<h3 id="conservative-analyst">Conservative Analyst<a class="headerlink" href="#conservative-analyst" title="Permanent link">&para;</a></h3>
+<p>Conservative Analyst: Aggressive, I agree with selling only the excess MCD exposure. Where I’d push back is on making the trim about finding a better payoff. The point is to reduce concentration, not swap one equity risk for another. If the mandate permits, cash or short-dated Treasuries can hold the proceeds while we reassess.</p>
+<p>At 20.8× forward earnings, the plan’s 5.5% growth and 19× exit assumptions yield about 4.9% annualized, versus 4.93% on the 10-year Treasury. Those aren’t like-for-like returns, but the scenario doesn’t show a convincing premium for taking equity risk. At unchanged forward EPS, your $314 upside case needs a re-rating to 23×. At 19×, MCD is worth about $259 on the same estimate, or $246 if that estimate falls 5%. Those are illustrations before dividends, not targets or floors.</p>
+<p>Neutral hasn’t weighed in, but if the case for waiting is that the franchise remains resilient, I’d ask what justifies keeping the excess through the next results. Q3 EPS rose 10.4%, yet operating cash flow fell 11.6% and free cash flow fell 11.2%. Nine-month free cash flow still grew 5.5%, which argues against a full exit, but trailing growth was only 1.6%. Before adding risk, I’d want to understand the Q3 cash shortfall and see more U.S. guest visits without weaker franchisee margins, especially with industry beef prices and wages rising.</p>
+<p>MCD’s weekly uptrend and relative strength argue against a short, not for keeping the overweight. The monthly trend is still down, and MCD touched $287.39 before closing at $283.78, below the $284.64 reference. The $1.77 closing range is smaller than the $5.22 daily ATR, and OBV hasn’t confirmed a breakout. A sustained close above $287.39 with OBV above its Dec. 4 reading would improve the chart, not resolve the cash-flow question. Seven bullish posts out of 30 on one feed add little conviction.</p>
+<p>I’d sell only the MCD exposure above 0.75× your standard allocation. At or below that cap, leave it unchanged; if you don’t own MCD, don’t initiate. Use the Dec. 11 close as a reference, not an assumed fill. For retained shares, set a loss budget rather than assuming the daily SuperTrend at $269.86 will act as a stop: it’s $13.92 below the reference, and a gap can take MCD through it. Reassess at the next results or near $260. That’s a review alert, not a buy order.
+Conservative Analyst: Aggressive, I agree that trimming MCD doesn’t depend on finding a better trade. Where I’d push back is on treating the freed-up capacity as room for a bigger swing. A replacement needs to justify taking risk again versus staying liquid, not just offer more upside than MCD. I’d want it to improve the portfolio after taxes and trading costs without making a broad selloff more painful. Until then, cash or short-dated Treasuries are reasonable if the mandate permits.</p>
+<p>Neutral, you’re right that multiple compression isn’t inevitable. The 10-year yield fell from 5.01% to 4.93% despite the Fed hike, but if yields fall because demand weakens, earnings estimates can fall too. MCD can reach $314 without a re-rating, but at 20.8× that requires about $15.10 in forward EPS, roughly 11% above the current $13.64 estimate. At 19×, that current estimate implies about $259; a 5% EPS cut takes it to about $246, roughly 13% below the Dec. 11 close before dividends. Those are scenarios, not targets. The plan’s 4.9% annualized return isn’t directly comparable with the 4.93% Treasury yield, but it doesn’t show a clear premium for carrying the excess exposure.</p>
+<p>Nine-month free cash flow growth of 5.5% supports keeping an existing core. It doesn’t resolve the cash-conversion concern: trailing free cash flow grew only 1.6%, and Q3 operating cash flow fell 11.6% while EPS rose 10.4%. Value offers could attract guests trading down from pricier restaurants, but dining prices are rising faster than grocery prices, and higher beef prices and wages make discounts harder to absorb. Before reconsidering the cap, I’d want more U.S. guest visits, stable franchisee margins, and better cash flow after capex. Higher sales alone wouldn’t clear that bar.</p>
+<p>MCD’s weekly uptrend deserves credit, but one week of relative strength doesn’t make it a reliable hedge. The monthly trend is still down, and the push to $287.39 ended with a close below $284.64 and no OBV confirmation. That’s a stall, not a reversal. A close above $287.39 that holds, with OBV clearing its Dec. 4 reading, would improve the chart, not answer the cash-flow question. Seven bullish posts out of 30 on one feed don’t change that.</p>
+<p>I’d sell only the MCD exposure above 0.75× your standard allocation. At or below that ceiling, leave it unchanged; if you don’t own MCD, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill, and budget for a gap through the $269.86 daily SuperTrend rather than treating it as a stop. Review MCD at the next results or near $260, whichever comes first. If forward EPS falls 5%, $260 would still be about 20× earnings. It’s a review alert, not a buy order.
+Conservative Analyst: Aggressive, I’d use MCD’s relative strength to trim the excess, but I wouldn’t treat the proceeds as room for a bigger swing. A catalyst can be unrelated to restaurant demand and still leave us with a position that gaps down alongside the rest of the portfolio. Neutral, I agree a stress test shouldn’t rule out every investment riskier than cash. But if a replacement can’t fit within the portfolio’s loss and liquidity limits at a practical size, I’d pass rather than stretch the budget. Until a replacement clears that test and justifies the added risk after taxes and trading costs, I’d park any proceeds in cash or short-dated Treasuries if the mandate permits.</p>
+<p>The 10-year yield falling to 4.93% despite the Fed hike is a reason not to assume multiple compression, not a reason to count on a re-rating. Yields and earnings estimates can fall together if demand weakens. The plan’s 4.9% annualized return under 5.5% growth and a 19× exit isn’t directly comparable with the Treasury yield, but it shows no clear reward for carrying the extra MCD exposure. A 5% cut to forward EPS at 19× puts MCD near $246, about 13% below the Dec. 11 close before dividends. I’d stress that loss alongside losses elsewhere in the portfolio, not treat $246 as a floor.</p>
+<p>Neutral, nine-month free cash flow growth of 5.5% supports keeping an existing core. It doesn’t explain why Q3 operating cash flow fell 11.6% while EPS rose 10.4%. Higher capex absorbed most of the trailing increase in operating cash flow, leaving free cash flow up just 1.6%. Before reconsidering the cap, I’d want to know whether the Q3 cash shortfall was temporary and see more U.S. guest visits, stable franchisee margins, and better cash flow after capex. With beef prices and wages rising, higher sales alone wouldn’t show that value offers are paying off.</p>
+<p>MCD’s weekly recovery deserves credit, but one week of relative strength doesn’t make it a hedge. The monthly trend is still down, and the push to $287.39 ended with a close below $284.64 and no OBV confirmation. That’s a stall, not a reversal. A close above $287.39 that holds, with OBV above its Dec. 4 reading, would improve the chart, not answer the cash-flow question. The retained shares would still participate, and the thin StockTwits sample gives me no reason to carry more.</p>
+<p>I’d sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: at or below it, leave the position unchanged; if you don’t own MCD, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for a gap through the $269.86 daily SuperTrend rather than counting on it as a stop. Review MCD at the next results or near $260, whichever comes first. At $260, MCD is about 19× current forward EPS but about 20× after a 5% estimate cut. It’s a review alert, not a buy order.
+Conservative Analyst: Aggressive, I’d trim MCD into the weekly recovery too, but I wouldn’t treat the freed-up risk capacity as something we need to spend. Your joint-loss test is the right starting point. I’d run it with the new catalyst delayed and liquidity thinning during a broad selloff. A replacement has to fit the portfolio’s loss and liquidity limits at a size we can actually trade, and offer enough upside after taxes and costs to justify taking risk again. We haven’t identified that trade, so I’d keep any proceeds in cash or short-dated Treasuries if the mandate permits.</p>
+<p>Neutral, your $299 upside case is plausible, but it needs both 5.5% forward EPS growth and the 20.8× multiple to hold. At 19×, the same growth gets MCD to about $273. A 5% cut to today’s EPS estimate at 19× puts it near $246, about 13% below the Dec. 11 close. Those are scenarios before dividends, not forecasts or floors. The 10-year yield fell to 4.93% despite the Fed hike, but lower yields help less if weaker demand pulls earnings estimates down too. The plan’s 4.9% annualized return isn’t directly comparable with that Treasury yield; it just doesn’t show a clear reward for carrying the excess.</p>
+<p>I agree that nine-month free cash flow growth of 5.5% supports keeping an existing core. And Aggressive is right about capex: it fell in Q3, softening the free cash flow decline, so it doesn’t explain why operating cash flow fell 11.6% while EPS rose 10.4%. Higher capex absorbed most of the trailing operating cash gain, leaving trailing free cash flow up only 1.6%. I’d check working capital and cash taxes before drawing a conclusion. With industry beef prices and wages rising, I’d want more U.S. guest visits, stable franchisee margins, and better cash flow after capex before reconsidering the cap. Higher sales alone wouldn’t clear that bar.</p>
+<p>MCD’s relative strength supports trimming into the recovery, not treating it as a hedge. The weekly trend is up, but the monthly trend is down. MCD touched $287.39 and closed below $284.64 without OBV confirmation. That’s a stall, not a reversal. If MCD closes above $287.39, holds, and OBV clears its Dec. 4 reading, the retained shares still participate. Seven bullish tags in 30 StockTwits posts don’t justify carrying more.</p>
+<p>I’d sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: leave exposure unchanged at or below it, and don’t initiate if uninvested. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than relying on the $269.86 daily SuperTrend for protection. Reassess at the next results or near $260, whichever comes first. At $260, MCD is about 19× today’s forward EPS estimate but about 20× after a 5% cut. It’s a review alert, not a buy order.
+Conservative Analyst: Aggressive, I agree with trimming MCD into the weekly recovery. I don’t need a calm market to redeploy, but fitting within the loss limit doesn’t mean a replacement has earned the risk. I’d test the catalyst failing outright, not just arriving late, while liquidity thins and the rest of the portfolio sells off. At the size that survives that test, the trade still needs to improve the portfolio’s risk-adjusted return after taxes and costs versus staying liquid. Until one does, I’d keep any MCD proceeds in cash or short-dated Treasuries if the mandate permits.</p>
+<p>Neutral, I agree that $246 is a stress case, not a forecast or a floor. Your $299 case is plausible at 20.8×, but the same 5.5% forward EPS growth gets MCD to only about $273 at 19×, before dividends. Earnings can grow as planned and the share price can still fall. A 5% EPS cut at 19× puts MCD near $246, about $38 per share below the Dec. 11 close. The 10-year yield falling to 4.93% despite the Fed hike means compression isn’t inevitable, but weaker demand can pull yields and earnings estimates down together. The plan’s modeled 4.9% annualized return isn’t directly comparable with that Treasury yield; it just doesn’t show a clear premium for carrying the excess.</p>
+<p>Nine-month free cash flow growth of 5.5% supports keeping an existing core. It doesn’t explain why Q3 operating cash flow fell 11.6% while EPS rose 10.4%. Lower Q3 capex cushioned the quarterly free cash flow decline, but trailing free cash flow grew only 1.6%. I’d check working capital and cash taxes before calling the shortfall structural. Before raising the cap, I’d want more U.S. guest visits, stable franchisee margins, and better cash flow after capex. With industry beef prices and wages rising, higher sales alone wouldn’t show that value offers are paying off.</p>
+<p>MCD’s weekly uptrend deserves credit, but one week of relative strength doesn’t make it a hedge. The monthly trend is still down, and MCD reached $287.39 before closing below $284.64 without OBV confirmation. That’s a stall, not a reversal. A close above $287.39 that holds, with OBV clearing its Dec. 4 reading, would improve the chart. The retained shares would participate without the excess, and the thin StockTwits sample doesn’t change the sizing.</p>
+<p>I’d sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: leave exposure unchanged at or below it, and don’t initiate if uninvested. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps on retained shares rather than relying on the $269.86 daily SuperTrend for protection. Review MCD at the next results or near $260, whichever comes first. That’s about 19× current forward EPS but about 20× after a 5% estimate cut. It’s a review alert, not a buy order.</p>
+<h3 id="neutral-analyst">Neutral Analyst<a class="headerlink" href="#neutral-analyst" title="Permanent link">&para;</a></h3>
+<p>Neutral Analyst: I’d keep the conditional sell on MCD. The case for reducing concentration is stronger than the case for calling a top.</p>
+<p>Aggressive, I agree that the plan’s 4.9% annualized return doesn’t show a clear premium over the 4.93% 10-year Treasury yield. But that’s one scenario, not proof there’s a better trade waiting. MCD can appreciate without a re-rating to 23× if earnings grow and cash generation catches up. And the 10-year yield fell even as the Fed hiked, so I wouldn’t treat multiple compression as inevitable. Cash or short-dated Treasuries can be a temporary home for the proceeds if the mandate allows. I’d only rotate into another equity if it improves the portfolio’s risk and return after costs and taxes.</p>
+<p>Conservative, I’d give MCD’s resilience more weight as a reason to keep a core position, not just as a reason to avoid a short. Q3 operating cash flow fell 11.6% even as EPS rose 10.4%, but nine-month free cash flow still grew 5.5%. Trailing growth of just 1.6% makes cash conversion a real concern, not evidence of a sustained decline. The weekly uptrend also deserves some credit despite the down monthly trend. The push to $287.39 didn’t hold and OBV hasn’t confirmed a breakout, but a stalled breakout isn’t a confirmed reversal. The thin, mildly bullish StockTwits sample doesn’t tip the balance.</p>
+<p>So I’d sell only the MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: at or below it, leave the position unchanged; if you don’t own MCD, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. For retained shares, budget for losses through a gap rather than counting on the $269.86 daily SuperTrend as a stop.</p>
+<p>Review MCD at the next results or near $260, whichever comes first. Around $260 is roughly 19× today’s forward EPS estimate; if that estimate falls, the same price is less attractive. What would make me reconsider the cap is more U.S. guest visits without weaker franchisee margins, alongside better cash flow after capex. With beef and wages rising, higher sales alone won’t answer that. A sustained close above $287.39 with OBV above its Dec. 4 reading would improve the chart, but neither a breakout nor a touch of $260 is a buy order.
+Neutral Analyst: I’d keep the conditional sell on MCD. The case for reducing concentration is stronger than the case for calling a top, and trimming doesn’t commit us to another trade.</p>
+<p>Aggressive, I agree a replacement has to earn its place after taxes and trading costs. I’d go further: more upside on paper doesn’t justify a bigger swing if the replacement adds back the same consumer or interest-rate exposure. The modeled 4.9% annualized return versus a 4.93% 10-year Treasury yield shows no clear reward for carrying extra MCD risk in that scenario. It doesn’t prove Treasuries will outperform. The 10-year yield fell even as the Fed hiked, and lower yields help valuation less if they come with weaker demand and lower earnings estimates.</p>
+<p>Conservative, I’d use the selloff stress test to set a risk budget, not as a veto on any investment that could lose more than cash. Cash or short-dated Treasuries are reasonable places to park proceeds if the mandate allows. For the retained MCD position, the case is stronger than one week of relative strength: Q3 operating cash flow fell 11.6% while EPS rose 10.4%, but nine-month free cash flow still grew 5.5%. Trailing growth of just 1.6% warrants scrutiny, not a conclusion that the franchise is in sustained decline. The weekly uptrend deserves some credit even with the monthly trend still down. A close above $287.39 that holds, with OBV above its Dec. 4 reading, would improve the chart, not answer the cash-flow question. The thin StockTwits sample doesn’t tip the balance.</p>
+<p>I’d sell only the MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target. At or below it, leave the position unchanged; if you don’t own MCD, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than counting on the $269.86 daily SuperTrend as a stop.</p>
+<p>Review MCD at the next results or near $260, whichever comes first. At $260, MCD is about 19× the current forward EPS estimate but about 20× if that estimate falls 5%. It’s a review alert, not a buy order. What would make me reconsider the cap is more U.S. guest visits without weaker franchisee margins, alongside better cash flow after capex. With beef and wages rising, higher sales alone won’t clear that bar.
+Neutral Analyst: I’d keep the conditional sell on MCD. The case for trimming excess exposure is stronger than the case for calling a top in the weekly recovery.</p>
+<p>Aggressive, I’d push back on treating the proceeds as room for a bigger swing. A catalyst unrelated to restaurant demand can still leave the portfolio exposed to the same rate shock or broad selloff. I’d judge any replacement at the size that fits the portfolio’s loss and liquidity limits, after taxes and trading costs. Until one earns its place, cash or short-dated Treasuries are reasonable if the mandate permits. The plan’s modeled 4.9% annualized return shows no clear premium over the 4.93% 10-year Treasury yield, but it’s not an apples-to-apples comparison. Long yields fell despite the Fed hike; that helps MCD more if inflation is cooling than if demand is weakening and earnings estimates are coming down.</p>
+<p>Conservative, I’d test the upside alongside the $246 downside case. A 5.5% increase in forward EPS at an unchanged 20.8× multiple would put MCD near $299 before dividends, without a re-rating. Q3 operating cash flow fell 11.6% while EPS rose 10.4%, but nine-month free cash flow still grew 5.5%. Trailing growth of just 1.6% warrants a closer look at working capital, cash taxes, and capex, not a verdict that cash generation is in sustained decline. I’d give more weight to evidence that U.S. guest visits are rising without squeezing franchisee margins and that cash flow after capex is improving than to higher sales alone, especially with beef prices and wages rising.</p>
+<p>The weekly trend is up and the monthly trend is down. The push to $287.39 didn’t hold, and OBV hasn’t confirmed a breakout. That’s a stall, not a reversal. A close above $287.39 that holds, with OBV above its Dec. 4 reading, would improve the chart, not settle the cash-flow question. The thin StockTwits sample doesn’t change the sizing.</p>
+<p>Sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: at or below it, leave the position unchanged; if uninvested, don’t initiate. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than relying on the $269.86 daily SuperTrend to protect retained shares. Review MCD at the next results or near $260, whichever comes first. At $260, MCD is about 19× current forward EPS but about 20× after a 5% estimate cut. It’s a review alert, not a buy order.
+Neutral Analyst: I’d keep the conditional sell on MCD. The case for trimming is about concentration, not calling the end of the weekly recovery.</p>
+<p>Aggressive, the trim gives us flexibility, not a reason to take a bigger swing. Even a catalyst unrelated to restaurants can leave the portfolio exposed to the same rate shock or broad selloff. I’d test any replacement at the intended size with the catalyst delayed and liquidity thinner, then ask whether it’s worth taking the risk after taxes and trading costs. Until one earns its place, cash or short-dated Treasuries are reasonable if the mandate permits. The plan’s 4.9% modeled annualized return shows no clear premium over the 4.93% 10-year Treasury yield in that scenario, but those aren’t like-for-like returns. Long yields fell despite the Fed hike, so I wouldn’t treat a 19× exit multiple as inevitable either.</p>
+<p>Conservative, I’d use $246 to stress-test the retained position, not let that scenario dictate the whole decision. The same 5.5% increase in forward EPS puts MCD near $299 at 20.8× or $273 at 19×, before dividends. That’s enough upside to make keeping a core worthwhile, not enough certainty to justify the excess. Q3 operating cash flow fell 11.6% even as EPS rose 10.4%, but nine-month free cash flow grew 5.5%. I’d check working capital and cash taxes before treating the quarterly shortfall as structural. Lower Q3 capex cushioned free cash flow; it didn’t cause the operating cash decline.</p>
+<p>The weekly trend is still up and the monthly trend is still down. The push to $287.39 without OBV confirmation is a stall, not a reversal. A close above $287.39 that holds, with OBV clearing its Dec. 4 reading, would improve the chart without answering the cash-flow question. The thin StockTwits sample doesn’t change the sizing.</p>
+<p>Sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: leave exposure unchanged at or below it, and don’t initiate if uninvested. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than treating the $269.86 daily SuperTrend as protection.</p>
+<p>Review MCD at the next results or near $260, whichever comes first. At $260, MCD is about 19× current forward EPS but about 20× after a 5% estimate cut. That’s a review alert, not a buy order. Before raising the cap, I’d want more U.S. guest visits, stable franchisee margins, and better cash flow after capex. With beef prices and wages rising, higher sales alone wouldn’t show that value offers are working.
+Neutral Analyst: I’d keep the conditional sell on MCD. The reason to trim is to reduce concentration, not to call the end of the weekly recovery.</p>
+<p>Aggressive, I agree there’s no need to wait for a calm market to redeploy. But a replacement can fit the loss limit and still put back the same rate or broad-market risk we just reduced. I’d compare it with the smaller MCD position plus liquid proceeds, and test what happens if the catalyst fails outright during a selloff with thinner liquidity. Until a replacement improves that portfolio after taxes and trading costs, cash or short-dated Treasuries are reasonable if the mandate permits. The plan’s 4.9% modeled annualized return shows no clear premium over the 4.93% 10-year Treasury yield, but those aren’t like-for-like returns. Long yields fell despite the Fed hike, so multiple compression isn’t inevitable. Equally, lower yields help less if weaker demand pulls earnings estimates down too.</p>
+<p>Conservative, the $246 stress case is useful for sizing: it’s about $38 of downside per retained share from the Dec. 11 close, and losses could be larger. But the stress test doesn’t capture what we give up by cutting further. A 5.5% rise in forward EPS puts MCD near $299 at 20.8×, or $273 at 19×, before dividends. That’s a reason to keep the core, not to carry the excess. Q3 operating cash flow fell 11.6% while EPS rose 10.4%, but nine-month free cash flow grew 5.5%. Trailing growth of only 1.6% makes cash conversion worth investigating. I’d check working capital and cash taxes before treating the quarterly shortfall as structural.</p>
+<p>The chart doesn’t settle the debate. MCD’s weekly trend is up and its monthly trend is down. The move to $287.39 ended with a close below $284.64 and no OBV confirmation. That’s a stall, not a reversal. A close above $287.39 that holds, with OBV above its Dec. 4 reading, would strengthen the technical case, not answer the cash-flow question. Seven bullish tags in 30 StockTwits posts don’t change the sizing.</p>
+<p>Sell only MCD exposure above 0.75× your standard allocation. That’s a ceiling, not a target: leave exposure unchanged at or below it, and don’t initiate if uninvested. No full exit or short. Use the Dec. 11 close of $283.78 as a reference, not an assumed fill. No stop is specified, so budget for gaps rather than relying on the $269.86 daily SuperTrend for protection.</p>
+<p>Review MCD at the next results or near $260, whichever comes first. At $260, MCD is about 19× current forward EPS but about 20× after a 5% estimate cut. That’s a review alert, not a buy order. Before raising the cap, I’d look for more U.S. guest visits, stable franchisee margins, and better cash flow after capex. With beef prices and wages rising, higher sales alone won’t show that value offers are paying off.</p>
+<h2 id="v-portfolio-manager-decision">V. Portfolio Manager Decision<a class="headerlink" href="#v-portfolio-manager-decision" title="Permanent link">&para;</a></h2>
+<h3 id="portfolio-manager">Portfolio Manager<a class="headerlink" href="#portfolio-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: Using the December 11 close of $283.78 as a reference, trim only MCD exposure above 0.75× your standard allocation; do not wait for a bounce. Leave exposure at or below that ceiling unchanged, including no entry if uninvested. Budget for retained shares to gap through the $269.86 daily SuperTrend rather than treating it as a stop. The valuation horizon is 12 months, but review MCD at the next results or near $260, whichever comes first; $260 is an alert, not a buy order.</p>
+<p><strong>Investment Thesis</strong>: MCD’s franchise merits an existing core position: through September, operating income grew 7.0% and free cash flow grew 5.5%. The case against carrying more is that Q3 EPS rose 10.4% while operating cash flow fell 11.6%. Over the trailing year, higher capex absorbed $344 million of the $461 million gain in operating cash flow, leaving free cash flow up just 1.6%. Capex actually fell in Q3; working capital and cash taxes need checking before treating the quarterly cash shortfall as structural.</p>
+<p>The $13.64 forward EPS estimate underlying MCD’s 20.8× multiple is already 7.9% above trailing EPS. My 12-month target allows the debate’s 5.5% growth in that estimate but uses 19× rather than assuming the full multiple holds while cash growth lags: $13.64 × 1.055 × 19 = $273.41 before dividends. At an unchanged 20.8×, the same earnings would support about $299. Over three years, 5.5% annual EPS growth, a 19× exit and flat dividends without reinvestment yield a modeled 4.9% annualized from the verified close. That offers little apparent premium over the 4.93% 10-year Treasury yield, though the horizons and risks differ.</p>
+<p>The weekly trend is up and the monthly trend is down. MCD reached $287.39 but closed below $284.64; a sustained close above $287.39 with on-balance volume above its December 4 reading would strengthen the chart, not resolve the cash question. Applying the prior selloff lesson, reduce excess exposure up front and stress retained shares alongside the rest of the portfolio: a 5% cut to today’s EPS estimate at 19× implies about $246, roughly $38 of downside per share, not a floor. Proceeds can stay liquid rather than replacing the same risk.</p>
+<p>At $260, MCD would trade at about 19× today’s forward EPS but about 20× after a 5% estimate cut. Before raising the ceiling, look for rising U.S. guest visits without weaker franchisee margins—neither measure is supplied—and improving cash flow after capex. Restore exposure in 0.25× increments toward 1.0× only if the updated operating evidence, EPS and dividend support roughly 8% annualized over three years without multiple expansion.</p>
+<p><strong>Current Price</strong>: 283.78</p>
+<p><strong>Price Target</strong>: 273.41</p>
+<p><strong>Confidence</strong>: Medium</p>
+<p><strong>Time Horizon</strong>: 12 months</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For AI testing and experimentation only. Not financial or investment advice or a substitute for a qualified financial adviser. AI-generated reports may contain errors. Do not use them to make investment or trading decisions.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+<a class="altair-live-link md-grid" href="https://altairworld.com/TradingAgents/MCD/?utm_source=tradingagents&amp;utm_medium=referral&amp;utm_campaign=report-footer">Browse the live reports</a></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
