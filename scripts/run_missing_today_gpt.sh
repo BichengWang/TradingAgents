@@ -14,7 +14,7 @@
 # OPENAI_API_KEY (which may also come from the project's .env).
 # TRADINGAGENTS_MODE defaults to proxy; TRADINGAGENTS_GPT_MODE overrides it.
 # TRADINGAGENTS_LLM_RPM controls per-worker request pacing.
-# Proxy runs default to two concurrent tickers sharing the same quota.
+# Proxy runs default to twenty concurrent tickers sharing the same quota.
 # Logs default to /tmp/ta_runlogs/gpt/<DATE>/<MODEL>/; TA_LOGDIR overrides this.
 
 # Parse the complete body before running; edits during a batch must not shift
@@ -74,8 +74,12 @@ proxy_preflight() {
     echo "Direct OpenAI API selected; proxy preflight does not apply."
   fi
 }
-DEEP_MODEL="${TRADINGAGENTS_DEEP_MODEL:-gpt-6.2-astra}"
+DEEP_MODEL="${TRADINGAGENTS_DEEP_MODEL:-gpt-6.3-astra}"
 QUICK_MODEL="${TRADINGAGENTS_QUICK_MODEL:-gpt-6.2-sol}"
+# `max` reasoning counts against max_tokens: a small .env cap (e.g. 8192) lets
+# reasoning consume the budget and return an empty answer (stop reason: length).
+# An empty export keeps .env from filling it, so the SDK uses the model maximum.
+export TRADINGAGENTS_MAX_TOKENS="${TRADINGAGENTS_MAX_TOKENS-}"
 REASONING_EFFORT="${TRADINGAGENTS_OPENAI_REASONING_EFFORT:-max}"
 ANALYSTS="${TRADINGAGENTS_ANALYSTS:-market,social,news,fundamentals}"
 DEPTH="${TRADINGAGENTS_DEPTH:-5}"
@@ -89,7 +93,7 @@ model_slug() {
 MODEL_SLUG="$(model_slug "$DEEP_MODEL")"
 REPORT_GLOB="${DATE_SLUG}_${MODEL_SLUG}_*"
 if [ "$MODE" = proxy ]; then
-  CONCURRENCY="${CONCURRENCY:-2}"
+  CONCURRENCY="${CONCURRENCY:-20}"
   # The proxy can forward a Retry-After longer than the usual five-minute cap.
   export TRADINGAGENTS_RATE_LIMIT_MAX_WAIT="${TRADINGAGENTS_RATE_LIMIT_MAX_WAIT:-600}"
 else

@@ -6,7 +6,7 @@
 #   TRADINGAGENTS_MODE=direct bash scripts/run_missing_today_gemini.sh
 # --check-only verifies model access with a small Gemini request.
 # TODO: gemini 4 not work yet, use cmd following:
-#  TRADINGAGENTS_DEEP_MODEL=gemini-4-hydrogen-xhigh TRADINGAGENTS_QUICK_MODEL=gemini-4-hydrogen-xhigh GOOGLE_API_KEY={YOUR_API_KEY} TRADINGAGENTS_GEMINI_MODE=direct \
+#  TRADINGAGENTS_DEEP_MODEL=gemini-4-neon-xhigh TRADINGAGENTS_QUICK_MODEL=gemini-4-hydrogen-xhigh GOOGLE_API_KEY={YOUR_API_KEY} TRADINGAGENTS_GEMINI_MODE=direct \
 #   bash scripts/run_missing_today_gemini.sh
 
 # Parse the complete body before running; edits during a batch must not shift
@@ -33,11 +33,11 @@ case "$MODE" in
   proxy)
     BACKEND_URL="${TRADINGAGENTS_LLM_BACKEND_URL:-http://127.0.0.1:8317}"
     DEFAULT_CONCURRENCY=2  # Proxy workers share the upstream model quota.
-    DEFAULT_MODEL="gemini-4-argon" ;;
+    DEFAULT_MODEL="gemini-4-neon" ;;
   direct)
     BACKEND_URL="${TRADINGAGENTS_LLM_BACKEND_URL:-https://generativelanguage.googleapis.com}"
     DEFAULT_CONCURRENCY=10
-    DEFAULT_MODEL="gemini-4-argon" ;;
+    DEFAULT_MODEL="gemini-4-neon" ;;
   *) echo "TRADINGAGENTS_GEMINI_MODE/TRADINGAGENTS_MODE must be proxy or direct" >&2; exit 1 ;;
 esac
 PYTHON="${TRADINGAGENTS_PYTHON:-$ROOT/.venv/bin/python}"

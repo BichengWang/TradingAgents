@@ -160,7 +160,7 @@ def test_mode_default_model(tmp_path, mode):
         env=env, capture_output=True, text=True, timeout=10,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert capture.read_text().splitlines()[-1] == "gemini-4-argon"
+    assert capture.read_text().splitlines()[-1] == "gemini-4-neon"
 
 
 def test_probe_reports_exhausted_quota(monkeypatch):

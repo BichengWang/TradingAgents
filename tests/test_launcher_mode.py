@@ -176,8 +176,8 @@ def test_claude_workers_receive_output_budget(run_worker, token_budget, effort):
 
 
 @pytest.mark.parametrize("mode,settings,concurrency,wait", [
-    ("proxy", {}, 2, "600"),
-    ("direct", {}, 20, "unset"),
+    ("proxy", {}, 20, "600"),
+    ("direct", {}, 100, "unset"),
     ("proxy", {"CONCURRENCY": "4", "TRADINGAGENTS_RATE_LIMIT_MAX_WAIT": "75",
                "TRADINGAGENTS_MAX_TOKENS": "8192"}, 4, "75"),
 ])
@@ -185,7 +185,9 @@ def test_gpt_worker_limits(run_worker, mode, settings, concurrency, wait):
     stdout, (cap, max_wait), _ = run_worker("gpt", mode, settings)
     assert f"concurrency={concurrency}\n" in stdout
     assert max_wait == wait
-    assert cap == settings.get("TRADINGAGENTS_MAX_TOKENS", "unset")
+    # The launcher clears an unset budget so a small .env cap cannot starve
+    # reasoning; an explicit budget still reaches the worker.
+    assert cap == settings.get("TRADINGAGENTS_MAX_TOKENS", "")
 
 
 def test_direct_anthropic_probe_surfaces_usage_limit(monkeypatch):
