@@ -39,15 +39,15 @@ DAYS = [dt.date(2026, 12, 14) + dt.timedelta(days=n) for n in range(14)] + [
 @pytest.mark.parametrize("day", DAYS, ids=str)
 @pytest.mark.parametrize("gnu", [False, pytest.param(True, marks=pytest.mark.skipif(not GDATE, reason="no gdate"))],
                          ids=("system-date", "gnu-date"))
-def test_sunday_runs_every_group_other_days_only_index(day, gnu, tmp_path):
+def test_saturday_runs_every_group_other_days_only_index(day, gnu, tmp_path):
     every, index, default = tickers_for(day.isoformat(), tmp_path if gnu else None)
-    assert default == (every if day.isoweekday() == 7 else index)
+    assert default == (every if day.isoweekday() == 6 else index)
 
 
 def test_unset_date_uses_today():
     before = dt.date.today()
     every, index, default = tickers_for(None)
-    assert default in [every if d.isoweekday() == 7 else index for d in (before, dt.date.today())]
+    assert default in [every if d.isoweekday() == 6 else index for d in (before, dt.date.today())]
 
 
 def test_unparseable_date_runs_only_index():
