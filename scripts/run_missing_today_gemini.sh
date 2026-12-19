@@ -109,6 +109,10 @@ if [ "$QUICK_MODEL" != "$DEEP_MODEL" ]; then
   MODELS+=("$QUICK_MODEL")
 fi
 GOOGLE_THINKING_LEVEL="${TRADINGAGENTS_GOOGLE_THINKING_LEVEL:-high}"
+# Thinking counts against max_output_tokens: a small .env cap (e.g. 8192) lets
+# it consume the budget and cut the decision off (stop reason: MAX_TOKENS).
+# An empty export keeps .env from filling it, so the model maximum applies.
+export TRADINGAGENTS_MAX_TOKENS="${TRADINGAGENTS_MAX_TOKENS-}"
 ANALYSTS="${TRADINGAGENTS_ANALYSTS:-market,social,news,fundamentals}"
 DEPTH="${TRADINGAGENTS_DEPTH:-5}"  # the main graph must fit max_recur_limit (100)
 model_slug() {

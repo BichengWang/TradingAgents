@@ -124,7 +124,8 @@ def run_worker(tmp_path):
     root = tmp_path / "repo"
     (root / "scripts").mkdir(parents=True)
     (root / "bin").mkdir()
-    for name in ("run_missing_today_claude.sh", "run_missing_today_gpt.sh", "report_guard.py", "default_tickers.sh"):
+    for name in ("run_missing_today_claude.sh", "run_missing_today_gpt.sh", "run_missing_today_gemini.sh",
+                 "report_guard.py", "default_tickers.sh"):
         shutil.copy2(ROOT / "scripts" / name, root / "scripts" / name)
     (root / "cli").mkdir(exist_ok=True)
     for helper in ("__init__.py", "report_fields.py"):
@@ -189,6 +190,15 @@ def test_gpt_worker_limits(run_worker, mode, settings, concurrency, wait):
     # The launcher clears an unset budget so a small .env cap cannot starve
     # reasoning; an explicit budget still reaches the worker.
     assert cap == settings.get("TRADINGAGENTS_MAX_TOKENS", "")
+
+
+@pytest.mark.parametrize("token_budget", [None, "65536"])
+def test_gemini_workers_receive_output_budget(run_worker, token_budget):
+    settings = {} if token_budget is None else {"TRADINGAGENTS_MAX_TOKENS": token_budget}
+    _, (cap, _), _ = run_worker("gemini", "direct", settings)
+    # Gemini counts thinking against max_output_tokens: a .env cap of 8192 cut
+    # the Portfolio Manager's decision off before its Price Target.
+    assert cap == (token_budget or "")
 
 
 def test_direct_anthropic_probe_surfaces_usage_limit(monkeypatch):
