@@ -262,94 +262,20 @@ def test_date_filter_leaves_other_unpublished_dates_for_next_release(publication
     assert len(history.report_paths(output)) == 4
 
 
-def test_over_budget_release_compacts_navigation_and_preserves_articles(publication, monkeypatch):
-    def nav_links(html):
-        return [
-            (a["href"], a.get_text(strip=True))
-            for a in BeautifulSoup(html, "html.parser").select("nav a[href]")
-        ]
-
+def test_stylesheet_only_release_publishes_the_new_styles(publication):
     repo, docs, _ = publication
-    make_run(docs, "AAPL", NEW_RUN)
-    build(repo)
     output = repo / "_site"
-    reports = {path: (output / path).read_bytes() for path in history.report_paths(output)}
-    limit = sum(p.stat().st_size for p in output.rglob("*") if p.is_file()) - 1024
-    monkeypatch.setattr(publisher, "MAX_SITE_BYTES", limit)
-    build(repo)
-    assert sum(p.stat().st_size for p in output.rglob("*") if p.is_file()) <= limit
-    for path, before in reports.items():
-        after = (output / path).read_bytes()
-        assert len(after) < len(before)
-        assert after.split(b"<article ", 1)[1] == before.split(b"<article ", 1)[1]
-        assert publisher.compact_report_navigation(after) == after
-        assert nav_links(before) == nav_links(after)
-        nested = "nav.md-nav--primary > ul > li.md-nav__item--nested"
-        assert BeautifulSoup(before, "html.parser").select(nested)
-        assert not BeautifulSoup(after, "html.parser").select(nested)
-    history.validate_indexes(output, set(reports))
-
-
-def test_stylesheet_only_release_enforces_the_same_budget(publication, monkeypatch):
-    repo, docs, base = publication
-    output = repo / "_site"
-    limit = publisher.site_bytes(base)
-    monkeypatch.setattr(publisher, "MAX_SITE_BYTES", limit)
     style = docs / "stylesheets/extra.css"
     style.write_bytes(style.read_bytes() + b"\n/* update */\n")
     assert build(repo) == []
-    assert publisher.site_bytes(output) <= limit
     assert (output / "stylesheets/extra.css").read_bytes() == style.read_bytes()
     commit_site(repo, output)
     before = hashes(output)
     assert build(repo) == []
     assert hashes(output) == before
 
-    style.write_bytes(b" " * (limit + 1))
-    with pytest.raises(workflow.WorkflowError, match="above the .* budget"):
-        build(repo)
-    assert hashes(output) == before
 
-
-def test_nav_compaction_preserves_markup_and_skips_preformatted_text():
-    tabs = b'<nav class="md-tabs" title="two\n  lines">'
-    icon = b'<svg><text>a\n b</text></svg><!-- keep\n formatting -->'
-    article = b'<article class="md-content__inner md-typeset"><pre>  a\n  b</pre></article>'
-    before = tabs + b'\n   <a href="#one">\n   One\n  </a>' + icon + b'</nav>' + article
-    assert publisher.compact_report_navigation(before) == (
-        tabs + b' <a href="#one"> One </a>' + icon + b'</nav>' + article
-    )
-    preformatted = before.replace(icon, b'<pre>  a\n  b</pre>')
-    assert publisher.compact_report_navigation(preformatted) == preformatted
-
-
-def test_compaction_keeps_submenus_with_children_or_other_controls(publication):
-    _, _, base = publication
-    page = (base / "AAPL" / OLD_RUN / "complete_report/index.html").read_bytes()
-    # Limit each example to one known Material group from the actual fixture.
-    start = page.index(b'<li class="md-nav__item md-nav__item--nested">')
-    end = page.index(b"</li>", start) + len(b"</li>")
-    item = page[start:end]
-    tabs = b'<nav class="md-tabs">'
-    article = publisher.ARTICLE_START + b"</article>"
-    for group in (
-        item.replace(b"</ul>", b'<li><a href="child/">A child</a></li></ul>'),
-        item.replace(b'type="checkbox"', b'type="checkbox" checked'),
-        item.replace(b"</div>", b"<button>More</button></div>"),
-    ):
-        compact = publisher.compact_report_navigation(tabs + group + b"</nav>" + article)
-        expected = BeautifulSoup(group, "html.parser")
-        actual = BeautifulSoup(compact, "html.parser")
-        assert actual.select_one("li.md-nav__item--nested")
-        assert [(a.name, a.attrs) for a in expected.li.find_all()] == [
-            (a.name, a.attrs) for a in actual.li.find_all()
-        ]
-    comment = b"<!--" + item + b"-->"
-    assert comment in publisher.compact_report_navigation(tabs + comment + b"</nav>" + article)
-    assert publisher.compact_report_navigation(tabs + b"</nav>" + article + item).endswith(item)
-
-
-@pytest.mark.parametrize("failure", ["compile", "size", "index", "article"])
+@pytest.mark.parametrize("failure", ["compile", "index", "article"])
 def test_failed_release_preserves_local_site_and_sources(publication, monkeypatch, failure):
     repo, docs, base = publication
     shutil.copytree(base, repo / "_site")
@@ -361,8 +287,6 @@ def test_failed_release_preserves_local_site_and_sources(publication, monkeypatc
             raise workflow.WorkflowError("Build failed")
 
         monkeypatch.setattr(workflow, "build_static_site", fail)
-    elif failure == "size":
-        monkeypatch.setattr(publisher, "MAX_SITE_BYTES", 1)
     elif failure == "article":
         refresh = history.refresh_live_links
 
@@ -392,8 +316,11 @@ def test_missing_baseline_cannot_replace_existing_preview(publication):
     assert hashes(repo / "_site") == before
 
 
-def release_remote(repo: Path) -> tuple[Path, dict[str, str]]:
-    """Push the baseline to a bare origin and install the real release scripts."""
+def release_remote(repo: Path) -> tuple[Path, dict[str, str], Path]:
+    """Push the baseline to a bare origin and install the real release scripts.
+
+    Returns the remote, the release environment and the fake Wrangler's log.
+    """
     remote = repo.parent / "remote.git"
     subprocess.run(["git", "init", "--bare", "--quiet", str(remote)], check=True)
     git(repo, "remote", "add", "origin", str(remote))
@@ -406,12 +333,14 @@ def release_remote(repo: Path) -> tuple[Path, dict[str, str]]:
     # A contributor's own Cloudflare settings must not deploy from the suite.
     env = {key: value for key, value in os.environ.items() if not key.startswith("CLOUDFLARE_")}
     env["PATH"] = f"{Path(sys.executable).parent}:{os.environ['PATH']}"
-    return remote, env
+    wrangler, log = fake_wrangler(repo.parent)
+    env.update(TRADINGAGENTS_WRANGLER=wrangler, FAKE_WRANGLER_LOG=str(log))
+    return remote, env, log
 
 
 def test_shell_release_extends_history_and_preserves_main_index(publication):
     repo, docs, base = publication
-    remote, env = release_remote(repo)
+    remote, env, _ = release_remote(repo)
     before = git(remote, "rev-parse", "gh-pages")
     # Verify release plumbing doesn't change the developer's staged source file.
     (repo / "work.txt").write_text("staged work", encoding="utf-8")
@@ -467,15 +396,10 @@ def test_shell_release_extends_history_and_preserves_main_index(publication):
     assert (repo / ".git/index").read_bytes() == index_before
 
 
-def test_shell_release_mirrors_each_new_commit_to_cloudflare(publication):
+def test_shell_release_deploys_each_new_commit_and_then_redirects_github(publication):
     repo, docs, _ = publication
-    remote, env = release_remote(repo)
-    wrangler, log = fake_wrangler(repo.parent)
-    env.update(
-        CLOUDFLARE_PAGES_PROJECT="reports",
-        TRADINGAGENTS_WRANGLER=wrangler,
-        FAKE_WRANGLER_LOG=str(log),
-    )
+    remote, env, log = release_remote(repo)
+    env.update(CLOUDFLARE_PAGES_PROJECT="reports", CLOUDFLARE_PAGES_ORIGIN="https://reports.example")
 
     def publish(*args: str, **settings: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
@@ -489,6 +413,11 @@ def test_shell_release_mirrors_each_new_commit_to_cloudflare(publication):
     def deployed() -> list[str]:
         return [call["argv"][call["argv"].index("--commit-hash") + 1] for call in calls(log)]
 
+    def redirected() -> str:
+        """The gh-pages commit the remote's redirect branch was built from."""
+        message = git(remote, "log", "-1", "--format=%s", "pages-redirects")
+        return message.rsplit("gh-pages ", 1)[1].rstrip(")")
+
     make_run(docs, "AAPL", NEW_RUN)
     result = publish("--analysis-date", "20260923")
     assert result.returncode == 0, result.stderr
@@ -497,21 +426,27 @@ def test_shell_release_mirrors_each_new_commit_to_cloudflare(publication):
     files = calls(log)[0]["files"]
     assert f"TradingAgents/AAPL/{NEW_RUN}/complete_report/index.html" in files
     assert f"TradingAgents/AAPL/{OLD_RUN}/complete_report/index.html" in files
+    assert first.startswith(redirected())
+    stub = git(remote, "show", f"pages-redirects:AAPL/{NEW_RUN}/complete_report/index.html")
+    assert f"https://reports.example/TradingAgents/AAPL/{NEW_RUN}/complete_report/" in stub
 
     # An unchanged gh-pages creates no new deployment either.
     assert publish("--analysis-date", "20260923").returncode == 0
     assert deployed() == [first]
 
-    # A failed upload keeps the gh-pages release and names the retry command.
+    # A failed upload keeps the gh-pages release, names the retry command and
+    # leaves GitHub redirecting only to pages Cloudflare already serves.
     make_run(docs, "MSFT", NEW_RUN)
     result = publish("--analysis-date", "20260923", FAKE_WRANGLER_EXIT="1")
     assert result.returncode == 1
     assert "--cloudflare-only" in result.stderr
     second = git(remote, "rev-parse", "gh-pages")
     assert git(remote, "rev-parse", "gh-pages^") == first
+    assert first.startswith(redirected())
     result = publish("--cloudflare-only")
     assert result.returncode == 0, result.stderr
     assert deployed() == [first, second, second]
+    assert second.startswith(redirected())
 
     # A broken mirror setting stops the release before gh-pages moves.
     make_run(docs, "NVDA", NEW_RUN)

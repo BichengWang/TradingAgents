@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Mirror a published gh-pages commit to a Cloudflare Pages project.
+"""Deploy a published gh-pages commit to the Cloudflare Pages report archive.
 
-GitHub Pages keeps serving gh-pages at the origin URL. This uploads the same
-commit to Cloudflare Pages under a path prefix (default ``TradingAgents/``), so
-another site such as altairworld can serve the reports as one of its paths.
-Nothing is rebuilt: Cloudflare always serves exactly a published gh-pages commit.
+The full site outgrew GitHub Pages' 1 GB published-site limit, so Cloudflare
+Pages (no total-size limit) serves it under a path prefix (default
+``TradingAgents/``), and altairworld proxies its /TradingAgents/ path to it.
+gh-pages stays the Git record and GitHub Pages serves only redirects to this
+origin (scripts/publish_github_redirects.py). Nothing is rebuilt: Cloudflare
+always serves exactly a published gh-pages commit.
 
 Settings come from the environment, then the project .env:
-  CLOUDFLARE_PAGES_PROJECT    Pages project to deploy to (unset: mirror disabled)
+  CLOUDFLARE_PAGES_PROJECT    Pages project to deploy to (default: tradingagents-reports)
+  CLOUDFLARE_PAGES_ORIGIN     public origin of that project
+                              (default: https://tradingagents-reports-cep.pages.dev)
   CLOUDFLARE_PAGES_BRANCH     production branch of that project (default: main)
   CLOUDFLARE_PAGES_PATH       path prefix for the site (default: TradingAgents)
-  CLOUDFLARE_PAGES_MAX_FILES  per-deployment file limit (default: 20000, Free plan)
+  CLOUDFLARE_PAGES_MAX_FILES  per-site file limit (default: 20000, Free plan)
   CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID  Wrangler credentials (or `wrangler login`)
 TRADINGAGENTS_WRANGLER overrides the Wrangler command (default: npx --yes wrangler@4).
 """
@@ -40,6 +44,9 @@ from scripts import (  # noqa: E402
     report_workflow as workflow,
 )
 
+DEFAULT_PROJECT = "tradingagents-reports"
+# *.pages.dev names are global, so Cloudflare suffixed this project's host.
+DEFAULT_ORIGIN = "https://tradingagents-reports-cep.pages.dev"
 DEFAULT_BRANCH = "main"
 DEFAULT_PATH = "TradingAgents"
 DEFAULT_WRANGLER = "npx --yes wrangler@4"
@@ -48,11 +55,15 @@ MAX_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare Pages per-file limit
 PROJECT_NAME = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?")
 BRANCH_NAME = re.compile(r"[A-Za-z0-9._/-]+")
 PATH_SEGMENT = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
+ORIGIN = re.compile(r"https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?")
+# Files stage() adds next to the site: _redirects and _headers.
+STAGED_FILES = 2
 
 
 @dataclass(frozen=True)
 class Mirror:
     project: str
+    origin: str
     branch: str
     path: str
     max_files: int
@@ -60,11 +71,10 @@ class Mirror:
     env: dict[str, str]
 
 
-def load_mirror(environ: Mapping[str, str] | None = None) -> Mirror | None:
-    """Return the configured mirror, or None when CLOUDFLARE_PAGES_PROJECT is unset."""
+def load_mirror(environ: Mapping[str, str] | None = None) -> Mirror:
+    """Return the Cloudflare Pages archive settings; an empty setting takes its default."""
     environ = os.environ if environ is None else environ
-    # Only Cloudflare settings are taken from .env; the environment wins, so an
-    # empty CLOUDFLARE_PAGES_PROJECT= disables a mirror configured in .env.
+    # Only Cloudflare settings are taken from .env; the environment wins.
     settings = {
         key: value or ""
         for key, value in dotenv_values(publisher.ROOT / ".env").items()
@@ -72,13 +82,16 @@ def load_mirror(environ: Mapping[str, str] | None = None) -> Mirror | None:
     }
     settings.update({key: value for key, value in environ.items() if key.startswith("CLOUDFLARE_")})
 
-    project = settings.get("CLOUDFLARE_PAGES_PROJECT", "").strip()
-    if not project:
-        return None
+    project = settings.get("CLOUDFLARE_PAGES_PROJECT", "").strip() or DEFAULT_PROJECT
     if not PROJECT_NAME.fullmatch(project):
         raise workflow.WorkflowError(
             f"CLOUDFLARE_PAGES_PROJECT={project!r} is not a Cloudflare Pages project name "
             "(lowercase letters, digits and dashes)."
+        )
+    origin = settings.get("CLOUDFLARE_PAGES_ORIGIN", "").strip().rstrip("/") or DEFAULT_ORIGIN
+    if not ORIGIN.fullmatch(origin):
+        raise workflow.WorkflowError(
+            f"CLOUDFLARE_PAGES_ORIGIN={origin!r} must be an https origin without a path."
         )
     branch = settings.get("CLOUDFLARE_PAGES_BRANCH", "").strip() or DEFAULT_BRANCH
     if not BRANCH_NAME.fullmatch(branch):
@@ -98,16 +111,37 @@ def load_mirror(environ: Mapping[str, str] | None = None) -> Mirror | None:
         raise workflow.WorkflowError("TRADINGAGENTS_WRANGLER must name a command.")
     env = {**environ, **settings}
     env.setdefault("WRANGLER_SEND_METRICS", "false")
-    return Mirror(project, branch, path, int(limit), wrangler, env)
+    return Mirror(project, origin, branch, path, int(limit), wrangler, env)
 
 
-def check(mirror: Mirror) -> None:
-    """Fail before anything is published if Wrangler cannot be started."""
+def check_limits(directory: Path, mirror: Mirror, extra_files: int = 0) -> None:
+    """Refuse a site that Cloudflare Pages would reject: too many or too large files."""
+    files = [path for path in directory.rglob("*") if path.is_file()]
+    if len(files) + extra_files > mirror.max_files:
+        raise workflow.WorkflowError(
+            f"The site has {len(files) + extra_files:,} files, above the Cloudflare Pages "
+            f"limit of {mirror.max_files:,}. Raise CLOUDFLARE_PAGES_MAX_FILES on a paid plan."
+        )
+    oversized = sorted(
+        path.relative_to(directory).as_posix()
+        for path in files
+        if path.stat().st_size > MAX_FILE_BYTES
+    )
+    if oversized:
+        raise workflow.WorkflowError(
+            "Cloudflare Pages rejects files over 25 MiB: " + ", ".join(oversized)
+        )
+
+
+def check(mirror: Mirror, site: Path | None = None) -> None:
+    """Fail before anything is published if Wrangler cannot start or the site cannot fit."""
     if shutil.which(mirror.wrangler[0], path=mirror.env.get("PATH")) is None:
         raise workflow.WorkflowError(
-            f"Cannot run {mirror.wrangler[0]!r} for the Cloudflare Pages mirror. "
+            f"Cannot run {mirror.wrangler[0]!r} for the Cloudflare Pages archive. "
             "Install Node.js or set TRADINGAGENTS_WRANGLER."
         )
+    if site is not None:
+        check_limits(site, mirror, STAGED_FILES)
 
 
 def stage(commit: str, upload: Path, mirror: Mirror) -> str:
@@ -117,26 +151,12 @@ def stage(commit: str, upload: Path, mirror: Mirror) -> str:
     sha = publisher.snapshot_published_site(site, commit)
     # The bare project URL lands on the reports instead of a 404.
     (upload / "_redirects").write_text(f"/ /{mirror.path}/ 302\n", encoding="utf-8")
-    # Match GitHub Pages: other sites (altairworld's ticker hubs) read the
-    # sitemap and reports from the browser.
+    # Other sites (altairworld's ticker hubs) read the sitemap and reports
+    # from the browser, as they did from GitHub Pages.
     (upload / "_headers").write_text(
         f"/{mirror.path}/*\n  Access-Control-Allow-Origin: *\n", encoding="utf-8"
     )
-    files = [path for path in upload.rglob("*") if path.is_file()]
-    if len(files) > mirror.max_files:
-        raise workflow.WorkflowError(
-            f"The site has {len(files):,} files, above the Cloudflare Pages limit of "
-            f"{mirror.max_files:,}. Raise CLOUDFLARE_PAGES_MAX_FILES on a paid plan."
-        )
-    oversized = sorted(
-        path.relative_to(upload).as_posix()
-        for path in files
-        if path.stat().st_size > MAX_FILE_BYTES
-    )
-    if oversized:
-        raise workflow.WorkflowError(
-            "Cloudflare Pages rejects files over 25 MiB: " + ", ".join(oversized)
-        )
+    check_limits(upload, mirror)
     return sha
 
 
@@ -194,34 +214,29 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Only validate the mirror settings; deploy nothing.",
+        help="Only validate the settings (and --site, if given); deploy nothing.",
     )
     parser.add_argument(
-        "--require",
-        action="store_true",
-        help="Fail instead of skipping when the mirror is not configured.",
+        "--site",
+        type=Path,
+        help="With --check, a compiled site that must fit Cloudflare Pages' file limits.",
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.site is not None and not args.check:
+        parser.error("--site requires --check")
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         mirror = load_mirror()
-        if mirror is None:
-            if args.require:
-                raise workflow.WorkflowError(
-                    "Set CLOUDFLARE_PAGES_PROJECT in the environment or .env "
-                    "to enable the Cloudflare Pages mirror."
-                )
-            print(
-                "Cloudflare Pages mirror is not configured; "
-                + ("publishing gh-pages only." if args.check else "skipped.")
-            )
-            return 0
-        check(mirror)
+        check(mirror, args.site)
         if args.check:
-            print(f"Cloudflare Pages mirror: project {mirror.project}, path /{mirror.path}/")
+            print(
+                f"Cloudflare Pages archive: project {mirror.project}, "
+                f"{mirror.origin}/{mirror.path}/"
+            )
             return 0
         sha = deploy(mirror, args.commit)
     except (workflow.WorkflowError, OSError, subprocess.CalledProcessError, tarfile.TarError) as exc:

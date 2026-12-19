@@ -85,16 +85,19 @@ def mirror(tmp_path: Path, **settings: str) -> tuple[cloudflare.Mirror, Path]:
         "FAKE_WRANGLER_LOG": str(log),
         **settings,
     }
-    loaded = cloudflare.load_mirror(environ)
-    assert loaded is not None
-    return loaded, log
+    return cloudflare.load_mirror(environ), log
 
 
-def test_mirror_is_off_unless_a_project_is_set(published):
-    assert cloudflare.load_mirror({}) is None
-    assert cloudflare.main(["--check"]) == 0
-    assert cloudflare.main([]) == 0
-    assert cloudflare.main(["--require"]) == 1
+def test_the_archive_project_is_on_by_default(published):
+    loaded = cloudflare.load_mirror({})
+    assert (loaded.project, loaded.origin, loaded.path) == (
+        "tradingagents-reports",
+        "https://tradingagents-reports-cep.pages.dev",
+        "TradingAgents",
+    )
+    assert cloudflare.load_mirror({"CLOUDFLARE_PAGES_ORIGIN": "https://reports.example/"}).origin == (
+        "https://reports.example"
+    )
 
 
 def test_environment_overrides_dotenv_and_only_cloudflare_keys_are_read(published):
@@ -106,13 +109,12 @@ def test_environment_overrides_dotenv_and_only_cloudflare_keys_are_read(publishe
         encoding="utf-8",
     )
     loaded = cloudflare.load_mirror({"CLOUDFLARE_PAGES_BRANCH": "production"})
-    assert loaded is not None
     assert (loaded.project, loaded.branch, loaded.path) == ("from-dotenv", "production", "TradingAgents")
     assert loaded.max_files == cloudflare.DEFAULT_MAX_FILES
     assert loaded.env["CLOUDFLARE_API_TOKEN"] == "dotenv-token"
     assert "OPENAI_API_KEY" not in loaded.env
-    # An empty project in the environment switches a .env mirror off for one run.
-    assert cloudflare.load_mirror({"CLOUDFLARE_PAGES_PROJECT": ""}) is None
+    # The archive cannot be switched off: an empty project falls back to the default.
+    assert cloudflare.load_mirror({"CLOUDFLARE_PAGES_PROJECT": ""}).project == "tradingagents-reports"
 
 
 @pytest.mark.parametrize(
@@ -123,6 +125,8 @@ def test_environment_overrides_dotenv_and_only_cloudflare_keys_are_read(publishe
         {"CLOUDFLARE_PAGES_PATH": "../escape"},
         {"CLOUDFLARE_PAGES_PATH": "reports/./x"},
         {"CLOUDFLARE_PAGES_MAX_FILES": "0"},
+        {"CLOUDFLARE_PAGES_ORIGIN": "http://reports.example"},
+        {"CLOUDFLARE_PAGES_ORIGIN": "https://reports.example/TradingAgents"},
     ],
 )
 def test_invalid_settings_are_rejected(published, setting):
@@ -156,9 +160,14 @@ def test_deploy_uploads_the_commit_under_the_mirror_path(published, tmp_path):
 
 
 def test_limits_stop_the_upload_before_wrangler_runs(published, tmp_path, monkeypatch):
-    loaded, log = mirror(tmp_path, CLOUDFLARE_PAGES_MAX_FILES="3")
-    with pytest.raises(workflow.WorkflowError, match="limit of 3"):
+    loaded, log = mirror(tmp_path, CLOUDFLARE_PAGES_MAX_FILES="4")
+    with pytest.raises(workflow.WorkflowError, match="5 files, above the Cloudflare Pages limit of 4"):
         cloudflare.deploy(loaded, "refs/remotes/origin/gh-pages")
+    # The pre-push check counts the two files the upload adds to a compiled site.
+    site = tmp_path / "site"
+    with pytest.raises(workflow.WorkflowError, match="5 files"):
+        cloudflare.check(loaded, site)
+    cloudflare.check(mirror(tmp_path, CLOUDFLARE_PAGES_MAX_FILES="5")[0], site)
     monkeypatch.setattr(cloudflare, "MAX_FILE_BYTES", 20)
     with pytest.raises(workflow.WorkflowError, match="25 MiB: TradingAgents/AAPL/index.html,"):
         cloudflare.deploy(mirror(tmp_path)[0], "refs/remotes/origin/gh-pages")

@@ -7,7 +7,8 @@ Run TradingAgents analyses and build the report site.
 | `report_workflow.py` | **Main entry.** Reassemble reports, validate `docs/`, and compile `_site`. | `--analysis-date YYYYMMDD`, `--dry-run` |
 | `build_publish_site.py` | Merge unpublished local reports with the compiled `gh-pages` history. | `--analysis-date`, `--base-ref`, `--dry-run` |
 | `publish_site.sh` | Incrementally publish new reports, preserving prior dates and Git history. | `--analysis-date`, `--build-only`, `--dry-run`, `--cloudflare-only` |
-| `publish_cloudflare.py` | Deploy a published `gh-pages` commit to the Cloudflare Pages mirror. | `--commit`, `--check` |
+| `publish_cloudflare.py` | Deploy a published `gh-pages` commit to the Cloudflare Pages report archive. | `--commit`, `--check`, `--site` |
+| `publish_github_redirects.py` | Point every GitHub Pages page at the same path on the Cloudflare archive. | `--commit` |
 | `run_one.py` | One-ticker headless run (max depth). | `--ticker` (req), `--date` |
 | `run_top_tickers.sh` | Parallel run, one Docker container per ticker. | env: `CONCURRENCY`, `TRADINGAGENTS_DATE` |
 | `build_reports_site.py` | Lower-level generated Markdown renderer used by `report_workflow.py`. | `--summary-analysis-date`, `--summary-only` |
@@ -91,11 +92,9 @@ The normal push extends the prior deployment commit. If another release lands
 while building, the push fails safely; rerun to rebuild against that deployment.
 Running again after a successful release creates no additional release commit.
 `PUBLISH_RETAIN_DATES` only limits which **local** dates to consider; it never
-deletes published dates. Every build prints the merged site size and remaining
-capacity. Above 1,000,000,000 bytes, the publisher compacts navigation whitespace
-and flattens ticker menu items whose submenu is empty. Each ticker link keeps
-its label and destination. The publisher checks article hashes after these
-edits and refuses an over-budget build before installing the preview or pushing.
+deletes published dates. Every build prints the merged site size and checks
+that published article hashes are unchanged. Before pushing, `publish_site.sh`
+refuses a site that Cloudflare Pages would reject (see below).
 
 Builds use temporary directories before installing `_site/`. Previous local
 previews are kept in `.tradingagents/site-backups/`; these backups accumulate
@@ -110,57 +109,59 @@ All report Markdown under `docs/` is currently gitignored. Incremental releases
 preserve published HTML, **not** original Markdown, stage outputs, or raw market
 data. Back up those source files separately if you need to rerun analyses.
 
-## Cloudflare Pages mirror
+## Cloudflare Pages archive and GitHub Pages redirects
 
-`publish_site.sh` can publish every release to two places: GitHub Pages
-(`https://bichengwang.github.io/TradingAgents/`, from `gh-pages` as before) and
-a Cloudflare Pages project that serves the same site under `/TradingAgents/`.
-A site such as altairworld can then show the reports as one of its own paths by
-proxying `/TradingAgents/*` to that project.
+The published site passed GitHub Pages' 1 GB limit in December 2026 (1.04 GB,
+3,400 files, 86% of it report text). Cloudflare Pages has no total-size limit,
+so it serves the full archive at
+<https://tradingagents-reports-cep.pages.dev/TradingAgents/>, and altairworld.com
+proxies its `/TradingAgents/` path to it. `gh-pages` stays the archive's Git
+record. GitHub Pages serves the `pages-redirects` branch instead: every archived
+page there sends readers to the same path on Cloudflare, so old links keep
+working and the reports stay free to read.
 
-One-time setup:
-
-```bash
-npx wrangler login   # or set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
-npx wrangler pages project create altairworld-reports --production-branch main
-```
-
-`*.pages.dev` names are global: `tradingagents-reports.pages.dev` belongs to
-someone else. Point other sites at the URL the create command prints.
-
-Then set `CLOUDFLARE_PAGES_PROJECT=altairworld-reports` in the environment or
-the project `.env`, and copy the current site once:
-
-```bash
-bash scripts/publish_site.sh --cloudflare-only
-```
-
-From then on, each release pushes `gh-pages` first and then deploys that same
-commit; Wrangler uploads only files Cloudflare does not have yet. A broken
-mirror setting stops the release before `gh-pages` moves. If the upload itself
-fails after the push, the script exits non-zero and `--cloudflare-only` retries
-it. Unchanged releases create no deployment. Wrangler runs through
-`npx --yes wrangler@4` (Node.js required); set `TRADINGAGENTS_WRANGLER` to use
-another command.
+Each release pushes `gh-pages`, deploys that commit to Cloudflare (Wrangler
+uploads only files Cloudflare does not have yet), and then updates the
+redirects, so GitHub never redirects to a page Cloudflare does not serve. A
+broken Cloudflare setting, or a site over Cloudflare's file limits, stops the
+release before `gh-pages` moves. If the upload or the redirect push fails after
+`gh-pages` moved, the script exits non-zero and `--cloudflare-only` retries both.
+Unchanged releases create no deployment. Wrangler runs through
+`npx --yes wrangler@4` (Node.js required, signed in with `npx wrangler login`
+or `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`); set
+`TRADINGAGENTS_WRANGLER` to use another command.
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
-| `CLOUDFLARE_PAGES_PROJECT` | unset (mirror off) | Pages project to deploy to |
+| `CLOUDFLARE_PAGES_PROJECT` | `tradingagents-reports` | Pages project to deploy to |
+| `CLOUDFLARE_PAGES_ORIGIN` | `https://tradingagents-reports-cep.pages.dev` | Its public origin, where GitHub Pages redirects |
 | `CLOUDFLARE_PAGES_BRANCH` | `main` | The project's production branch |
 | `CLOUDFLARE_PAGES_PATH` | `TradingAgents` | Path prefix; keep it equal to the `site_url` path |
-| `CLOUDFLARE_PAGES_MAX_FILES` | `20000` | Files per deployment (Free plan; raise on paid plans) |
+| `CLOUDFLARE_PAGES_MAX_FILES` | `20000` | Files per site (Free plan; raise on paid plans) |
 
 Only `CLOUDFLARE_*` keys are read from `.env`; the environment overrides them,
-so `CLOUDFLARE_PAGES_PROJECT=` turns the mirror off for one run. The release is
-refused before upload if it exceeds the file limit or has a file over 25 MiB.
-GitHub Pages still caps the published site at 1 GB, so the existing
-1,000,000,000-byte budget applies to both copies.
+and an empty value takes the default. The release is refused if the site would
+exceed the file limit or has a file over 25 MiB. At the 600–850 reports a month
+of late 2026, the Free plan's 20,000 files last into late 2028.
+
+`*.pages.dev` names are global, so Cloudflare named the project's host
+`tradingagents-reports-cep`. To set up a new project, run
+`npx wrangler pages project create <name> --production-branch main --force`,
+where `--force` keeps it on Cloudflare Pages instead of Workers. Set
+`CLOUDFLARE_PAGES_PROJECT` and `CLOUDFLARE_PAGES_ORIGIN`, then copy the current
+site once with `bash scripts/publish_site.sh --cloudflare-only`. After the first
+redirect push, point GitHub Pages at the branch:
+
+```bash
+gh api -X PUT repos/BichengWang/TradingAgents/pages \
+  -f 'source[branch]=pages-redirects' -f 'source[path]=/'
+```
 
 ## Visitor counter
 
 Every page's footer shows a page-view badge from [hits.sh](https://hits.sh/),
-which counts each page load (not unique visitors) on both GitHub Pages and the
-Cloudflare mirror. Daily statistics are at
+which counts each page load (not unique visitors) on the Cloudflare archive;
+GitHub Pages only redirects. Daily statistics are at
 <https://hits.sh/bichengwang.github.io/TradingAgents/>. The badge is set in
 `docs/stylesheets/extra.css`, which every published page links, so it reaches
 historical reports with the next release; delete that rule to remove it.

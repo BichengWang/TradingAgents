@@ -3,17 +3,18 @@
 #
 # Report Markdown under docs/ is gitignored and never reaches the remote, so CI
 # cannot build the site. Instead we build from the local working tree and push
-# the compiled HTML to gh-pages, which GitHub Pages serves (Settings -> Pages ->
-# Source = "Deploy from a branch", branch = gh-pages / root).
+# the compiled HTML to gh-pages, the archive's Git record.
 #
 # This script is intentionally model-free: it only reassembles existing report
 # stage files, validates generated links, builds MkDocs HTML, and optionally
 # publishes the compiled site. Published report HTML is retained even when its
 # source Markdown is missing locally. Releases extend the existing Git history.
 #
-# With CLOUDFLARE_PAGES_PROJECT set (environment or .env), each new gh-pages
-# commit is also deployed to that Cloudflare Pages project under /TradingAgents/
-# (see scripts/publish_cloudflare.py), so another site can serve it as a path.
+# The archive outgrew GitHub Pages' 1 GB site limit. Each new gh-pages commit is
+# deployed to the Cloudflare Pages archive under /TradingAgents/
+# (scripts/publish_cloudflare.py), which altairworld serves as a path. GitHub
+# Pages then serves the pages-redirects branch, which sends every page to the
+# same path on Cloudflare (scripts/publish_github_redirects.py).
 
 # Usage:
 #  bash scripts/publish_site.sh --analysis-date 20261003
@@ -41,13 +42,15 @@ Options:
       Validate the merged site in temporary directories; do not write _site,
       fetch, or push gh-pages.
   --cloudflare-only
-      Deploy the current gh-pages commit to the Cloudflare Pages mirror
-      without building or pushing; use it for the first sync or a retry.
+      Deploy the current gh-pages commit to the Cloudflare Pages archive and
+      refresh the GitHub Pages redirects without building or pushing gh-pages;
+      use it for the first sync or a retry.
   -h, --help
       Show this help.
 
 Existing published runs are skipped. Old dates are never removed.
-Set CLOUDFLARE_PAGES_PROJECT to also deploy each release to Cloudflare Pages.
+Each release is deployed to Cloudflare Pages (see scripts/publish_cloudflare.py
+for its settings) and GitHub Pages redirects to it.
 No LLM/model calls are made by this script.
 EOF
 }
@@ -107,14 +110,16 @@ fi
 if [ "$cloudflare_only" -eq 1 ]; then
   git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
   echo "==> Deploying the published gh-pages site to Cloudflare Pages"
-  "$PY" scripts/publish_cloudflare.py --require --commit refs/remotes/origin/gh-pages
+  "$PY" scripts/publish_cloudflare.py --commit refs/remotes/origin/gh-pages
+  echo "==> Redirecting GitHub Pages to the Cloudflare Pages archive"
+  "$PY" scripts/publish_github_redirects.py --commit refs/remotes/origin/gh-pages
   exit 0
 fi
 
 # Pin the baseline before building. A normal push below rejects a concurrent
 # release rather than overwriting it. Offline preview modes use the cached ref.
 if [ "$build_only" -eq 0 ] && [ "$dry_run" -eq 0 ]; then
-  # Reject a broken Cloudflare mirror setup before anything is published.
+  # Reject a broken Cloudflare setup before anything is published.
   "$PY" scripts/publish_cloudflare.py --check
   git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
 fi
@@ -142,6 +147,8 @@ fi
 
 echo "==> Publishing an incremental gh-pages commit"
 site_dir="$ROOT/_site"
+# Refuse a release Cloudflare Pages would reject before gh-pages moves.
+"$PY" scripts/publish_cloudflare.py --check --site "$site_dir"
 
 # Use an isolated index: the developer's branch, worktree, and staged files
 # remain untouched. The published commit has the fetched deployment as parent.
@@ -163,13 +170,19 @@ release_commit="$(git -c user.useConfigOnly=true commit-tree "$site_tree" \
   -p "$base_commit" -m "Add unpublished trading reports")"
 git push origin "$release_commit:refs/heads/gh-pages"
 
-# gh-pages stays the record; the mirror only ever receives a pushed commit.
+# gh-pages stays the record; Cloudflare only ever receives a pushed commit, and
+# GitHub Pages redirects to a page only after Cloudflare serves it.
 if ! "$PY" scripts/publish_cloudflare.py --commit "$release_commit"; then
   echo "error: gh-pages was published, but the Cloudflare Pages deploy failed." >&2
-  echo "Retry the mirror with: bash scripts/publish_site.sh --cloudflare-only" >&2
+  echo "Retry with: bash scripts/publish_site.sh --cloudflare-only" >&2
+  exit 1
+fi
+if ! "$PY" scripts/publish_github_redirects.py --commit "$release_commit"; then
+  echo "error: Cloudflare Pages serves the release, but the GitHub Pages redirects were not updated." >&2
+  echo "Retry with: bash scripts/publish_site.sh --cloudflare-only" >&2
   exit 1
 fi
 
-echo "==> Done. GitHub Pages will serve the updated gh-pages branch shortly."
+echo "==> Done. Cloudflare Pages serves the release; GitHub Pages redirects to it."
 exit 0
 }
