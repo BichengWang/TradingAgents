@@ -77,7 +77,8 @@ def test_invalid_shared_mode_fails_before_preflight(tmp_path, provider):
         capture_output=True, text=True, timeout=10,
     )
     assert result.returncode == 1
-    assert "TRADINGAGENTS_MODE must be proxy or direct" in result.stderr
+    modes = "proxy, direct or vertex" if provider == "gemini" else "proxy or direct"
+    assert f"TRADINGAGENTS_MODE must be {modes}" in result.stderr
 
 
 @pytest.mark.parametrize("provider", LAUNCHERS)
