@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import re
 import shutil
 import subprocess
 import sys
@@ -23,60 +22,6 @@ from scripts import (  # noqa: E402
 )
 
 DOCS = ROOT / "docs"
-# GitHub Pages documents a 1 GB published-site cap; measured at 998 MB on
-# 2026-12-12 with a day's reports adding ~25 MB, so the cap now tolerates a
-# single day's overflow. Watch the site after a release above 1 GB: the
-# gh-pages history keeps the previous commit for an immediate rollback.
-MAX_SITE_BYTES = 1_050_000_000
-ARTICLE_START = b'<article class="md-content__inner md-typeset">'
-
-# Material renders a ticker with just an index as a link plus an unchecked
-# toggle and an empty submenu. Match only that template. A nonempty list,
-# active toggle, extra control or unknown theme version keeps its own markup.
-EMPTY_TICKER_ITEM = rb"""<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle " type="checkbox" id="(?P<toggle>__nav_[0-9]+)" >
-<div class="md-nav__link md-nav__container">
-<a href="(?P<href>[^"<>\s]+)" class="md-nav__link ">
-<span class="md-ellipsis">\s*(?P<ticker>[A-Za-z0-9.-]+)\s*</span>
-</a>
-</div>
-<nav class="md-nav" data-md-level="1" aria-labelledby="(?P=toggle)_label" aria-expanded="false">
-<label class="md-nav__title" for="(?P=toggle)">
-<span class="md-nav__icon md-icon"></span>\s*(?P=ticker)\s*</label>
-<ul class="md-nav__list" data-md-scrollfix>\s*</ul>
-</nav>
-</li>""".replace(b"\n", rb"\s*")
-
-# Consume comments, icons and other complete tags (including their attributes)
-# intact so that markup-looking text inside them cannot match a ticker item.
-NAV_FORMATTING = re.compile(
-    rb"<!--.*?-->|<svg\b.*?</svg>|" + EMPTY_TICKER_ITEM
-    + rb"""|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[ \t]*\n[ \t\r\n]*""",
-    re.DOTALL,
-)
-
-
-def compact_nav_token(match: re.Match[bytes]) -> bytes:
-    if match["ticker"] is not None:
-        return (
-            b'<li class="md-nav__item"><a href="%s" class="md-nav__link">'
-            b'<span class="md-ellipsis">%s</span></a></li>'
-        ) % (match["href"], match["ticker"])
-    return match[0] if match[0].startswith(b"<") else b" "
-
-
-def compact_report_navigation(page: bytes) -> bytes:
-    start = page.find(b'<nav class="md-tabs"')
-    end = page.find(ARTICLE_START)
-    if start < 0 or end < start:
-        return page
-    nav = page[start:end]
-    if re.search(rb"<(?:script|style|textarea|pre|code|template|math)\b", nav, re.I):
-        return page
-    compact = NAV_FORMATTING.sub(compact_nav_token, nav)
-    return page[:start] + compact + page[end:]
-
-
 def available_dates() -> list[str]:
     runs = workflow.discover_runs(DOCS)
     return sorted({run.analysis_date for ticker_runs in runs.values() for run in ticker_runs})
@@ -166,30 +111,13 @@ def finalize_site(merged: Path, paths: set[str], baseline_size: int) -> None:
     refresh_stylesheets(merged)
     history.refresh_live_links(merged)
     history.validate_indexes(merged, paths)
-    original_size = size = site_bytes(merged)
-    changed = 0
-    if size > MAX_SITE_BYTES:
-        for relative in sorted(paths):
-            path = merged / relative
-            page = path.read_bytes()
-            compact = compact_report_navigation(page)
-            if len(compact) < len(page):
-                path.write_bytes(compact)
-                size -= len(page) - len(compact)
-                changed += 1
-    print(
-        f"Baseline {baseline_size:,} bytes, staged change {original_size - baseline_size:+,} bytes, "
-        f"navigation saved {original_size - size:,} bytes across {changed:,} reports."
-    )
-    if size > MAX_SITE_BYTES:
-        raise workflow.WorkflowError(
-            f"Merged site is {size:,} bytes, above the {MAX_SITE_BYTES:,}-byte budget. "
-            "No historical reports were removed; move to a larger host or archive explicitly."
-        )
     for path, checksum in articles.items():
         if article_digest(merged / path) != checksum:
             raise workflow.WorkflowError(f"Report article changed during publication: {path}")
-    print(f"Final site {size:,} bytes with {MAX_SITE_BYTES - size:,} bytes available.")
+    # Cloudflare Pages has no total-size limit; publish_site.sh checks its
+    # per-site file count and per-file size before pushing.
+    size = site_bytes(merged)
+    print(f"Final site {size:,} bytes ({size - baseline_size:+,} from the published baseline).")
 
 
 def identical_sites(left: Path, right: Path) -> bool:
