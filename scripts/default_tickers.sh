@@ -10,6 +10,6 @@ CANDIDATES_TICKERS=(TCEHY PDD BABA JD MCD NFLX NKE ADBE TLT UNH NVO U RBLX PYPL 
 # launcher's DATE (YYYY-MM-DD), so a retry of a Sunday run keeps every group.
 # Weekday 7 is Sunday; BSD date (macOS) is tried first, then GNU date.
 DEFAULT_TICKERS=("${INDEX_TICKERS[@]}")
-if [ "$(d="${DATE:-$(date +%F)}"; date -j -f %F "$d" +%u 2>/dev/null || date -d "$d" +%u 2>/dev/null)" = 7 ]; then
+if [ "$(d="${DATE:-$(date +%F)}"; date -j -f %F "$d" +%u 2>/dev/null || date -d "$d" +%u 2>/dev/null)" = 6 ]; then
   DEFAULT_TICKERS+=("${AI_TICKERS[@]}" "${BIG_TICKERS[@]}" "${ALPHA_TICKERS[@]}" "${CANDIDATES_TICKERS[@]}")
 fi

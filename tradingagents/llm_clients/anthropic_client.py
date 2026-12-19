@@ -4,6 +4,7 @@ import re
 from typing import Any
 
 from langchain_anthropic import ChatAnthropic
+from pydantic import model_validator
 
 try:  # private helper; keep working if a langchain-anthropic release drops it
     from langchain_anthropic.chat_models import _supports_forced_tool_choice
@@ -12,6 +13,12 @@ except ImportError:  # pragma: no cover - depends on installed version
         return not model.startswith(
             ("claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5")
         )
+
+try:  # private helper; without it unknown IDs keep the SDK's 4096 fallback
+    from langchain_anthropic.chat_models import _get_default_model_profile as _sdk_profile
+except ImportError:  # pragma: no cover - depends on installed version
+    def _sdk_profile(model: str) -> dict:
+        return {}
 
 from .api_key_env import is_anthropic_setup_token
 from .base_client import BaseLLMClient, normalize_content
@@ -51,6 +58,30 @@ def _supports_effort(model: str) -> bool:
     major = int(match.group(2))
     minor = int(match.group(3)) if match.group(3) else 0
     return (major, minor) >= _EFFORT_MIN_VERSION[family]
+
+
+_VERSIONED_MODEL = re.compile(r"^claude-[a-z]+-\d+(?:-\d+)+$")
+
+
+def _family_max_output_tokens(model: str) -> int | None:
+    """Output limit to borrow for a Claude ID the installed SDK has no limit for.
+
+    The SDK falls back to 4096 for unlisted IDs, which adaptive thinking at
+    high effort exhausts before answering. A point release or snapshot borrows
+    from its longest listed prefix, down to ``claude-<family>-<major>``:
+    ``claude-fable-5-2`` uses ``claude-fable-5`` and
+    ``claude-opus-4-7-20260416`` uses ``claude-opus-4-7``. Returns None when
+    the SDK lists the model's own limit or no prefix has one.
+    """
+    model = model.lower()
+    if _sdk_profile(model).get("max_output_tokens") or not _VERSIONED_MODEL.match(model):
+        return None
+    parts = model.split("-")
+    for end in range(len(parts) - 1, 2, -1):
+        limit = _sdk_profile("-".join(parts[:end])).get("max_output_tokens")
+        if limit:
+            return limit
+    return None
 
 
 # Block types that may carry ``cache_control`` per the Anthropic prompt-caching
@@ -122,6 +153,22 @@ class NormalizedChatAnthropic(ChatAnthropic):
     override-the-payload pattern matches DeepSeekChatOpenAI /
     MinimaxChatOpenAI in openai_client.py.
     """
+
+    @model_validator(mode="before")
+    @classmethod
+    def _borrow_family_max_tokens(cls, values: Any) -> Any:
+        """Size ``max_tokens`` for IDs the SDK does not list, on every construction path.
+
+        Runs before ChatAnthropic's own default (4096 for unlisted IDs), so
+        live clients and the Message Batches adapter both get the family limit.
+        """
+        if isinstance(values, dict) and values.get("max_tokens") is None \
+                and values.get("max_tokens_to_sample") is None:
+            model = values.get("model") or values.get("model_name")
+            limit = _family_max_output_tokens(model) if isinstance(model, str) else None
+            if limit:
+                values = {**values, "max_tokens": limit}
+        return values
 
     def invoke(self, input, config=None, **kwargs):
         parent_invoke = super().invoke

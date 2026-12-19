@@ -20,8 +20,9 @@
 # TRADINGAGENTS_OPENAI_REASONING_EFFORT also sets Claude effort (default max).
 # TRADINGAGENTS_LLM_RPM controls per-worker request pacing.
 # TRADINGAGENTS_MAX_TOKENS overrides the output/reasoning budget. Unset, each
-# model gets its SDK maximum (128000 for Claude 5.5) and .env is ignored; set it
-# for model IDs the SDK does not know, which otherwise fall back to 4096.
+# model gets its SDK maximum (128000 for Claude 5.5) and .env is ignored. IDs
+# the SDK does not list borrow their family's limit (claude-fable-5-2 uses
+# claude-fable-5); set it only for a new family, which falls back to 4096.
 # TRADINGAGENTS_LLM_TIMEOUT sets the per-request timeout (1800s for Claude 5.5).
 
 # Parse the complete body before running; edits during a batch must not shift
