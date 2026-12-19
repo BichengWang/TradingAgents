@@ -110,7 +110,7 @@ if [ "$QUICK_MODEL" != "$DEEP_MODEL" ]; then
 fi
 GOOGLE_THINKING_LEVEL="${TRADINGAGENTS_GOOGLE_THINKING_LEVEL:-high}"
 ANALYSTS="${TRADINGAGENTS_ANALYSTS:-market,social,news,fundamentals}"
-DEPTH="${TRADINGAGENTS_DEPTH:-100}"
+DEPTH="${TRADINGAGENTS_DEPTH:-5}"  # the main graph must fit max_recur_limit (100)
 model_slug() {
   local slug="$1"
   slug="${slug//\//-}"

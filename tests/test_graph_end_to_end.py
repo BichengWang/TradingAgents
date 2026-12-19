@@ -320,6 +320,27 @@ def test_a_tool_limit_the_recursion_limit_cannot_hold_is_refused(tmp_path, monke
         _graph(tmp_path, monkeypatch, ScriptedModel(), max_tool_rounds=60, max_recur_limit=100)
 
 
+@pytest.mark.unit
+def test_a_debate_depth_the_recursion_limit_cannot_hold_is_refused(tmp_path, monkeypatch):
+    # 100 rounds needs 2*100 + 3*100 + 4 graph steps; the run would die at step 100.
+    with pytest.raises(ValueError, match="max_debate_rounds"):
+        _graph(tmp_path, monkeypatch, ScriptedModel(),
+               max_debate_rounds=100, max_risk_discuss_rounds=100)
+
+
+@pytest.mark.unit
+def test_the_tightest_accepted_recursion_limit_finishes_a_run(tmp_path, monkeypatch, offline):
+    # Two rounds take 2*2 + 3*2 + 4 = 14 steps; the guard accepts a limit of 15.
+    graph = _graph(tmp_path, monkeypatch, ScriptedModel(), max_tool_rounds=3,
+                   max_debate_rounds=2, max_risk_discuss_rounds=2, max_recur_limit=15)
+
+    state, _ = graph.propagate("NVDA", TRADE_DATE)
+
+    assert state["investment_debate_state"]["count"] == 4
+    assert state["risk_debate_state"]["count"] == 6
+    assert state["final_trade_decision"].strip()
+
+
 class TimedModel(ScriptedModel):
     """ScriptedModel that records each call's graph step, prompt and timing."""
 
