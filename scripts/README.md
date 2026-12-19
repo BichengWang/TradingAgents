@@ -44,7 +44,7 @@ The older `run_all_today.sh` has no proxy/direct selector.
 
 Without ticker arguments, the `run_missing_today_*` and `run_batch_*`
 launchers use `DEFAULT_TICKERS` from `default_tickers.sh`: every ticker group
-when the run date (`TRADINGAGENTS_DATE`, default today) is a Sunday, otherwise
+when the run date (`TRADINGAGENTS_DATE`, default today) is a Saturday, otherwise
 only `INDEX_TICKERS`.
 
 `run_missing_today_claude.sh` and `run_batch_claude.sh` run the index tickers
