@@ -93,7 +93,7 @@ model_slug() {
 MODEL_SLUG="$(model_slug "$DEEP_MODEL")"
 REPORT_GLOB="${DATE_SLUG}_${MODEL_SLUG}_*"
 if [ "$MODE" = proxy ]; then
-  CONCURRENCY="${CONCURRENCY:-20}"
+  CONCURRENCY="${CONCURRENCY:-100}"
   # The proxy can forward a Retry-After longer than the usual five-minute cap.
   export TRADINGAGENTS_RATE_LIMIT_MAX_WAIT="${TRADINGAGENTS_RATE_LIMIT_MAX_WAIT:-600}"
 else
