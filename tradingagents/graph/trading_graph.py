@@ -110,6 +110,17 @@ class TradingAgentsGraph:
             raise ValueError(
                 f"max_tool_rounds={max_tool_rounds} needs max_recur_limit above {2 * max_tool_rounds + 2}"
             )
+        # The main graph takes one step for the analysts, one per debate turn
+        # (two per research round, three per risk round), and one each for the
+        # Research Manager, Trader and Portfolio Manager.
+        debate_rounds = self.config["max_debate_rounds"]
+        risk_rounds = self.config["max_risk_discuss_rounds"]
+        graph_steps = 2 * debate_rounds + 3 * risk_rounds + 4
+        if graph_steps >= max_recur_limit:
+            raise ValueError(
+                f"max_debate_rounds={debate_rounds} and max_risk_discuss_rounds={risk_rounds} "
+                f"need max_recur_limit above {graph_steps}"
+            )
         self.graph_setup = GraphSetup(
             self.quick_thinking_llm,
             self.deep_thinking_llm,

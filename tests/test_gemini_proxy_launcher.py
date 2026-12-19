@@ -92,6 +92,7 @@ def test_launcher(tmp_path, mode, brew_status, check_only, probe_status):
         "uv": '''
 [ "$TRADINGAGENTS_REPORTS_DIR" = "$PWD/docs" ] || exit 2
 [ "$TRADINGAGENTS_LLM_PROVIDER" = google ] || exit 3
+case " $* " in *" --depth 5 "*) ;; *) exit 16 ;; esac  # rounds the recursion limit holds
 if [ "$TRADINGAGENTS_GEMINI_MODE" = proxy ]; then
   [ "$GOOGLE_API_KEY" = fixture-key ] || exit 4
   [ -z "${GEMINI_API_KEY:-}" ] || exit 9
