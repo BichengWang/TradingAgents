@@ -15,18 +15,27 @@ _RESET_TIME = re.compile(r"['\"]reset_time['\"]\s*:\s*['\"]([^'\"]+)['\"]")
 
 
 def probe_models(base_url: str, models: list[str], thinking_level: str, mode: str) -> None:
-    if mode == "proxy":
-        key = client_key()
+    http_options = types.HttpOptions(base_url=base_url or None, timeout=15000)
+    if mode == "vertex":
+        # Application Default Credentials; an explicit project wins over any
+        # GOOGLE_API_KEY in the environment.
+        project = os.environ.get("GOOGLE_CLOUD_PROJECT")
+        if not project:
+            raise ValueError("Vertex Gemini mode requires GOOGLE_CLOUD_PROJECT.")
+        client = genai.Client(
+            vertexai=True,
+            project=project,
+            location=os.environ.get("GOOGLE_CLOUD_LOCATION") or "global",
+            http_options=http_options,
+        )
     else:
-        key = os.environ.get("GOOGLE_API_KEY") or dotenv_values(".env").get("GOOGLE_API_KEY")
-        if not key:
-            raise ValueError("Direct Gemini mode requires GOOGLE_API_KEY in the environment or .env.")
-
-    client = genai.Client(
-        api_key=key,
-        vertexai=False,
-        http_options=types.HttpOptions(base_url=base_url, timeout=15000),
-    )
+        if mode == "proxy":
+            key = client_key()
+        else:
+            key = os.environ.get("GOOGLE_API_KEY") or dotenv_values(".env").get("GOOGLE_API_KEY")
+            if not key:
+                raise ValueError("Direct Gemini mode requires GOOGLE_API_KEY in the environment or .env.")
+        client = genai.Client(api_key=key, vertexai=False, http_options=http_options)
     config = types.GenerateContentConfig(
         max_output_tokens=64,
         thinking_config=types.ThinkingConfig(thinking_level=thinking_level),
@@ -37,6 +46,11 @@ def probe_models(base_url: str, models: list[str], thinking_level: str, mode: st
             client.models.generate_content(model=model, contents="Reply with OK only.", config=config)
         except Exception as exc:
             message = str(exc)
+            # The HTTP status, not a digit run that may sit in a project number.
+            code = getattr(exc, "code", None)
+            if not isinstance(code, int):
+                leading = re.match(r"\s*(\d{3})\b", message)
+                code = int(leading.group(1)) if leading else None
             if "Individual quota reached" in message or "model_cooldown" in message:
                 reset = _RESET_TIME.search(message)
                 wait = f" (resets in {reset.group(1)})" if reset else ""
@@ -44,14 +58,14 @@ def probe_models(base_url: str, models: list[str], thinking_level: str, mode: st
                     f"upstream quota exhausted{wait}; wait for its reset or use "
                     "a model/account with capacity"
                 )
-            elif "402" in message or "prepayment credits" in message:
+            elif code == 402 or "prepayment credits" in message:
                 reason = (
                     "Google prepayment credits are depleted; add credits at "
                     "https://ai.studio/projects or use a key with billing"
                 )
-            elif "429" in message or "RESOURCE_EXHAUSTED" in message:
+            elif code == 429 or "RESOURCE_EXHAUSTED" in message:
                 reason = "rate limited by the upstream provider"
-            elif "503" in message or "MODEL_CAPACITY_EXHAUSTED" in message:
+            elif code == 503 or "MODEL_CAPACITY_EXHAUSTED" in message:
                 reason = "no upstream capacity available"
             else:
                 reason = f"{type(exc).__name__}: {message[:200]}"
@@ -61,7 +75,7 @@ def probe_models(base_url: str, models: list[str], thinking_level: str, mode: st
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("proxy", "direct"), required=True)
+    parser.add_argument("--mode", choices=("proxy", "direct", "vertex"), required=True)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--thinking-level", required=True)
     parser.add_argument("models", nargs="+")

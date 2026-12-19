@@ -34,6 +34,11 @@ bash scripts/run_missing_today_gpt.sh --check-only
 `TRADINGAGENTS_GPT_MODE` override the shared setting for their own launcher.
 Each mode accepts `proxy` or `direct`. Direct mode uses the corresponding
 provider API key from the environment or project `.env`.
+`TRADINGAGENTS_GEMINI_MODE` also accepts `vertex`: Gemini on Vertex AI, signed
+in with `gcloud auth application-default login` and billed to
+`GOOGLE_CLOUD_PROJECT` (environment, then `.env`, then gcloud's current
+project). `GOOGLE_CLOUD_LOCATION` defaults to `global`, the only location that
+serves Gemini 4.
 The older `run_all_today.sh` has no proxy/direct selector.
 
 Without ticker arguments, the `run_missing_today_*` and `run_batch_*`

@@ -11,6 +11,8 @@ prompts for it automatically instead of failing on first API call.
 
 from __future__ import annotations
 
+import os
+
 PROVIDER_API_KEY_ENV: dict[str, str | None] = {
     "openai":     "OPENAI_API_KEY",
     "anthropic":  "ANTHROPIC_API_KEY",
@@ -50,9 +52,16 @@ def get_api_key_env(provider: str) -> str | None:
     """Return the env var name for `provider`'s API key, or None if not applicable.
 
     Unknown providers also return None — callers should treat that as
-    "no key check possible" rather than as "no key required".
+    "no key check possible" rather than as "no key required". Google on Vertex
+    AI (``GOOGLE_GENAI_USE_VERTEXAI`` true) signs in with Application Default
+    Credentials, so like Bedrock it has no key.
     """
-    return PROVIDER_API_KEY_ENV.get(provider.lower())
+    provider = provider.lower()
+    if provider == "google" and os.environ.get(
+        "GOOGLE_GENAI_USE_VERTEXAI", ""
+    ).lower() in ("true", "1", "yes"):
+        return None
+    return PROVIDER_API_KEY_ENV.get(provider)
 
 
 def is_anthropic_setup_token(api_key: str) -> bool:

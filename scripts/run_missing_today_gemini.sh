@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Run missing Gemini reports through CLIProxyAPI (default) or Google directly.
+# Run missing Gemini reports through CLIProxyAPI (default), Google directly, or Vertex AI.
 # Usage:
 #   bash scripts/run_missing_today_gemini.sh --check-only
 #   bash scripts/run_missing_today_gemini.sh NVDA AMD
 #   TRADINGAGENTS_MODE=direct bash scripts/run_missing_today_gemini.sh
+#   TRADINGAGENTS_GEMINI_MODE=vertex bash scripts/run_missing_today_gemini.sh
 # --check-only verifies model access with a small Gemini request.
+# vertex signs in with gcloud Application Default Credentials and bills
+# GOOGLE_CLOUD_PROJECT (environment, then .env, then gcloud's current project).
+# Gemini 4 is served only from GOOGLE_CLOUD_LOCATION=global, the default.
 # TODO: gemini 4 not work yet, use cmd following:
 #  TRADINGAGENTS_DEEP_MODEL=gemini-4-neon-xhigh TRADINGAGENTS_QUICK_MODEL=gemini-4-hydrogen-xhigh GOOGLE_API_KEY={YOUR_API_KEY} TRADINGAGENTS_GEMINI_MODE=direct \
 #   bash scripts/run_missing_today_gemini.sh
@@ -38,15 +42,26 @@ case "$MODE" in
     BACKEND_URL="${TRADINGAGENTS_LLM_BACKEND_URL:-https://generativelanguage.googleapis.com}"
     DEFAULT_CONCURRENCY=10
     DEFAULT_MODEL="gemini-4-neon" ;;
-  *) echo "TRADINGAGENTS_GEMINI_MODE/TRADINGAGENTS_MODE must be proxy or direct" >&2; exit 1 ;;
+  vertex)
+    BACKEND_URL="${TRADINGAGENTS_LLM_BACKEND_URL:-}"  # empty: the SDK's Vertex endpoint
+    DEFAULT_CONCURRENCY=10
+    DEFAULT_MODEL="gemini-4-neon" ;;
+  *) echo "TRADINGAGENTS_GEMINI_MODE/TRADINGAGENTS_MODE must be proxy, direct or vertex" >&2; exit 1 ;;
 esac
 PYTHON="${TRADINGAGENTS_PYTHON:-$ROOT/.venv/bin/python}"
-export GOOGLE_GENAI_USE_VERTEXAI=false
+if [ "$MODE" = vertex ]; then
+  export GOOGLE_GENAI_USE_VERTEXAI=true
+else
+  export GOOGLE_GENAI_USE_VERTEXAI=false
+fi
 CHECK_ONLY=0
 if [ "${1:-}" = "--check-only" ]; then
   CHECK_ONLY=1
   shift
 fi
+dotenv_get() {  # dotenv_get NAME: NAME's value in .env, empty when unset
+  "$PYTHON" -c 'import sys; from dotenv import dotenv_values; print(dotenv_values(".env").get(sys.argv[1]) or "")' "$1" 2>/dev/null
+}
 model_preflight() {
   if ! command -v "$PYTHON" >/dev/null 2>&1; then
     echo "Python not found: $PYTHON; set TRADINGAGENTS_PYTHON." >&2
@@ -63,6 +78,18 @@ model_preflight() {
     export CLIPROXY_API_KEY
     export GOOGLE_API_KEY="$CLIPROXY_API_KEY"
     "$PYTHON" scripts/claude_proxy.py --provider gemini --base-url "$BACKEND_URL" "${MODELS[@]}" || return 1
+  elif [ "$MODE" = vertex ]; then
+    # Environment first, then .env (the workers would read it too), then gcloud.
+    : "${GOOGLE_CLOUD_PROJECT:=$(dotenv_get GOOGLE_CLOUD_PROJECT)}"
+    : "${GOOGLE_CLOUD_PROJECT:=$(gcloud config get-value project 2>/dev/null)}"
+    : "${GOOGLE_CLOUD_LOCATION:=$(dotenv_get GOOGLE_CLOUD_LOCATION)}"
+    export GOOGLE_CLOUD_LOCATION="${GOOGLE_CLOUD_LOCATION:-global}"
+    if [ -z "${GOOGLE_CLOUD_PROJECT:-}" ]; then
+      echo "Vertex AI needs a project: set GOOGLE_CLOUD_PROJECT (environment or .env) or run: gcloud config set project <id>" >&2
+      return 1
+    fi
+    export GOOGLE_CLOUD_PROJECT
+    echo "Vertex AI selected: project ${GOOGLE_CLOUD_PROJECT}, location ${GOOGLE_CLOUD_LOCATION}."
   else
     echo "Direct Google API selected."
   fi

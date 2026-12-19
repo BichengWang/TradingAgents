@@ -46,8 +46,17 @@ def test_every_select_llm_provider_choice_has_an_entry():
         ("openrouter", "OPENROUTER_API_KEY"),
     ],
 )
-def test_known_providers_resolve(provider, env_var):
+def test_known_providers_resolve(monkeypatch, provider, env_var):
+    monkeypatch.delenv("GOOGLE_GENAI_USE_VERTEXAI", raising=False)
     assert get_api_key_env(provider) == env_var
+
+
+@pytest.mark.parametrize("flag,env_var", [
+    ("true", None), ("1", None), ("YES", None), ("false", "GOOGLE_API_KEY"), ("", "GOOGLE_API_KEY"),
+])
+def test_google_on_vertex_has_no_key(monkeypatch, flag, env_var):
+    monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", flag)
+    assert get_api_key_env("google") == env_var
 
 
 def test_ollama_has_no_key():
@@ -86,6 +95,13 @@ def test_ensure_api_key_no_op_for_ollama(monkeypatch, prompts):
         result = prompts.ensure_api_key("ollama")
     assert result is None
     mock_q.password.assert_not_called()
+
+
+def test_ensure_api_key_skips_google_on_vertex_without_terminal(monkeypatch, prompts):
+    monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", "true")
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    with patch.object(prompts.sys.stdin, "isatty", return_value=False):
+        assert prompts.ensure_api_key("google") is None
 
 
 def test_ensure_api_key_unknown_provider_no_prompt(monkeypatch, prompts):
