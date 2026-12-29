@@ -10,6 +10,8 @@ the routing layer treats it as "unavailable" rather than a hard crash.
 """
 import logging
 import os
+import random
+import time
 from datetime import datetime, timedelta
 
 import pytz
@@ -30,6 +32,10 @@ FRED_TZ = pytz.timezone("America/Chicago")
 # Network timeout (seconds) so a stalled request can't hang the agents,
 # mirroring the Alpha Vantage client.
 REQUEST_TIMEOUT = 30
+
+# FRED limits each key to a number of requests per minute, which parallel runs
+# sharing one key exceed. These waits (seconds, plus jitter) outlast the minute.
+RATE_LIMIT_DELAYS = (5, 10, 20, 40)
 
 # Default trailing window when the caller does not specify one. A year captures
 # the trend and the year-over-year base for most monthly/quarterly series.
@@ -146,13 +152,20 @@ def _fred_today() -> str:
 def _request(path: str, params: dict) -> dict:
     """GET a FRED endpoint, surfacing FRED's JSON error body on a bad request."""
     api_key = get_api_key()
-    response = get_scrubbed(
-        f"{FRED_API_BASE}/{path}",
-        params={**params, "api_key": api_key, "file_type": "json"},
-        timeout=REQUEST_TIMEOUT,
-        secret=api_key,
-        passthrough=(400,),
-    )
+    for delay in (*RATE_LIMIT_DELAYS, None):
+        response = get_scrubbed(
+            f"{FRED_API_BASE}/{path}",
+            params={**params, "api_key": api_key, "file_type": "json"},
+            timeout=REQUEST_TIMEOUT,
+            secret=api_key,
+            # The last attempt raises a 429 like any other HTTP error.
+            passthrough=(400,) if delay is None else (400, 429),
+        )
+        if response.status_code != 429:
+            break
+        delay += random.uniform(0, delay / 2)
+        logger.warning("FRED rate limited, retrying in %.0fs", delay)
+        time.sleep(delay)
     # FRED returns 400 with a JSON {"error_message": ...} for unknown series IDs
     # or malformed params; turn that into a clear, actionable error.
     if response.status_code == 400:

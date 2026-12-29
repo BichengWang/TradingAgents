@@ -306,3 +306,40 @@ def test_error_without_the_key_in_its_message_still_drops_the_request():
          pytest.raises(rq.Timeout) as caught:
         fred._request("series", {"series_id": "DGS10"})
     assert caught.value.request is None
+
+
+@pytest.mark.unit
+class TestRateLimitRetry:
+    """Parallel runs share one key, so a 429 is waited out, not a missing series."""
+
+    def _request(self, statuses):
+        responses = []
+        for status in statuses:
+            response = mock.Mock(status_code=status)
+            response.json.return_value = _META
+            if status >= 400:
+                response.raise_for_status.side_effect = requests.HTTPError(
+                    f"{status} for url: https://api.stlouisfed.org/fred/series?api_key={_KEY}")
+            responses.append(response)
+        with mock.patch.dict("os.environ", {"FRED_API_KEY": _KEY}), \
+             mock.patch("tradingagents.dataflows.net.requests.get", side_effect=responses), \
+             mock.patch.object(fred.time, "sleep") as sleep:
+            try:
+                return fred._request("series", {"series_id": "DGS10"}), sleep
+            except requests.HTTPError as exc:
+                return exc, sleep
+
+    def test_429_then_success_returns_the_data(self):
+        result, sleep = self._request([429, 429, 200])
+        assert result == _META
+        assert sleep.call_count == 2
+
+    def test_persistent_429_raises_without_the_key(self):
+        result, sleep = self._request([429] * (len(fred.RATE_LIMIT_DELAYS) + 1))
+        assert isinstance(result, requests.HTTPError) and _KEY not in str(result)
+        assert sum(call.args[0] for call in sleep.call_args_list) >= 60
+
+    def test_other_errors_are_not_retried(self):
+        result, sleep = self._request([502])
+        assert isinstance(result, requests.HTTPError)
+        sleep.assert_not_called()
