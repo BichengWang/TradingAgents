@@ -84,9 +84,9 @@ model_preflight() {
     "${PYTHON[@]}" -m scripts.anthropic_model_probe --base-url "$BACKEND_URL" "$@"
   fi
 }
-DEEP_MODEL="${TRADINGAGENTS_DEEP_MODEL:-claude-opus-5-5}"
-INDEX_DEEP_MODEL="${TRADINGAGENTS_INDEX_DEEP_MODEL:-claude-fable-5-2}"
-QUICK_MODEL="${TRADINGAGENTS_QUICK_MODEL:-claude-sonnet-5-5}"
+DEEP_MODEL="${TRADINGAGENTS_DEEP_MODEL:-claude-opus-5-6}"
+INDEX_DEEP_MODEL="${TRADINGAGENTS_INDEX_DEEP_MODEL:-claude-opus-5-6}"
+QUICK_MODEL="${TRADINGAGENTS_QUICK_MODEL:-claude-sonnet-5-6}"
 # xhigh thinking counts against max_tokens: a small .env cap (e.g. 8192) lets
 # thinking consume it and return no answer (stop reason: max_tokens). An empty
 # export keeps .env from filling it, so the SDK uses each model's maximum.
