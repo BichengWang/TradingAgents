@@ -222,6 +222,7 @@ fi
 read_into DEEP_MODELS < <(worker_models "${TODO[@]}" | awk '!seen[$2]++ { print $2 }')
 model_preflight "$QUICK_MODEL" "${DEEP_MODELS[@]}" || exit 1
 if [ "$CHECK_ONLY" -eq 1 ]; then exit 0; fi
+source "$ROOT/scripts/track_record.sh"
 mkdir -p "$LOGDIR" || exit 1
 echo "Pass 1: ${#TODO[@]} ticker(s) missing for ${DATE} ${MODEL_LABEL}, concurrency=${CONCURRENCY}"
 echo "  ${TODO[*]}"

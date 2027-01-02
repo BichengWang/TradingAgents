@@ -110,6 +110,7 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
   proxy_preflight
   exit $?
 fi
+source "$ROOT/scripts/track_record.sh"
 
 # Keep uv and TradingAgents runtime state inside the repository by default.
 # This makes scheduled/sandboxed runs independent of access to ~/.cache and

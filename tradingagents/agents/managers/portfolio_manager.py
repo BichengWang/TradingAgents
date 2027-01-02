@@ -24,6 +24,7 @@ from tradingagents.agents.structured import (
     bind_structured,
     invoke_structured_decision,
 )
+from tradingagents.agents.track_record import get_track_record_from_state
 
 
 def create_portfolio_manager(llm):
@@ -46,6 +47,8 @@ def create_portfolio_manager(llm):
             if past_context
             else ""
         )
+        track_record = get_track_record_from_state(state)
+        track_record = f"{track_record}\n" if track_record else ""
 
         prompt = f"""As the Portfolio Manager, synthesize the risk analysts' debate and deliver the final trading decision.
 
@@ -62,7 +65,7 @@ def create_portfolio_manager(llm):
 - Trader's transaction proposal: **{trader_plan}**
 - Technical Market Report (source for the latest verified close):\n{market_report}
 - Fundamentals Report (source for valuation evidence):\n{fundamentals_report}
-{lessons_line}
+{lessons_line}{track_record}
 **Risk Analysts Debate History:**
 {history}
 

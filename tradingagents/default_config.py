@@ -29,6 +29,7 @@ _ENV_OVERRIDES = {
     "TRADINGAGENTS_LLM_TIMEOUT":         "llm_timeout",
     "TRADINGAGENTS_SENTIMENT_INCLUDE_REDDIT": "sentiment_include_reddit",
     "TRADINGAGENTS_EXECUTION_MODE":       "execution_mode",
+    "TRADINGAGENTS_TRACK_RECORD":         "track_record_path",
     # Provider-specific reasoning/thinking knobs (None = each provider's own
     # default). Settable here for non-interactive runs; the CLI also offers an
     # interactive choice, which is skipped when the matching var is set.
@@ -93,6 +94,7 @@ def build_default_config() -> dict:
         # the oldest resolved entries are pruned once this limit is exceeded.
         # Pending entries are never pruned. None disables rotation entirely.
         "memory_log_max_entries": None,
+        "track_record_path": "",
         # LLM settings
         "llm_provider": "openai",
         "deep_think_llm": "gpt-6-sol",

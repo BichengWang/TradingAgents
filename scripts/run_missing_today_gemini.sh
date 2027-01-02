@@ -136,6 +136,7 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
   model_preflight
   exit $?
 fi
+source "$ROOT/scripts/track_record.sh"
 LOGDIR="${TA_LOGDIR:-/tmp/ta_runlogs/gemini/$DATE_SLUG/$MODEL_SLUG}"
 mkdir -p "$LOGDIR" || exit 1
 

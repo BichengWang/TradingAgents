@@ -48,7 +48,7 @@ def repo(tmp_path):
     root = tmp_path / 'repo with spaces'
     (root / 'scripts').mkdir(parents=True)
     (root / 'bin').mkdir()
-    for name in LAUNCHERS + ['default_tickers.sh', 'report_guard.py']:
+    for name in LAUNCHERS + ['default_tickers.sh', 'report_guard.py', 'track_record.sh']:
         shutil.copy2(ROOT / 'scripts' / name, root / 'scripts' / name)
     (root / "cli").mkdir(exist_ok=True)
     for helper in ("__init__.py", "report_fields.py"):
@@ -95,6 +95,7 @@ for stage in ("complete_report.md", "1_analysts/market.md", "3_trading/trader.md
     env = {
         'PATH': str(root / 'bin') + os.pathsep + os.defpath,
         'TRADINGAGENTS_MODE': 'direct',
+        'TRADINGAGENTS_TRACK_RECORD': '',
         'TRADINGAGENTS_PYTHON': '/usr/bin/true',
         'TRADINGAGENTS_DATE': '2000-01-01',
         'TRADINGAGENTS_DEEP_MODEL': 'provider/model.1:tag',

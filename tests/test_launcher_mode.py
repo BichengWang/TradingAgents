@@ -33,6 +33,7 @@ def test_shared_mode_and_provider_override(tmp_path, provider, shared, specific,
     script = root / f"scripts/run_missing_today_{provider}.sh"
     shutil.copy2(ROOT / script.relative_to(root), script)
     shutil.copy2(ROOT / "scripts/default_tickers.sh", root / "scripts/default_tickers.sh")
+    shutil.copy2(ROOT / "scripts/track_record.sh", root / "scripts/track_record.sh")
 
     brew = root / "bin/brew"
     brew.write_text('#!/bin/bash\necho brew >> "$CAPTURE"\n')
@@ -47,6 +48,7 @@ def test_shared_mode_and_provider_override(tmp_path, provider, shared, specific,
     capture = root / "calls"
     env = {
         "PATH": str(root / "bin") + os.pathsep + os.defpath,
+        "TRADINGAGENTS_TRACK_RECORD": "",
         "TRADINGAGENTS_PYTHON": str(python),
         "CAPTURE": str(capture),
     }
@@ -88,6 +90,7 @@ def test_no_arguments_uses_all_shared_tickers(tmp_path, provider):
     script = root / f"scripts/run_missing_today_{provider}.sh"
     shutil.copy2(ROOT / script.relative_to(root), script)
     shutil.copy2(ROOT / "scripts/report_guard.py", root / "scripts/report_guard.py")
+    shutil.copy2(ROOT / "scripts/track_record.sh", root / "scripts/track_record.sh")
     (root / "cli").mkdir(exist_ok=True)
     for helper in ("__init__.py", "report_fields.py"):
         shutil.copy2(ROOT / "cli" / helper, root / "cli" / helper)
@@ -106,6 +109,7 @@ def test_no_arguments_uses_all_shared_tickers(tmp_path, provider):
         ["bash", str(script)], cwd=tmp_path,
         env={
             "PATH": os.defpath,
+            "TRADINGAGENTS_TRACK_RECORD": "",
             "TRADINGAGENTS_MODE": "direct",
             "TRADINGAGENTS_PYTHON": "/usr/bin/true",
             "TRADINGAGENTS_DATE": "2000-01-01",
@@ -125,7 +129,7 @@ def run_worker(tmp_path):
     (root / "scripts").mkdir(parents=True)
     (root / "bin").mkdir()
     for name in ("run_missing_today_claude.sh", "run_missing_today_gpt.sh", "run_missing_today_gemini.sh",
-                 "report_guard.py", "default_tickers.sh"):
+                 "report_guard.py", "default_tickers.sh", "track_record.sh"):
         shutil.copy2(ROOT / "scripts" / name, root / "scripts" / name)
     (root / "cli").mkdir(exist_ok=True)
     for helper in ("__init__.py", "report_fields.py"):
@@ -147,6 +151,7 @@ done
     def run(provider, mode, settings):
         env = {
             "PATH": str(root / "bin") + os.pathsep + os.defpath,
+            "TRADINGAGENTS_TRACK_RECORD": "",
             "TRADINGAGENTS_MODE": mode,
             "TRADINGAGENTS_PYTHON": "/usr/bin/true",
             "TRADINGAGENTS_DATE": "2000-01-01",

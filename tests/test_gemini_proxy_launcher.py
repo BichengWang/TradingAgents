@@ -81,6 +81,7 @@ def test_launcher(tmp_path, mode, brew_status, check_only, probe_status):
     script = root / "scripts/run_missing_today_gemini.sh"
     shutil.copy2(ROOT / "scripts/run_missing_today_gemini.sh", script)
     shutil.copy2(ROOT / "scripts/default_tickers.sh", root / "scripts/default_tickers.sh")
+    shutil.copy2(ROOT / "scripts/track_record.sh", root / "scripts/track_record.sh")
     shutil.copy2(ROOT / "scripts/report_guard.py", root / "scripts/report_guard.py")
     (root / "cli").mkdir()
     for helper in ("__init__.py", "report_fields.py"):
@@ -121,6 +122,7 @@ done
         p.chmod(0o755)
     capture = root / "calls"
     env = {"PATH": str(root / "bin") + os.pathsep + os.defpath,
+           "TRADINGAGENTS_TRACK_RECORD": "",
            "TRADINGAGENTS_PYTHON": str(root / "bin/python"),
            "TRADINGAGENTS_GEMINI_MODE": mode, "BREW_STATUS": brew_status,
            "PROBE_STATUS": probe_status,
@@ -160,6 +162,7 @@ def test_mode_default_model(tmp_path, mode):
     capture = root / "probe_args"
     env = {
         "PATH": str(root / "bin") + os.pathsep + os.defpath,
+        "TRADINGAGENTS_TRACK_RECORD": "",
         "TRADINGAGENTS_PYTHON": str(python),
         "TRADINGAGENTS_GEMINI_MODE": mode,
         "CAPTURE": str(capture),
@@ -201,6 +204,7 @@ def test_vertex_project_source(tmp_path, env_project, dotenv, gcloud_project, ex
     capture = root / "probe_env"
     env = {
         "PATH": str(root / "bin") + os.pathsep + os.defpath,
+        "TRADINGAGENTS_TRACK_RECORD": "",
         "TRADINGAGENTS_PYTHON": str(root / "bin/python"),
         "TRADINGAGENTS_GEMINI_MODE": "vertex",
         "CAPTURE": str(capture), "DOTENV": dotenv, "GCLOUD_PROJECT": gcloud_project,

@@ -11,18 +11,24 @@ from tradingagents.dataflows.vendors.yahoo.fundamentals import get_company_profi
 logger = logging.getLogger(__name__)
 
 
+def market_benchmark(ticker: str) -> str | None:
+    """The index a ticker is rated against, or None when the ticker is that index."""
+    from tradingagents.dataflows.config import get_config
+    from tradingagents.dataflows.symbols import normalize_symbol
+    from tradingagents.memory.settlement import resolve_benchmark
+
+    benchmark = resolve_benchmark(ticker, get_config())
+    return None if normalize_symbol(ticker) == normalize_symbol(benchmark) else benchmark
+
+
 def rating_scale(ticker: str) -> str:
     """What the five ratings mean, in the terms they are scored in: performance against the market.
 
     Defined as position actions, nearly every rating became Underweight in a falling market and
     they stopped telling stronger stocks from weaker ones.
     """
-    from tradingagents.dataflows.config import get_config
-    from tradingagents.dataflows.symbols import normalize_symbol
-    from tradingagents.memory.settlement import resolve_benchmark
-
-    benchmark = resolve_benchmark(ticker, get_config())
-    if normalize_symbol(ticker) == normalize_symbol(benchmark):
+    benchmark = market_benchmark(ticker)
+    if benchmark is None:
         return f"""**Rating Scale** (use exactly one). {ticker} is the market benchmark itself, so the rating forecasts its own direction over the next 1 to 3 months.
 - **Buy**: expected to rise clearly
 - **Overweight**: expected to rise modestly

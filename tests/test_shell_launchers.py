@@ -32,6 +32,7 @@ def test_edit_during_worker_preserves_completion(tmp_path, name, worker_fails):
     script = root / "scripts" / name
     shutil.copy2(ROOT / "scripts" / name, script)
     shutil.copy2(ROOT / "scripts/default_tickers.sh", root / "scripts/default_tickers.sh")
+    shutil.copy2(ROOT / "scripts/track_record.sh", root / "scripts/track_record.sh")
     shutil.copy2(ROOT / "scripts/report_guard.py", root / "scripts/report_guard.py")
     (root / "cli").mkdir(exist_ok=True)
     for helper in ("__init__.py", "report_fields.py"):
@@ -77,6 +78,7 @@ for stage in ("complete_report.md", "1_analysts/market.md", "3_trading/trader.md
 
     env = {
         "PATH": str(root / "bin") + os.pathsep + os.defpath,
+        "TRADINGAGENTS_TRACK_RECORD": "",
         "TRADINGAGENTS_MODE": "direct",
         "TRADINGAGENTS_PYTHON": str(root / "bin/probe-python"),
         "TRADINGAGENTS_DATE": "20000101",  # compact form must be normalized
@@ -127,3 +129,89 @@ def test_invalid_date_fails_before_work(tmp_path, name):
                             env=env, capture_output=True, text=True, timeout=30)
     assert result.returncode == 1
     assert "TRADINGAGENTS_DATE must be YYYY-MM-DD or YYYYMMDD" in result.stderr
+
+
+@pytest.mark.parametrize("provider", ["claude", "gpt", "gemini"])
+@pytest.mark.parametrize("scenario", [
+    "download", "failed_cached", "failed_empty", "explicit_empty", "explicit_path", "dotenv", "check_only",
+])
+def test_track_record_download(tmp_path, provider, scenario):
+    root = tmp_path / "repo with spaces"
+    (root / "scripts").mkdir(parents=True)
+    (root / "bin").mkdir()
+    name = f"run_missing_today_{provider}.sh"
+    for helper in (name, "default_tickers.sh", "report_guard.py", "track_record.sh"):
+        shutil.copy2(ROOT / "scripts" / helper, root / "scripts" / helper)
+    (root / "cli").mkdir()
+    for helper in ("__init__.py", "report_fields.py"):
+        shutil.copy2(ROOT / "cli" / helper, root / "cli" / helper)
+    programs = {
+        "curl": '''#!/bin/bash
+printf '%s\\n' "$*" >> "$DOWNLOADS"
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = --output ]; then shift; output="$1"; fi
+  shift
+done
+printf '%s' '{"sessions":42,"rows":[]}' > "$output"
+case "$SCENARIO" in failed_*) exit 22 ;; esac
+''',
+        "uv": '''#!/bin/bash
+printf '<%s>\\n' "${TRADINGAGENTS_TRACK_RECORD-unset}" >> "$WORKERS"
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = --ticker ]; then shift; ticker="$1"; fi
+  shift
+done
+report="docs/$ticker/20000101_fixture-model_20000102_030405"
+mkdir -p "$report/1_analysts" "$report/3_trading" "$report/5_portfolio"
+for stage in complete_report.md 1_analysts/market.md 3_trading/trader.md 5_portfolio/decision.md; do
+  echo "Price Target: 120" > "$report/$stage"
+done
+''',
+    }
+    for program, body in programs.items():
+        path = root / "bin" / program
+        path.write_text(body)
+        path.chmod(0o755)
+    cached = root / ".tradingagents/track-record.json"
+    if scenario == "failed_cached":
+        cached.parent.mkdir()
+        cached.write_text("last good copy")
+    env = {
+        "PATH": str(root / "bin") + os.pathsep + os.defpath,
+        "TRADINGAGENTS_MODE": "direct", "TRADINGAGENTS_PYTHON": "/usr/bin/true",
+        "TRADINGAGENTS_DATE": "2000-01-01", "TRADINGAGENTS_DEEP_MODEL": "fixture-model",
+        "TRADINGAGENTS_TRACK_RECORD_URL": "https://fixture.invalid/record.json",
+        "TA_LOGDIR": str(root / "logs"), "SCENARIO": scenario,
+        "DOWNLOADS": str(root / "downloads"), "WORKERS": str(root / "workers"),
+    }
+    if scenario.startswith("explicit_"):
+        env["TRADINGAGENTS_TRACK_RECORD"] = "" if scenario == "explicit_empty" else "/own record.json"
+    if scenario == "dotenv":
+        (root / ".env").write_text("TRADINGAGENTS_TRACK_RECORD=\n")
+    args = ["--check-only"] if scenario == "check_only" else ["NVDA", "AMD"]
+    result = subprocess.run(["/bin/bash", str(root / "scripts" / name), *args],
+                            env=env, capture_output=True, text=True, timeout=10)
+    assert result.returncode == 0, result.stdout + result.stderr
+    downloads = root / "downloads"
+    if scenario in ("download", "failed_cached", "failed_empty"):
+        assert len(downloads.read_text().splitlines()) == 1
+        assert env["TRADINGAGENTS_TRACK_RECORD_URL"] in downloads.read_text()
+    else:
+        assert not downloads.exists()
+    if scenario == "check_only":
+        assert not (root / "workers").exists()
+        assert not cached.exists()
+        return
+    expected = {
+        "download": str(cached), "failed_cached": str(cached), "failed_empty": "",
+        "explicit_empty": "", "explicit_path": "/own record.json", "dotenv": "unset",
+    }[scenario]
+    assert (root / "workers").read_text().splitlines() == [f"<{expected}>"] * 2
+    if scenario == "download":
+        assert cached.read_text() == '{"sessions":42,"rows":[]}'
+    elif scenario == "failed_cached":
+        assert cached.read_text() == "last good copy"
+    else:
+        assert not cached.exists()
+    assert list(cached.parent.glob("track-record.json.*")) == []
+    assert result.stderr.count("Warning:") == int(scenario.startswith("failed_"))
