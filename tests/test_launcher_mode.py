@@ -178,7 +178,7 @@ def test_claude_workers_receive_output_budget(run_worker, token_budget, effort):
 
 
 @pytest.mark.parametrize("mode,settings,concurrency,wait", [
-    ("proxy", {}, 20, "600"),
+    ("proxy", {}, 100, "600"),
     ("direct", {}, 100, "unset"),
     ("proxy", {"CONCURRENCY": "4", "TRADINGAGENTS_RATE_LIMIT_MAX_WAIT": "75",
                "TRADINGAGENTS_MAX_TOKENS": "8192"}, 4, "75"),
