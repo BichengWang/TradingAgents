@@ -214,6 +214,8 @@ def test_horizon_months_handles_year_ranges():
 
     assert builder.horizon_months("3-5 years") == 48.0
     assert builder.horizon_months("60d") == 60.0 / 30.4375
+    assert builder.horizon_months("60 days") == 60.0 / 30.4375
+    assert builder.horizon_months("8 weeks") == 8.0 * 12.0 / 52.0
     assert builder.horizon_months("12+m") == 12.0
     assert builder.horizon_months("1-2 quarters (Q2 earnings is the decision gate)") == 4.5
     assert builder.horizon_months("Through Q2 2026 earnings") == 3.0

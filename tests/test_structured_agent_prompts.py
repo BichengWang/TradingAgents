@@ -90,6 +90,7 @@ def test_portfolio_manager_prompt_states_constraint():
             executive_summary="x",
             investment_thesis="y",
             price_target=100.0,
+            time_horizon="3 months",
         ),
     )
     risk = {

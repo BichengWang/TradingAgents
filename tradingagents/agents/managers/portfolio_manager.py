@@ -10,11 +10,12 @@ free-text generation and the rating is read from that text.
 
 from __future__ import annotations
 
-from cli.report_fields import require_price_target
+from cli.report_fields import require_forecast_contract
 from tradingagents.agents.context import (
     get_instrument_context_from_state,
     get_language_instruction,
     get_portfolio_context_from_state,
+    rating_scale,
 )
 from tradingagents.agents.rating import parse_rating
 from tradingagents.agents.schemas import PortfolioDecision, render_pm_decision
@@ -54,12 +55,7 @@ def create_portfolio_manager(llm):
 
 ---
 
-**Rating Scale** (use exactly one):
-- **Buy**: Strong conviction to enter or add to position
-- **Overweight**: Favorable outlook, gradually increase exposure
-- **Hold**: Maintain current position, no action needed
-- **Underweight**: Reduce exposure, take partial profits
-- **Sell**: Exit position or avoid entry
+{rating_scale(state["company_of_interest"])}
 
 **Context:**
 - Research Manager's investment plan: **{research_plan}**
@@ -82,9 +78,9 @@ Write these sections, in this order, starting with the rating on its own line:
 - **Executive Summary**: the call and how to act on it
 - **Investment Thesis**: the evidence that decided it, what would change it, and the source or calculation supporting the price target
 - **Current Price**: latest verified close from the technical market report, or not provided
-- **Price Target**: required — exactly one positive absolute number in the quote currency (no range, no "not provided"). Derive it from the supplied evidence, using the first method the reports support: (1) a valuation objective (forward EPS or FCF × a multiple, an analyst consensus or fair value cited in the reports); (2) a technical objective (resistance, prior high or low, moving average, measured move); (3) the latest close adjusted by the move your rating and horizon imply. Show the method and inputs in the Investment Thesis. Incomplete or stale data lowers Confidence; it is not a reason to omit the target. Never copy the current, entry or stop price as the target.
+- **Price Target**: required — exactly one positive absolute number in the quote currency (no range, no "not provided"): the price you expect at the end of the Time Horizon, your central case rather than a best case. Derive it from the supplied evidence, using the first method the reports support: (1) a valuation objective (forward EPS or FCF × a multiple, an analyst consensus or fair value cited in the reports); (2) a technical objective (resistance, prior high or low, moving average, measured move); (3) the latest close adjusted by the move your rating and horizon imply. Show the method and inputs in the Investment Thesis. Incomplete or stale data lowers Confidence; it is not a reason to omit the target. Never copy the current, entry or stop price as the target.
 - **Confidence**: Low / Medium / High based on the final decision's evidence and data quality
-- **Time Horizon**: numeric duration and units (e.g. 3-6 months), or not provided if unsupported
+- **Time Horizon**: required — one duration or range between 1 and 3 months, with a number and a unit (e.g. 6-8 weeks, 3 months). The forecast is scored when the longest duration you state ends.
 
 {NO_EXTERNAL_TOOLS}{get_language_instruction()}"""
 
@@ -94,14 +90,15 @@ Write these sections, in this order, starting with the rating on its own line:
             prompt,
             render_pm_decision,
             "Portfolio Manager",
-            validate=require_price_target,
-            retry_prompt=prompt + "\n\nCorrection required: the previous attempt did not produce a valid "
-            "Price Target. Return the full decision with **Price Target**: one positive "
+            validate=require_forecast_contract,
+            retry_prompt=prompt + "\n\nCorrection required: the previous attempt did not give both a valid "
+            "Price Target and a valid Time Horizon. Return the full decision with **Price Target**: one positive "
             "absolute number. Derive it from the supplied analyst evidence with the first "
             "method the reports support (valuation objective, technical objective, or the "
             "latest close adjusted by the move your rating and horizon imply) and show the "
             "calculation in the Investment Thesis. Weak or stale evidence means Confidence: "
-            "Low, not a missing target. Do not copy the current/entry/stop price.",
+            "Low, not a missing target. Do not copy the current/entry/stop price. "
+            "Give **Time Horizon** as one duration or range between 1 and 3 months, with a number and a unit.",
         )
         # The typed rating is the decision; the rendered text only carries it.
         # Read back from text, a rating the thesis quotes could replace it.

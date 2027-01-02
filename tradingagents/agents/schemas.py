@@ -114,6 +114,8 @@ class ResearchPlan(BaseModel):
 
     recommendation: PortfolioRating = Field(
         description=(
+            "A forecast for the next 1 to 3 months on the prompt's rating scale: performance "
+            "against the market, or the market's own direction when the instrument is the benchmark. "
             "The investment recommendation. Exactly one of Buy / Overweight / "
             "Hold / Underweight / Sell. Conflicting arguments alone are not a "
             "reason to Hold: commit to the stronger side, sized by how "
@@ -253,6 +255,8 @@ class PortfolioDecision(BaseModel):
 
     rating: PortfolioRating = Field(
         description=(
+            "A forecast for the next 1 to 3 months on the prompt's rating scale: performance "
+            "against the market, or the market's own direction when the instrument is the benchmark. "
             "The final position rating. Exactly one of Buy / Overweight / Hold / "
             "Underweight / Sell, picked based on the analysts' debate. "
             "Conflicting arguments alone are not a reason to Hold: commit to the "
@@ -279,7 +283,8 @@ class PortfolioDecision(BaseModel):
     price_target: float | None = Field(
         default=None,
         description=(
-            "Required: one positive absolute target price in the quote currency. Derive "
+            "Required: one positive absolute target price in the quote currency: the price expected "
+            "at the end of the time horizon, a central case rather than a best case. Derive "
             "it from the supplied evidence (valuation objective, else technical objective, "
             "else the latest close adjusted by the move the rating and horizon imply) and "
             "show the calculation in investment_thesis. Weak evidence lowers confidence; "
@@ -301,8 +306,8 @@ class PortfolioDecision(BaseModel):
     time_horizon: str | None = Field(
         default=None,
         description=(
-            "Recommended decision horizon with numeric duration and units, e.g. '3-6 months'. "
-            "Use null when the evidence cannot support a concrete duration."
+            "Required: one duration or range between 1 and 3 months, with a number and a unit, "
+            "e.g. '6-8 weeks' or '3 months'."
         ),
     )
 

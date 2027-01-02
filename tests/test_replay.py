@@ -37,7 +37,7 @@ CELL = "NVDA/20261014_claude-opus-5-5_20261014_151138"
 ORIGINAL = ("Rating: Hold\nCurrent Price: 221.30\nPrice Target: 245\n"
             "Confidence: Medium\nTime Horizon: 3-6 months")
 REPLAYED = ("Rating: Overweight\nCurrent Price: 999\nPrice Target: 280\n"
-            "Confidence: High\nTime Horizon: 6-12 months")
+            "Confidence: High\nTime Horizon: 6-8 weeks")
 
 
 def _settings(mixed=False):
@@ -138,7 +138,7 @@ class DecisionModel(BaseChatModel):
             schemas.TraderProposal: {"action": "Buy", "reasoning": "Evidence"},
             schemas.PortfolioDecision: {"rating": "Overweight", "executive_summary": "Gradually add",
                                         "investment_thesis": "Evidence", "current_price": 999,
-                                        "price_target": 280, "confidence": "high", "time_horizon": "6-12 months"},
+                                        "price_target": 280, "confidence": "high", "time_horizon": "6-8 weeks"},
         }
         return self | RunnableLambda(lambda _: schema(**responses[schema]))
 
@@ -227,7 +227,7 @@ def test_replay_is_only_decisions_and_cannot_leak_or_write_live_logs(tmp_path, m
         "cell": CELL, "version": "K1", "ticker": "NVDA", "date": DATE,
         "made": "2026-10-14T15:11:38", "model": "claude-opus-5-5",
         "rating": "Overweight", "price": 221.3, "target": 280.0,
-        "confidence": "High", "horizon_text": "6-12 months", "llm_calls": 9,
+        "confidence": "High", "horizon_text": "6-8 weeks", "llm_calls": 9,
         "tokens_in": 63, "tokens_out": 27, "seconds": row["seconds"], "error": None,
     }
     assert row["seconds"] > 0

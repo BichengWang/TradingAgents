@@ -11,6 +11,32 @@ from tradingagents.dataflows.vendors.yahoo.fundamentals import get_company_profi
 logger = logging.getLogger(__name__)
 
 
+def rating_scale(ticker: str) -> str:
+    """What the five ratings mean, in the terms they are scored in: performance against the market.
+
+    Defined as position actions, nearly every rating became Underweight in a falling market and
+    they stopped telling stronger stocks from weaker ones.
+    """
+    from tradingagents.dataflows.config import get_config
+    from tradingagents.dataflows.symbols import normalize_symbol
+    from tradingagents.memory.settlement import resolve_benchmark
+
+    benchmark = resolve_benchmark(ticker, get_config())
+    if normalize_symbol(ticker) == normalize_symbol(benchmark):
+        return f"""**Rating Scale** (use exactly one). {ticker} is the market benchmark itself, so the rating forecasts its own direction over the next 1 to 3 months.
+- **Buy**: expected to rise clearly
+- **Overweight**: expected to rise modestly
+- **Hold**: no move large enough to act on, or evidence too thin to call
+- **Underweight**: expected to fall modestly
+- **Sell**: expected to fall clearly"""
+    return f"""**Rating Scale** (use exactly one). The rating forecasts how {ticker} will perform against the market over the next 1 to 3 months: its return minus its beta times the return of {benchmark}. The market's own direction is not a reason for any rating. A stock you expect to fall, but by less than its beta implies in a falling market, is Overweight. A stock you expect to rise, but by less than its beta implies in a rising market, is Underweight.
+- **Buy**: expected to beat the market clearly
+- **Overweight**: expected to beat the market modestly
+- **Hold**: no difference from the market large enough to act on, or evidence too thin to call
+- **Underweight**: expected to trail the market modestly
+- **Sell**: expected to trail the market clearly"""
+
+
 def get_language_instruction() -> str:
     """Return a prompt instruction for the configured output language.
 
@@ -29,7 +55,8 @@ def get_language_instruction() -> str:
     # search, where a negated rating ("not a Sell") reads as the call (#1435).
     return (
         f" Write your entire response in {lang}, except the labelled lines the format"
-        f" asks for (the \"**Rating**:\" line, \"FINAL TRANSACTION PROPOSAL:\"):"
+        f" asks for (the \"**Rating**:\", \"**Price Target**:\" and \"**Time Horizon**:\" lines,"
+        f" \"FINAL TRANSACTION PROPOSAL:\"):"
         f" keep their label and value in English, exactly as specified."
     )
 

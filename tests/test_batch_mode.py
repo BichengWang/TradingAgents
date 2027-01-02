@@ -365,7 +365,8 @@ def test_pm_target_correction_survives_batch_replay(tmp_path, monkeypatch, provi
     first = next(iter(runner.manifest.requests.values()))
     assert first.kind == "structured"
     missing = {"rating": "Hold", "executive_summary": "Retain current position.",
-               "investment_thesis": "Balanced evidence.", "price_target": None}
+               "investment_thesis": "Balanced evidence.", "price_target": None,
+               "time_horizon": "3 months"}
     first.status = "succeeded"
     first.response = (
         {"output": [{"type": "function_call", "call_id": "pm", "name": "PortfolioDecision",
@@ -382,6 +383,7 @@ def test_pm_target_correction_survives_batch_replay(tmp_path, monkeypatch, provi
     assert second.kind == "message"
     text = "Rating: Hold\nInvestment Thesis: EPS 6 times multiple 20 supports 120.\nPrice Target: "
     text += "120" if corrected else "not provided"
+    text += "\nTime Horizon: 3 months"
     second.status = "succeeded"
     second.response = (
         {"output": [{"type": "message", "content": [{"type": "output_text", "text": text}]}]}
