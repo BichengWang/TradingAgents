@@ -33,7 +33,7 @@ Nobody may change these rules:
 | A. Compare tool | Branch Q1 in `quant-research`: scores any forecasts at 5, 10, 21, 42 and 63 sessions, compares two versions on the same forecasts, and exports the track record | It matches the published scorecard, and finds 1,843 rated forecasts at 21 sessions with prices through December 31 |
 | B. Replay harness | Branch B1: re-runs Research Manager, Trader, risk debate and Portfolio Manager from saved files | A replay with fake models runs end to end, and a test fails on any data-vendor call |
 | C. October collapse | One page: was it the prompt merge, the model switch or the market? `gpt-6-astra` ran before and after the merge | The cause is named with evidence, or the three can't be separated |
-| D. Input archive | `plans/pit-input-archive.md`, from the design below | Design and open issues are written, and the size is measured or marked unmeasured |
+| D. Input archive | [`plans/pit-input-archive.md`](pit-input-archive.md) | Design and open issues are written, and the size is measured or marked unmeasured |
 | Gate | The rating wording, settled from C; the pass rules and the list of 32 forecasts, committed; then a pilot of 2 forecasts | Both October models answer |
 | E. Forecast contract | Branch B2: ratings mean "beats or trails the market", and a horizon of 1–3 months is required, with one retry | Tests pass, and a "3-6 months" answer is corrected once |
 | F. Track record | Branch B3: the Portfolio Manager sees how ratings did 42 sessions later, cut off at the run date | It is empty when there is too little history, and never uses a result from after the run date |
@@ -63,40 +63,7 @@ A replay counts as 0.4 of a run. The times assume a replay takes no longer than 
 
 ## Sub-design: an archive of what agents saw
 
-Future replays should use exactly what the agents saw that day, from a record that no pipeline-editing agent can alter.
-
-```mermaid
-flowchart LR
-  A[Daily forecast run] -->|every outside answer| B[Recorder, local folder]
-  A --> C[Published report with a hash of its inputs]
-  B --> D[Uploader outside this repo, can only add]
-  D --> E[(Write-once storage)]
-  E --> F[Replay from saved answers, no network]
-  F --> G[New version]
-  G --> H[Evaluator checks hash, dates and model]
-  C --> H
-```
-
-- **Recorder:** a small switch in this repo, off by default. It saves every data-vendor answer with its arguments, time and hash.
-- **Published hash:** each report prints one hash of its inputs, which makes the page a dated public record of them.
-- **Storage:** write-once, outside this repo. A separate uploader holds a key that can add files but not change or delete them.
-- **Replay:** reads saved answers only. A missing answer fails the replay instead of reaching the network.
-- **Evaluator:** accepts a replay only if the model existed on that date, the data was fetched by then, and the hash matches the published one.
-
-This fixes revised vendor data, missing old news and edited records. It does not fix what a model already knows about the period, or hindsight when choosing what to test.
-
-Open issues:
-
-1. **Storage owner.** S3 or Cloudflare R2, in an account Altair owns.
-2. Whether Yahoo, Alpha Vantage, StockTwits and Reddit allow storing their data. The storage must stay private.
-3. Names in social posts: drop or hash them.
-4. Models get retrained or retired, so old forecasts can't always be replayed.
-5. A replayed agent may ask for data that was never saved. What to do then is undecided.
-6. Any web search added later must be recorded too.
-7. Size, cost and how long to keep files are unmeasured.
-8. The extra hash line must not break the site's report parser.
-9. The 3,432 existing forecasts have no saved inputs, so for them only the final decision can be replayed.
-10. The uploader, storage rules and keys must stay out of reach of agents that edit the pipeline.
+A full replay of a past date would need exactly what the agents saw that day, from a record that no pipeline-editing agent can alter. [The archive design](pit-input-archive.md) covers what to record, where to keep it, its measured size and ten open issues. Until it exists, only the final decision of a past run can be replayed.
 
 ## Left for the owner
 
