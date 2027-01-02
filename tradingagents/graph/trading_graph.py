@@ -225,6 +225,12 @@ class TradingAgentsGraph:
                 checkpoint_thread_id=thread_id_value, portfolio=portfolio,
             )
 
+    def replay_decision(self, state) -> dict:
+        """Decide from saved evidence without checkpoint, state-log or memory writes."""
+        with run_config(self.config):
+            graph = self.graph_setup.setup_decision_graph().compile()
+            return graph.invoke(state, **self.propagator.get_graph_args())
+
     def begin_checkpoint(self, company_name, trade_date, asset_type: str = "stock", portfolio=None) -> str | None:
         """Recompile the graph with a per-ticker checkpointer and return the
         ``thread_id`` to inject into the stream/invoke ``config`` (or ``None``

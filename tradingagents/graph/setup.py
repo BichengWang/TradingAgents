@@ -131,14 +131,6 @@ class GraphSetup:
 
         bull_researcher_node = create_bull_researcher(self.quick_thinking_llm)
         bear_researcher_node = create_bear_researcher(self.quick_thinking_llm)
-        research_manager_node = create_research_manager(self.deep_thinking_llm)
-        trader_node = create_trader(self.quick_thinking_llm)
-
-        aggressive_analyst = create_aggressive_debator(self.quick_thinking_llm)
-        neutral_analyst = create_neutral_debator(self.quick_thinking_llm)
-        conservative_analyst = create_conservative_debator(self.quick_thinking_llm)
-        portfolio_manager_node = create_portfolio_manager(self.deep_thinking_llm)
-
         workflow = StateGraph(AgentState)
 
         for spec in plan.specs:
@@ -147,12 +139,7 @@ class GraphSetup:
 
         workflow.add_node("Bull Researcher", bull_researcher_node)
         workflow.add_node("Bear Researcher", bear_researcher_node)
-        workflow.add_node("Research Manager", research_manager_node)
-        workflow.add_node("Trader", trader_node)
-        workflow.add_node("Aggressive Analyst", aggressive_analyst)
-        workflow.add_node("Neutral Analyst", neutral_analyst)
-        workflow.add_node("Conservative Analyst", conservative_analyst)
-        workflow.add_node("Portfolio Manager", portfolio_manager_node)
+        self._add_decision_nodes_and_edges(workflow)
 
         # The analysts work at the same time; the research debate starts once
         # every one of them has filed its report. The memory log settles past
@@ -172,6 +159,24 @@ class GraphSetup:
                 self.conditional_logic.should_continue_debate,
                 DEBATE_PATH_MAP,
             )
+        return workflow
+
+    def setup_decision_graph(self):
+        """Reuse the decision stages without fetching new evidence or memory."""
+        workflow = StateGraph(AgentState)
+        self._add_decision_nodes_and_edges(workflow)
+        workflow.add_edge(START, "Research Manager")
+        return workflow
+
+    def _add_decision_nodes_and_edges(self, workflow):
+        """Keep replay and full runs on the same decision path."""
+        workflow.add_node("Research Manager", create_research_manager(self.deep_thinking_llm))
+        workflow.add_node("Trader", create_trader(self.quick_thinking_llm))
+        workflow.add_node("Aggressive Analyst", create_aggressive_debator(self.quick_thinking_llm))
+        workflow.add_node("Neutral Analyst", create_neutral_debator(self.quick_thinking_llm))
+        workflow.add_node("Conservative Analyst", create_conservative_debator(self.quick_thinking_llm))
+        workflow.add_node("Portfolio Manager", create_portfolio_manager(self.deep_thinking_llm))
+
         workflow.add_edge("Research Manager", "Trader")
         workflow.add_edge("Trader", "Aggressive Analyst")
         # All three risk edges share the complete RISK_ANALYSIS_PATH_MAP (#1088).
@@ -183,5 +188,3 @@ class GraphSetup:
             )
 
         workflow.add_edge("Portfolio Manager", END)
-
-        return workflow

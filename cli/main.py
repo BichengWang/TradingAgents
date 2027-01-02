@@ -67,6 +67,7 @@ from tradingagents.graph.trading_graph import TradingAgentsGraph
 from tradingagents.llm_clients.factory import REASONING_EFFORT_PROVIDERS
 from tradingagents.llm_clients.openai_client import SIGNED_IN_PROVIDERS
 from tradingagents.portfolio import load_portfolio
+from tradingagents.replay import collect_run, replay_run
 from tradingagents.reporting import report_settings, write_report_tree
 
 console = Console()
@@ -90,6 +91,8 @@ app = typer.Typer(
 )
 batch_app = typer.Typer(help="Submit, inspect, and collect provider batch runs.")
 app.add_typer(batch_app, name="batch")
+replay_app = typer.Typer(help="Replay or collect decisions from saved runs.")
+app.add_typer(replay_app, name="replay")
 
 
 # Create a deque to store recent messages with a maximum length
@@ -1505,6 +1508,94 @@ def _parse_analysis_date(value: str | None) -> str:
     if parsed.date() > datetime.datetime.now().date():
         raise typer.BadParameter("--date cannot be in the future")
     return analysis_date
+
+
+def _recorded_cells(path: Path, successful_only: bool) -> set[str]:
+    if not path.exists():
+        return set()
+    with path.open(encoding="utf-8") as file:
+        rows = [json.loads(line) for line in file if line.strip()]
+    return {row["cell"] for row in rows if not successful_only or row.get("error") is None}
+
+
+def _append_decision(path: Path, row: dict):
+    """One append write keeps rows intact when processes share the file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _check_decision_output(out: Path, run_dirs: list[Path]):
+    if any(out.resolve().is_relative_to(run.resolve()) for run in run_dirs):
+        raise typer.BadParameter("--out must be outside every saved run")
+
+
+@replay_app.command("run")
+def replay_run_command(
+    cells: Annotated[list[str], typer.Argument()],
+    docs: Annotated[Path, typer.Option("--docs", exists=True, file_okay=False)],
+    version: Annotated[str, typer.Option("--version")],
+    out: Annotated[Path, typer.Option("--out", file_okay=False)],
+):
+    path = out / "decisions.jsonl"
+    finished = _recorded_cells(path, successful_only=True)
+    runs = []
+    for cell in cells:
+        run_dir = (docs / cell).resolve()
+        try:
+            relative = run_dir.relative_to(docs.resolve())
+        except ValueError as exc:
+            raise typer.BadParameter("Cell must be inside --docs") from exc
+        if len(relative.parts) != 2:
+            raise typer.BadParameter("Cell must be TICKER/RUN_FOLDER")
+        runs.append((relative.as_posix(), run_dir))
+    # Validate all cells before appending even an error row into their source trees.
+    _check_decision_output(out, [run_dir for _cell, run_dir in runs])
+    for cell, run_dir in runs:
+        if cell in finished:
+            continue
+        row = replay_run(run_dir, version, out)
+        _append_decision(path, row)
+        if row["error"] is None:
+            finished.add(cell)
+        console.print(f"{cell}: {row['error'] or row['rating']}", markup=False)
+
+
+@replay_app.command("collect")
+def replay_collect_command(
+    docs: Annotated[Path, typer.Option("--docs", exists=True, file_okay=False)],
+    date: Annotated[str, typer.Option("--date")],
+    model: Annotated[str, typer.Option("--model")],
+    version: Annotated[str, typer.Option("--version")],
+    out: Annotated[Path, typer.Option("--out", file_okay=False)],
+):
+    try:
+        parsed = datetime.datetime.strptime(date, "%Y-%m-%d")
+        if parsed.strftime("%Y-%m-%d") != date:
+            raise ValueError(date)
+    except ValueError as exc:
+        raise typer.BadParameter("Date must be YYYY-MM-DD") from exc
+    path = out / "decisions.jsonl"
+    finished = _recorded_cells(path, successful_only=False)
+    prefix = f"{parsed:%Y%m%d}_{model}_"
+    runs = []
+    for run_dir in sorted(docs.glob("*/*")):
+        if not run_dir.is_dir() or not run_dir.name.startswith(prefix):
+            continue
+        # The model slug ends before the folder's final date and time fields.
+        if run_dir.name.rsplit("_", 2)[0] != prefix[:-1]:
+            continue
+        if (run_dir / "5_portfolio" / "decision.md").is_file():
+            runs.append(run_dir)
+    _check_decision_output(out, runs)
+    for run_dir in runs:
+        cell = run_dir.relative_to(docs).as_posix()
+        if cell in finished:
+            continue
+        row = collect_run(run_dir, version)
+        _append_decision(path, row)
+        finished.add(cell)
+        console.print(f"{cell}: {row['error'] or row['rating']}", markup=False)
 
 
 def _parse_batch_analysts(analysts: str, asset_types: dict[str, AssetType]) -> list[str]:
