@@ -53,6 +53,8 @@ const catalog = {
     `TradingAgents ${latest} is available (you have ${current})`,
   "update.now": () => "Update now",
   "update.nowDetail": ({ command }: { command: string }) => `runs ${command}`,
+  "update.always": () => "Update automatically",
+  "update.alwaysDetail": () => "now, and each new release in the background",
   "update.skip": () => "Skip",
   "update.skipDetail": () => "asks again at the next start",
   "update.skipVersion": () => "Skip until next version",
@@ -72,6 +74,8 @@ const catalog = {
   "update.unwritable": ({ dir, install }: { dir: string; install: string }) =>
     `You cannot write to ${dir}, so this copy cannot update itself. Reinstall with: ${install}`,
   "update.busy": () => "Another update is running.",
+  "update.lockStuck": ({ path }: { path: string }) =>
+    `An update was left locked by a process that ended; remove ${path} and try again.`,
   "update.badChecksum": () => "The download does not match its checksum; nothing was changed.",
   "update.noChecksum": ({ name }: { name: string }) =>
     `SHA256SUMS has no single checksum for ${name}; nothing was changed.`,
@@ -494,6 +498,7 @@ event odds from Polymarket; the rest is not available.
   "answer.sources": () => "Sources:",
   "run.busy": () => "a turn is already running in this session",
   "run.timeLimitReached": () => "the time limit was reached",
+  "run.noAnswerAtLimit": () => "No answer was written at the limit.",
   "run.timeTooShort": () =>
     "The time limit was too short to write an answer. Set a longer one, such as --limit question.time=5m.",
   "run.timeTooShortThinking": () =>
@@ -670,7 +675,8 @@ event odds from Polymarket; the rest is not available.
   "config.notAUrl": () => "is not a URL",
   "config.urlScheme": () => "must start with http:// or https://",
   "config.urlCredentials": () => "must not hold credentials; set the model key instead",
-  "config.badSync": ({ where }: { where: string }) => `sync must be "on" or "off" (${where}); sync stays off`,
+  "config.badSwitch": ({ name, where }: { name: string; where: string }) =>
+    `${name} must be "on" or "off" (${where}); ${name} stays off`,
   "config.keyLength": ({ min }: { min: number }) => `a key has at least ${min} characters`,
   "config.fixFirst": ({ path }: { path: string }) => `${path} is not valid; fix or remove it first`,
   "config.notObjectFixFirst": ({ path }: { path: string }) =>
@@ -725,6 +731,8 @@ event odds from Polymarket; the rest is not available.
     source: string;
     failed: string;
   }) => `${instruments} from ${source}: ${failed} could not answer for them.`,
+  "data.newerForm": ({ what, at, app }: { what: string; at: string; app: string }) =>
+    `Tauric answered ${what} in a form this version does not read (${at}). A newer release may: ${app} update`,
   // The source that answered first: a group's header names it (transcript-state groupSources).
   "data.sourceAfter": ({ source, failed }: { source: string; failed: string }) =>
     `${source}, after ${failed} failed`,
@@ -767,6 +775,7 @@ event odds from Polymarket; the rest is not available.
   // A call's result in a few words, beside its label (which names what was asked): only what came back.
   "tool.recalled": ({ entries }: { entries: number }) => `${entries} past entries`,
   "tool.notRun": () => "not run (too many calls in one step)",
+  "tool.notRunAtLimit": () => "not run (limit reached)",
   "tool.quoteClose": ({ date }: { date: string }) => `(close ${date})`,
   "tool.bars": ({
     count,

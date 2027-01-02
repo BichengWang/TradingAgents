@@ -1,5 +1,62 @@
 # Changelog
 
+## 1.0.4 (2026-12-23)
+
+### New
+
+- Updates: **Update automatically**, in the update prompt, installs new releases in the background.
+
+### Fixed
+
+- Updates: Ctrl+C stops an update that is downloading.
+- Ratings: every instrument rated in one question is saved, not only the last.
+- Plan mode: the step list also works when no agents are available, as without a Tauric key.
+- Citations: one that matches no result shows as [?] instead of disappearing.
+- Correlation: a series that does not change has no correlation, instead of -1 or +1.
+- Comps: a peer listed twice counts once.
+- Portfolio optimizer: weights always add up to 100% and stay within the cap, also for near-identical holdings.
+
+### Updated
+
+- Tauric API: supports the upcoming 3.0.0.
+- Tauric API: an answer this version cannot read says how to update.
+- Dependencies: minor updates.
+
+## 1.0.3 (2026-12-13)
+
+### Updated
+
+- **Tauric API 2.x support.** Users of TradingAgents 1.0.2 or earlier should upgrade to restore compatibility with Tauric.
+- **Price history.** Retrieves all pages within the requested time range.
+
+### Fixed
+
+- Handles unrecognized values in extensible Tauric API fields.
+- Distinguishes data that has not yet been published from missing data.
+- Respects Tauric's rate-limit retry instructions and reports daily allowance exhaustion and reset times.
+- Deduplicates identical data requests within a research run.
+
+## 1.0.2 (2026-12-04)
+
+### Fixed
+
+- Limits: a question that reaches its time, step or token limit ends with an answer written from the research so far, saying what is missing.
+- Agents: a specialist's report reaches the lead agent whole; a long text cut to fit says where to read the rest.
+- Models: a reply cut off mid-stream by an OpenAI-compatible server is retried.
+- News: the news list marks a time that is an article's listing time, not its publication time.
+- Export: an answer's open code block is closed with the fence that opened it.
+- Updates: two starts at the same moment no longer both run the update.
+- macOS: a lock left by a process that has ended is recognized even when its process ID is in use again, as on Linux.
+- Skills: a folder without SKILL.md in a skills directory is passed over without a notice.
+- Setup: a blank row between each field's title and its input.
+- Start: no stray `^[[?0u` before the logo in terminals with the kitty keyboard protocol.
+- Plan: the step count includes the step the answer finished (5/5, not 4/5).
+
+### Updated
+
+- Google: Gemini 4 Carbon is the default; Gemini 4 Argon, deprecated by Google, is removed.
+- Dependencies: AI SDK providers, pdfkit 0.21.0 and other minor updates.
+
 ## 1.0.1 (2026-11-25)
 
 - A plan's report asks the question the planning started from; replies added while planning follow it in the PDF.

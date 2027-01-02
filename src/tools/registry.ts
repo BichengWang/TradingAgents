@@ -25,7 +25,7 @@ type CallFailure =
   | "refused"
   | `data_${DataError["kind"]}`;
 
-type CallOutcome = {
+export type CallOutcome = {
   /** What the model reads back. */
   output: string;
   /** A one-line account for the transcript. */
@@ -71,6 +71,12 @@ export class ToolRegistry {
   /** What the named tool is (data, compute, agent or control), if it is registered. */
   kindOf(name: string): Tool["kind"] | undefined {
     return this.tools.get(name)?.kind;
+  }
+
+  /** Whether the named tool still runs once a cap is reached. */
+  runsAtCap(name: string): boolean {
+    const tool = this.tools.get(name);
+    return tool?.kind === "control" && tool.runsAtCap === true;
   }
 
   /** The specs of the named tools, for a model request. */
@@ -234,7 +240,8 @@ export class ToolRegistry {
         label,
         provenance: answer.provenance,
         payload,
-        room: Math.min(CALLS.textChars, budget),
+        room: writer.whole ? Number.POSITIVE_INFINITY : Math.min(CALLS.textChars, budget),
+        ...(answer.shows && !id ? { of: answer.shows } : {}),
         ...(writer.table ? { table: writer.table } : {}),
         ...(writer.render ? { render: writer.render.bind(writer) } : {}),
       });
@@ -269,7 +276,7 @@ export class ToolRegistry {
       year: (context.clock?.() ?? new Date()).getUTCFullYear(),
     });
     return {
-      ...bounded(text, budget),
+      ...(writer.whole ? { output: text, chars: text.length, truncated: false } : bounded(text, budget)),
       summary,
       ...(preview ? { preview } : {}),
       source: sourceOf({ source, after }),
@@ -371,7 +378,7 @@ function summarize(text: string): string {
 const LABEL_CHARS = 48;
 
 /** Arguments that page or size a call rather than say what it is about. */
-const PAGING = new Set(["after", "skip", "from_line", "limit", "periods"]);
+const PAGING = new Set(["cursor", "skip", "from_line", "limit", "periods"]);
 
 /**
  * The values the model gave for what the tool takes (`known`, the validated arguments), joined in the
