@@ -28,9 +28,20 @@ const instantAt = (edge: "start" | "end") =>
       value.length === 10 ? `${value}${edge === "start" ? "T00:00:00Z" : "T23:59:59.999Z"}` : value,
     );
 
+/** An article's time as both views write it: a time other than its publication says what it is. */
+function timeOf(article: { published_at: string | null; time_kind: string | null }): string {
+  const kind =
+    article.time_kind && article.time_kind !== "published"
+      ? ` (${article.time_kind}, no publication time stated)`
+      : "";
+  return `${article.published_at ?? "undated"}${kind}`;
+}
+
 const ARTICLE = z.object({
   id: z.string(),
   published_at: z.string().nullable(),
+  /** What the time is: published, or failing a stated publication time, when it was listed or obtained. */
+  time_kind: z.string().nullable(),
   publisher: z.string().nullable(),
   title: z.string().nullable(),
   sentiment: z.string().nullable(),
@@ -52,7 +63,7 @@ export function newsTool(news: News) {
     description:
       "News articles, newest first: the market's latest (no symbol or query), about one company (symbol), matching a " +
       "question (query), narrowed by topic, event type, tone or expected impact. Each has its id, publisher, time, " +
-      "link, a short summary, and its tone and impact; article reads one in full. Page with `after`.",
+      "link, a short summary, and its tone and impact; article reads one in full. Page with `cursor`.",
     kind: "data",
     parallelSafe: true,
     input: z.object({
@@ -74,7 +85,7 @@ export function newsTool(news: News) {
       sentiment: z.enum(NEWS_SENTIMENTS).optional(),
       impact: z.enum(NEWS_IMPACTS).optional().describe("Only articles of this expected market impact"),
       limit: z.number().int().min(1).max(10).default(8),
-      after: z
+      cursor: z
         .string()
         .min(1)
         .optional()
@@ -84,7 +95,7 @@ export function newsTool(news: News) {
     // Under its count: the newest articles, each its day, publisher and headline.
     preview: [hint(OUT, { list: "articles", fields: ["published_at", "publisher", "title"] })],
     async run(
-      { symbol, query, since, until, limit, after, topic, event_type, sentiment, impact },
+      { symbol, query, since, until, limit, cursor, topic, event_type, sentiment, impact },
       { signal },
     ) {
       const sourced = await news.articles(
@@ -98,13 +109,14 @@ export function newsTool(news: News) {
           ...(query ? { query } : {}),
           ...(since ? { since } : {}),
           ...(until ? { until } : {}),
-          ...(after ? { after } : {}),
+          ...(cursor ? { cursor } : {}),
         },
         { signal },
       );
       const articles = sourced.data.articles.map((article) => ({
         id: article.id,
         published_at: article.published_at ?? null,
+        time_kind: article.time_kind ?? null,
         publisher: article.publisher ?? null,
         title: article.title ?? null,
         sentiment: article.annotations?.sentiment ?? null,
@@ -112,20 +124,20 @@ export function newsTool(news: News) {
         summary: article.annotations?.summary ?? null,
         url: article.url ?? null,
       }));
-      const cursor = sourced.data.next_cursor ?? null;
+      const next_cursor = sourced.data.next_cursor ?? null;
       return {
         payload: {
           ...(symbol ? { symbol } : {}),
           ...(query ? { query } : {}),
           ...(until ? { until } : {}),
           articles,
-          next_cursor: cursor,
+          next_cursor,
         },
         provenance: provenanceOf(sourced, { subject: symbol }),
         summary: message("tool.articles", {
           count: articles.length,
           ...(symbol ? { symbol } : {}),
-          more: Boolean(cursor),
+          more: Boolean(next_cursor),
         }),
       };
     },
@@ -138,12 +150,12 @@ export function newsTool(news: News) {
           .filter(Boolean)
           .join(", ");
         return [
-          `${article.published_at ?? "undated"} ${oneLine(article.publisher ?? "unknown publisher")}: ${oneLine(article.title ?? "untitled")}${tone ? ` (${oneLine(tone)})` : ""} [article ${article.id}]`,
+          `${timeOf(article)} ${oneLine(article.publisher ?? "unknown publisher")}: ${oneLine(article.title ?? "untitled")}${tone ? ` (${oneLine(tone)})` : ""} [article ${article.id}]`,
           ...(article.summary ? [indented(article.summary)] : []),
           ...(article.url ? [`  ${oneLine(article.url)}`] : []),
         ].join("\n");
       });
-      const next = next_cursor ? [`more: news with after=${next_cursor} and the same filters`] : [];
+      const next = next_cursor ? [`more: news with cursor=${next_cursor} and the same filters`] : [];
       return [
         ...head,
         ...shownOf(rows, roomIn(room, head, next), id ? referenceTo(id, "articles") : undefined),
@@ -209,7 +221,7 @@ export function articleTool(news: News) {
           publisher: a.publisher ?? null,
           url: a.url ?? null,
           published_at: a.published_at ?? null,
-          time_kind: a.time_kind,
+          time_kind: a.time_kind ?? null,
           available_at: a.available_at,
           sentiment: a.annotations?.sentiment ?? null,
           impact: a.annotations?.impact ?? null,
@@ -236,7 +248,7 @@ export function articleTool(news: News) {
     },
     render(a, { id, room }) {
       const head = [
-        `${a.published_at ?? "undated"}${a.time_kind && a.time_kind !== "published" ? ` (${a.time_kind}, no publication time stated)` : ""} ${oneLine(a.publisher ?? "unknown publisher")}: ${oneLine(a.title ?? "untitled")}`,
+        `${timeOf(a)} ${oneLine(a.publisher ?? "unknown publisher")}: ${oneLine(a.title ?? "untitled")}`,
         ...(a.url ? [oneLine(a.url)] : []),
         `tone ${a.sentiment ?? "not stated"}, expected impact ${a.impact ?? "not stated"}${a.topics.length ? `; topics ${a.topics.join(", ")}` : ""}${a.instruments.length ? `; about ${a.instruments.join(", ")}` : ""}`,
         ...(a.summary ? ["points:", indented(a.summary)] : []),

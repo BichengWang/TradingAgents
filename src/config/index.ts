@@ -7,7 +7,7 @@
  */
 
 // Files replaced whole, for what the command line writes (exports, its own state).
-export { writeAtomic } from "../store/index.js";
+export { Lock, writeAtomic } from "../store/index.js";
 export { CREDENTIAL_NAMES, type CredentialName } from "./credentials.js";
 export { ENV, envName, KEY_VARS } from "./env.js";
 export {
@@ -39,6 +39,7 @@ export {
   checkEndpoint,
   loadSettings,
   type Settings,
+  saveAutoUpdate,
   saveCredential,
   saveModel,
   saveServer,
