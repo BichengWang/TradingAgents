@@ -11,24 +11,55 @@ This test can't show that forecasts became more accurate. Only the forward test 
 | Version | Commit | Difference |
 |---|---|---|
 | K0 | `93a145163` | Today's prompts |
-| K1 | `K1_SHA` | K0, with ratings defined against the market and a required horizon of 1–3 months |
-| K2 | `K2_SHA` | K1, and both managers see how past ratings turned out |
+| K1 | `635975e5d` | K0, with ratings defined against the market and a required horizon of 1–3 months |
+| K2 | `43c7c3e97` | K1, and both managers see how past ratings turned out |
 
 K2 was planned for the Portfolio Manager alone. We changed that before writing these rules, because the Research Manager decides the side: from October to December the final rating fell on another side in only 31 of 1,916 runs.
 
 Each version decides again on the same 32 October forecasts. It gets the analyst reports and the bull and bear debate saved that day, and no other data. The models are the ones named in each report: `claude-opus-5-5` with `claude-sonnet-5-5`, and `gpt-6-astra` with `gpt-6.1-sol`. Settings match the launchers: five rounds of risk debate, effort `xhigh` for Claude and `max` for GPT. Each version answers once per forecast.
 
-K2 reads a track record with prices through December 31, 2026 (sha256 `TRACK_SHA`). In each replay it uses only results known before that forecast's own date.
+K2 reads a track record with prices through December 31, 2026 (sha256 `6fe0a0591857278697325f5abb80b441b675b54ae27d1b52a729b3f2e9460ef4`). In each replay it uses only results known before that forecast's own date.
 
 ## The 32 forecasts
 
 16 per model, at most one per ticker for each model, from analysis dates October 1–29. They come first in the order of `sha256("selfeval-2027-01|<ticker>/<run>")` among published forecasts that have a rating, saved files and 42 later sessions of prices. The selector prints names only, never results.
 
 ```
-CELLS
+TSLA/20261029_claude-opus-5-5_20261029_115513
+NVO/20261021_claude-opus-5-5_20261021_131107
+MCD/20261029_claude-opus-5-5_20261029_124947
+META/20261014_claude-opus-5-5_20261014_173948
+TEAM/20261029_claude-opus-5-5_20261029_115830
+LLY/20261014_claude-opus-5-5_20261014_173222
+STRL/20261014_claude-opus-5-5_20261014_173525
+AMD/20261021_claude-opus-5-5_20261021_112632
+MKSI/20261029_claude-opus-5-5_20261029_120116
+GEV/20261029_claude-opus-5-5_20261029_105654
+ADBE/20261014_claude-opus-5-5_20261015_002027
+QCOM/20261029_claude-opus-5-5_20261029_105615
+ARM/20261024_claude-opus-5-5_20261024_012214
+NKE/20261029_claude-opus-5-5_20261029_183634
+AMZN/20261014_claude-opus-5-5_20261014_172912
+MSFT/20261021_claude-opus-5-5_20261021_121209
+ORCL/20261021_gpt-6-astra_20261022_084031
+AVGO/20261021_gpt-6-astra_20261022_091811
+META/20261014_gpt-6-astra_20261014_182552
+LLY/20261029_gpt-6-astra_20261030_231618
+AMD/20261024_gpt-6-astra_20261024_021913
+NOW/20261024_gpt-6-astra_20261024_080946
+CRM/20261021_gpt-6-astra_20261022_014159
+TSLA/20261029_gpt-6-astra_20261030_224947
+NVO/20261014_gpt-6-astra_20261014_211016
+SMCI/20261024_gpt-6-astra_20261024_033457
+AMAT/20261014_gpt-6-astra_20261014_180959
+MU/20261029_gpt-6-astra_20261030_184839
+COHR/20261029_gpt-6-astra_20261030_230039
+TEAM/20261029_gpt-6-astra_20261030_232718
+XBI/20261029_gpt-6-astra_20261030_180937
+CARR/20261021_gpt-6-astra_20261022_012210
 ```
 
-The list's sha256 is `CELLS_SHA`.
+The list's sha256 is `768d5a16379a3dade41f50e896c6dcf2686e9fa5dfbca9fd368deb49111dd89a`.
 
 ## What we knew when writing this
 

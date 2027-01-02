@@ -36,13 +36,17 @@ Nobody may change these rules:
 | D. Input archive | [`plans/pit-input-archive.md`](pit-input-archive.md) | Design and open issues are written, and the size is measured or marked unmeasured |
 | Gate | The rating wording, settled from C; the pass rules and the list of 32 forecasts, committed; then a pilot of 2 forecasts | Both October models answer |
 | E. Forecast contract | Branch B2: ratings mean "beats or trails the market", and a horizon of 1–3 months is required, with one retry | Tests pass, and a "3-6 months" answer is corrected once |
-| F. Track record | Branch B3: the Portfolio Manager sees how ratings did 42 sessions later, cut off at the run date | It is empty when there is too little history, and never uses a result from after the run date |
+| F. Track record | Branch B3: both managers see how ratings did 42 sessions later, cut off at the run date | It is empty when there is too little history, and never uses a result from after the run date |
 | G. Replay test | 32 October forecasts in versions K0, K1 and K2 | Every pass rule reads pass or fail |
 | H. Forward test | The winning version against production, 24 tickers on the same Saturday. Production's prompts match `main`, so its Saturday reports are the K0 side. A weekly job repeats this, and stays off until the owner turns it on | One run of the job by hand has saved 24 pairs |
 
 A to D run side by side. E and F follow the gate. Every branch must pass the full test suite and the linter.
 
+Spike C changed F: the Research Manager decides the side in 98–99% of runs, so the track record goes to both managers, not only the Portfolio Manager.
+
 ## Pass rules for the replay test
+
+In short; [the full rules](forecast-selfeval-rules.md) were committed before the first paid run.
 
 - **Horizon:** at most 1 of 32 is missing or outside 1–3 months.
 - **Two-sided:** the larger side is at most 60% of ratings, or at least 15 points below K0.
