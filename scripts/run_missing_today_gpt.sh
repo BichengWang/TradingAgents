@@ -14,7 +14,7 @@
 # OPENAI_API_KEY (which may also come from the project's .env).
 # TRADINGAGENTS_MODE defaults to proxy; TRADINGAGENTS_GPT_MODE overrides it.
 # TRADINGAGENTS_LLM_RPM controls per-worker request pacing.
-# Proxy runs default to twenty concurrent tickers sharing the same quota.
+# Proxy runs default to 100 concurrent tickers sharing the same quota.
 # Logs default to /tmp/ta_runlogs/gpt/<DATE>/<MODEL>/; TA_LOGDIR overrides this.
 
 # Parse the complete body before running; edits during a batch must not shift
